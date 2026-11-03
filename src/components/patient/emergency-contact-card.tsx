@@ -33,7 +33,7 @@ export const EmergencyContactCard: React.FC<EmergencyContactCardProps> = ({
               </h2>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-black/5 text-text-body-secondary border border-black/10">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full ios-glass-pill text-text-body-secondary shadow-xs">
             <HeartHandshake className="h-3.5 w-3.5 text-accent-action" aria-hidden="true" />
             <span>Primary</span>
           </span>
@@ -44,13 +44,13 @@ export const EmergencyContactCard: React.FC<EmergencyContactCardProps> = ({
         </p>
 
         {/* Contact Details */}
-        <div className="mt-4 p-4 rounded-xl bg-black/[0.02] border border-black/5 space-y-2">
+        <div className="mt-4 p-4 rounded-2xl ios-glass-card space-y-2 shadow-xs">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-xl font-bold text-text-primary tracking-tight">
               {contactName || 'No contact name designated'}
             </span>
             {contactRelation && (
-              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-black/5 text-text-body-secondary shrink-0">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full ios-glass-pill text-text-body-secondary shrink-0">
                 {contactRelation}
               </span>
             )}

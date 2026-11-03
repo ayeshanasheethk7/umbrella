@@ -126,9 +126,9 @@ export default function SignupPage() {
   if (doctorPendingNotice) {
     return (
       <div className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12">
-        <Card className="w-full max-w-lg bg-surface shadow-ceiling border border-black/10">
+        <Card className="w-full max-w-lg shadow-[0_20px_50px_rgba(14,116,144,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
           <CardHeader className="text-center pb-6">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-clinical-pending/10 text-clinical-pending-text">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl ios-glass-pill bg-clinical-pending/10 text-clinical-pending-text shadow-xs">
               <Clock className="h-7 w-7" aria-hidden="true" />
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
@@ -164,9 +164,9 @@ export default function SignupPage() {
   if (confirmationNotice) {
     return (
       <div className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12">
-        <Card className="w-full max-w-lg bg-surface shadow-ceiling border border-black/10">
+        <Card className="w-full max-w-lg shadow-[0_20px_50px_rgba(14,116,144,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
           <CardHeader className="text-center pb-6">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-clinical-verified/10 text-clinical-verified-text">
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl ios-glass-pill bg-clinical-verified/10 text-clinical-verified-text shadow-xs">
               <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
             </div>
             <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
@@ -198,7 +198,7 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-xl bg-surface shadow-ceiling border border-black/10">
+      <Card className="w-full max-w-xl shadow-[0_20px_50px_rgba(14,116,144,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
         <CardHeader className="text-center pb-4">
           <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
             Create an Umbrella Account
@@ -233,7 +233,7 @@ export default function SignupPage() {
         <CardContent>
           {authError && (
             <div
-              className="mb-5 flex items-start gap-3 rounded-xl border border-clinical-critical/30 bg-clinical-critical/10 p-3.5 text-sm text-clinical-critical-text"
+              className="mb-5 flex items-start gap-3 rounded-2xl ios-glass-card-critical p-4 text-sm text-clinical-critical-text"
               role="alert"
             >
               <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />

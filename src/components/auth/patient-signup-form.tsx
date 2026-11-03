@@ -119,7 +119,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
             id="patient-bloodgroup"
             value={patientBloodGroup}
             onChange={(e) => setPatientBloodGroup(e.target.value as BloodGroup)}
-            className="flex h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface px-3.5 py-2 text-base text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+            className="flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
           >
             {bloodGroupOptions.map((bg) => (
               <option key={bg} value={bg}>

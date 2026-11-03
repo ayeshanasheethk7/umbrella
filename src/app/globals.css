@@ -4,8 +4,8 @@
 
 :root {
   --bg-canvas: #e8f7fa;
-  --bg-surface: rgba(255, 255, 255, 0.95);
-  --bg-glass: rgba(235, 248, 252, 0.85);
+  --bg-surface: rgba(255, 255, 255, 0.74);
+  --bg-glass: rgba(235, 248, 252, 0.82);
   --text-primary: #0f2335;
   --text-secondary: #58798e;
   --text-body-secondary: #334e61;
@@ -27,7 +27,7 @@
 
 [data-theme="dark"] {
   --bg-canvas: #091924;
-  --bg-surface: #0f2738;
+  --bg-surface: rgba(15, 39, 56, 0.75);
   --bg-glass: rgba(15, 39, 56, 0.85);
   --text-primary: #f0f9ff;
   --text-secondary: #94a3b8;
@@ -47,10 +47,12 @@ body {
   font-family: var(--font-sans);
   background-color: #d8f2f8;
   background-image: 
-    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.6) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(14, 116, 144, 0.12) 0%, transparent 50%),
     linear-gradient(135deg, rgba(238, 251, 254, 0.88) 0%, rgba(186, 233, 247, 0.82) 50%, rgba(125, 214, 240, 0.78) 100%),
     url('/medical-bg.png');
-  background-size: cover, cover, cover;
+  background-size: cover, cover, cover, cover, cover;
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
@@ -62,13 +64,99 @@ body {
 /* Glass header with backdrop-filter fallback */
 .glass-header {
   background-color: var(--bg-glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(190%) blur(20px);
+  backdrop-filter: saturate(190%) blur(20px);
   border-bottom: 1px solid rgba(14, 116, 144, 0.15);
+  box-shadow: 0 4px 20px -2px rgba(14, 116, 144, 0.05);
+}
+
+/* iOS Liquid Glass Utility Classes */
+.ios-glass-card {
+  background-color: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(14, 116, 144, 0.14);
+  border-radius: 22px;
+  box-shadow: 
+    0 12px 32px 0 rgba(14, 116, 144, 0.07),
+    0 2px 8px 0 rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .ios-glass-card {
+  background-color: rgba(15, 39, 56, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 
+    0 12px 32px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.ios-glass-card-critical {
+  background-color: rgba(255, 245, 245, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 59, 48, 0.25);
+  border-radius: 22px;
+  box-shadow: 
+    0 8px 24px 0 rgba(255, 59, 48, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.ios-glass-card-verified {
+  background-color: rgba(240, 253, 244, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  border-radius: 22px;
+  box-shadow: 
+    0 8px 24px 0 rgba(22, 163, 74, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.ios-glass-input {
+  background-color: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  border-radius: 14px;
+  box-shadow: 
+    inset 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.ios-glass-pill {
+  background-color: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(14, 116, 144, 0.14);
+  border-radius: 9999px;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+.ios-glass-dock {
+  background-color: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(14, 116, 144, 0.16);
+  border-radius: 24px;
+  box-shadow: 
+    0 16px 40px -8px rgba(14, 116, 144, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .glass-header {
+  .glass-header,
+  .ios-glass-card,
+  .ios-glass-dock {
     background-color: #ffffff;
+  }
+  .ios-glass-card-critical {
+    background-color: #fff5f5;
+  }
+  .ios-glass-card-verified {
+    background-color: #f0fdf4;
   }
 }

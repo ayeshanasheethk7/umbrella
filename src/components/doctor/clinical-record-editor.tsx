@@ -16,11 +16,11 @@ export interface ClinicalRecordEditorProps {
   onReloadRequest?: () => void;
 }
 
-const inpCls = 'h-[44px] min-h-[44px] rounded-xl border border-black/10 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action';
+const inpCls = 'h-[44px] min-h-[44px] rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action';
 const delCls = 'min-h-[44px] min-w-[44px] p-2 rounded-lg text-text-secondary hover:text-clinical-critical flex items-center justify-center';
 
 const Tag = ({ text, onRemove, isCrit }: { text: string; onRemove: () => void; isCrit?: boolean }) => (
-  <span className={cn('inline-flex items-center gap-1 pl-3 pr-1 py-0.5 rounded-lg text-xs font-semibold min-h-[44px]', isCrit ? 'bg-clinical-critical/10 border border-clinical-critical/30 text-clinical-critical-text' : 'bg-black/5 border border-black/10 text-text-primary')}>
+  <span className={cn('inline-flex items-center gap-1 pl-3.5 pr-1 py-0.5 rounded-full text-xs font-semibold min-h-[44px] shadow-xs', isCrit ? 'ios-glass-card-critical text-clinical-critical-text' : 'ios-glass-pill text-text-primary')}>
     <span>{text}</span>
     <button type="button" onClick={onRemove} className={delCls} aria-label={`Remove ${text}`}><Trash2 className="h-3.5 w-3.5" /></button>
   </span>

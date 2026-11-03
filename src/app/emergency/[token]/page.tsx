@@ -47,9 +47,18 @@ export default async function EmergencyTriagePage({ params }: EmergencyPageProps
     notFound();
   }
 
-  // 1. Fast UUID format validation before issuing database query (clean spaces or URL encodings)
-  const cleanToken = decodeURIComponent(token).trim().replace(/^\{|\}$/g, '');
-  const uuidResult = uuidSchema.safeParse(cleanToken);
+  // 1. Fast UUID format validation before issuing database query (clean spaces, wrappers, or URL encodings)
+  const cleanToken = decodeURIComponent(token).trim().replace(/^[\{\[\(\"\'\s]+|[\}\]\)\"\'\s]+$/g, '');
+  const uuidMatch = cleanToken.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
+  let candidate = uuidMatch ? uuidMatch[0].toLowerCase() : cleanToken.toLowerCase();
+  if (!uuidMatch) {
+    const hex32Match = cleanToken.match(/[0-9a-f]{32}/i);
+    if (hex32Match) {
+      const h = hex32Match[0].toLowerCase();
+      candidate = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+    }
+  }
+  const uuidResult = uuidSchema.safeParse(candidate);
   if (!uuidResult.success) {
     notFound();
   }

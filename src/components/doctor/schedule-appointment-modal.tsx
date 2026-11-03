@@ -100,7 +100,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
           </div>
         )}
 
-        <div className="rounded-xl border border-black/10 bg-black/5 p-3 text-xs flex items-center justify-between">
+        <div className="rounded-2xl ios-glass-card p-3.5 text-xs flex items-center justify-between shadow-xs">
           <span className="text-text-body-secondary">Active Patient</span>
           <span className="font-bold text-text-primary">
             {patientName} <span className="font-mono text-text-body-secondary font-semibold">({patientCode})</span>
@@ -119,7 +119,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
                 required
                 value={scheduledDate}
                 onChange={(e) => setScheduledDate(e.target.value)}
-                className="h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
                 required
                 value={scheduledTime}
                 onChange={(e) => setScheduledTime(e.target.value)}
-                className="h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
               />
             </div>
           </div>
@@ -153,7 +153,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="e.g. Annual Cardiovascular Review & Medication Check"
-            className="h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+            className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
           />
         </div>
 
@@ -168,7 +168,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
             value={clinicalNotes}
             onChange={(e) => setClinicalNotes(e.target.value)}
             placeholder="Preliminary clinical context, requested lab work, or patient instructions..."
-            className="w-full rounded-xl border border-black/10 bg-surface p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
+            className="w-full rounded-xl ios-glass-input p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
           />
         </div>
 

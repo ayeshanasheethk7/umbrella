@@ -50,7 +50,7 @@ export const TriageClinicalHistory: React.FC<TriageClinicalHistoryProps> = ({
   return (
     <div className="space-y-4">
       {/* Medical Conditions */}
-      <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm">
+      <section className="ios-glass-card rounded-[22px] p-5 sm:p-6">
         <div className="flex items-center gap-2 mb-3">
           <HeartPulse className="w-5 h-5 text-accent-action shrink-0" aria-hidden="true" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-text-body-secondary">
@@ -71,7 +71,7 @@ export const TriageClinicalHistory: React.FC<TriageClinicalHistoryProps> = ({
       </section>
 
       {/* Current Medications */}
-      <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm">
+      <section className="ios-glass-card rounded-[22px] p-5 sm:p-6">
         <div className="flex items-center gap-2 mb-3">
           <Pill className="w-5 h-5 text-accent-action shrink-0" aria-hidden="true" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-text-body-secondary">
@@ -83,7 +83,7 @@ export const TriageClinicalHistory: React.FC<TriageClinicalHistoryProps> = ({
             {currentMedications.map((med, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-black/[0.02] rounded-xl border border-black/5 text-sm flex flex-col justify-center"
+                className="p-3.5 bg-black/[0.03] backdrop-blur-md rounded-xl border border-black/5 text-sm flex flex-col justify-center shadow-xs"
               >
                 <p className="font-bold text-text-primary text-base">{med.name}</p>
                 <p className="text-xs text-text-body-secondary mt-0.5 font-medium">
@@ -99,7 +99,7 @@ export const TriageClinicalHistory: React.FC<TriageClinicalHistoryProps> = ({
 
       {/* Previous Surgeries */}
       {previousSurgeries && previousSurgeries.length > 0 && (
-        <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm">
+        <section className="ios-glass-card rounded-[22px] p-5 sm:p-6">
           <div className="flex items-center gap-2 mb-3">
             <Scissors className="w-5 h-5 text-accent-action shrink-0" aria-hidden="true" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-text-body-secondary">
@@ -128,7 +128,7 @@ export const TriageClinicalHistory: React.FC<TriageClinicalHistoryProps> = ({
       )}
 
       {/* Emergency Contact Summary */}
-      <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm">
+      <section className="ios-glass-card rounded-[22px] p-5 sm:p-6">
         <div className="flex items-center gap-2 mb-3">
           <User className="w-5 h-5 text-accent-action shrink-0" aria-hidden="true" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-text-body-secondary">

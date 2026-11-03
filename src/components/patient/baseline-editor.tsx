@@ -200,7 +200,7 @@ const ActiveBaselineEditor: React.FC<ActiveBaselineEditorProps> = ({
               conditions.map((item, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/5 text-text-primary text-xs font-medium border border-black/10 select-none"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ios-glass-pill text-text-primary text-xs font-semibold select-none shadow-xs"
                 >
                   <span>{item}</span>
                   <button
@@ -260,7 +260,7 @@ const ActiveBaselineEditor: React.FC<ActiveBaselineEditorProps> = ({
               allergies.map((item, idx) => (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-clinical-critical/10 text-clinical-critical-text text-xs font-bold border border-clinical-critical/30 select-none"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full ios-glass-card-critical text-clinical-critical-text text-xs font-bold select-none shadow-xs"
                 >
                   <span>{item}</span>
                   <button

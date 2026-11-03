@@ -44,7 +44,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
           <span>Physical ID Card Preview (CR80)</span>
         </div>
         <div
-          className="inline-flex rounded-lg border border-black/10 bg-canvas p-1"
+          className="inline-flex rounded-full ios-glass-dock p-1"
           role="tablist"
           aria-label="Physical card side switcher"
         >
@@ -53,9 +53,9 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
             role="tab"
             aria-selected={side === 'front'}
             onClick={() => setSide('front')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
+            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
               side === 'front'
-                ? 'bg-surface text-text-primary shadow-xs'
+                ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold'
                 : 'text-text-body-secondary hover:text-text-primary'
             }`}
           >
@@ -66,9 +66,9 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
             role="tab"
             aria-selected={side === 'back'}
             onClick={() => setSide('back')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
+            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
               side === 'back'
-                ? 'bg-surface text-text-primary shadow-xs'
+                ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold'
                 : 'text-text-body-secondary hover:text-text-primary'
             }`}
           >

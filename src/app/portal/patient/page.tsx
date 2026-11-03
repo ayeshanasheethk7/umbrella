@@ -70,7 +70,7 @@ export default async function PatientPortalPage() {
   if (accountRes.error || !accountRes.data) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center p-6 bg-canvas">
-        <Card className="max-w-md w-full border-clinical-critical/20 bg-surface p-6 text-center shadow-sm">
+        <Card className="max-w-md w-full ios-glass-card-critical p-6 text-center shadow-md">
           <AlertCircle className="mx-auto h-10 w-10 text-clinical-critical mb-3" />
           <h2 className="text-lg font-semibold text-text-primary">Account Profile Unavailable</h2>
           <p className="text-sm text-text-body-secondary mt-1">
@@ -97,7 +97,7 @@ export default async function PatientPortalPage() {
   if (profileRes.error || !profileRes.data) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center p-6 bg-canvas">
-        <Card className="max-w-md w-full border-clinical-pending/30 bg-surface p-6 text-center shadow-sm">
+        <Card className="max-w-md w-full ios-glass-card p-6 text-center shadow-md">
           <RefreshCw className="mx-auto h-10 w-10 text-clinical-pending-text mb-3 animate-spin" />
           <h2 className="text-lg font-semibold text-text-primary">Profile Initializing</h2>
           <p className="text-sm text-text-body-secondary mt-1">

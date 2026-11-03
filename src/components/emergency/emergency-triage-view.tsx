@@ -24,7 +24,7 @@ export const EmergencyTriageView: React.FC<EmergencyTriageViewProps> = ({ triage
   return (
     <div className="min-h-screen bg-canvas text-text-primary">
       {/* Top Header Bar */}
-      <header className="bg-surface border-b border-black/10 px-4 py-3 sticky top-0 z-30 shadow-xs">
+      <header className="glass-header px-4 py-3 sticky top-0 z-30">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-clinical-critical animate-pulse" aria-hidden="true" />

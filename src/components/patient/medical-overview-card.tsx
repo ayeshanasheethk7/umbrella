@@ -123,7 +123,7 @@ export const MedicalOverviewCard: React.FC<MedicalOverviewCardProps> = ({
             {conditions.map((cond, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center px-3 py-1.5 rounded-xl bg-black/5 text-text-primary text-xs font-medium border border-black/10 select-none"
+                className="inline-flex items-center px-3.5 py-1.5 rounded-full ios-glass-pill text-text-primary text-xs font-semibold select-none shadow-xs"
               >
                 {cond}
               </span>
@@ -149,13 +149,13 @@ export const MedicalOverviewCard: React.FC<MedicalOverviewCardProps> = ({
             {medications.map((med, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-black/[0.02] border border-black/5 space-y-1"
+                className="p-3.5 rounded-2xl ios-glass-card space-y-1.5 shadow-xs"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold text-sm text-text-primary truncate">
                     {med.name}
                   </span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-accent-action/10 text-accent-action shrink-0 font-medium">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full ios-glass-pill text-accent-action shrink-0 font-medium">
                     {med.dosage}
                   </span>
                 </div>
@@ -188,13 +188,13 @@ export const MedicalOverviewCard: React.FC<MedicalOverviewCardProps> = ({
             {surgeries.map((surg, idx) => (
               <div
                 key={idx}
-                className="p-3 rounded-xl bg-black/[0.02] border border-black/5 space-y-1"
+                className="p-3.5 rounded-2xl ios-glass-card space-y-1.5 shadow-xs"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold text-sm text-text-primary truncate">
                     {surg.procedure}
                   </span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/5 text-text-body-secondary shrink-0 font-medium">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full ios-glass-pill text-text-body-secondary shrink-0 font-medium">
                     {surg.year}
                   </span>
                 </div>

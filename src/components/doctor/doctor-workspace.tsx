@@ -82,7 +82,7 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
       )}
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-surface border border-black/10 shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-[22px] ios-glass-card shadow-xs">
           <div>
             <div className="flex items-center gap-2 text-xs text-text-body-secondary font-medium">
               <span className="font-bold text-accent-action uppercase tracking-wider">Clinical Workspace</span>
@@ -99,7 +99,7 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
         </div>
 
         {err && (
-          <div role="alert" className="rounded-xl border border-clinical-critical/30 bg-clinical-critical/10 p-3.5 text-xs text-clinical-critical-text font-medium">
+          <div role="alert" className="rounded-2xl ios-glass-card-critical p-4 text-xs text-clinical-critical-text font-medium">
             {err}
           </div>
         )}
@@ -107,7 +107,7 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
         {activePatient ? (
           <div className="space-y-6">
             <div className="flex items-center justify-between border-b border-black/10 pb-2">
-              <div role="tablist" className="inline-flex min-h-[52px] items-center rounded-xl bg-black/5 p-1 text-sm font-medium">
+              <div role="tablist" className="inline-flex min-h-[52px] items-center rounded-full ios-glass-dock p-1 text-sm font-medium">
                 {[
                   { id: 'records' as const, label: 'Clinical Records', icon: <FileText className="h-4 w-4" /> },
                   { id: 'appointments' as const, label: 'Appointments', icon: <Calendar className="h-4 w-4" /> },
@@ -120,8 +120,8 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
                     aria-selected={tab === t.id}
                     onClick={() => setTab(t.id)}
                     className={cn(
-                      'flex items-center gap-2 px-4 py-2 rounded-lg transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action',
-                      tab === t.id ? 'bg-surface text-text-primary font-semibold shadow-xs' : 'text-text-body-secondary hover:text-text-primary'
+                      'flex items-center gap-2 px-4 py-2 rounded-full transition-all min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action',
+                      tab === t.id ? 'ios-glass-pill bg-white/90 text-text-primary font-bold shadow-xs' : 'text-text-body-secondary hover:text-text-primary'
                     )}
                   >
                     {t.icon} {t.label}
@@ -130,7 +130,7 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
               </div>
               <div className="hidden sm:flex items-center gap-2 text-xs text-text-body-secondary">
                 <span className="font-semibold text-text-primary">{activePatient.profile.full_name}</span>
-                <span className="font-mono bg-black/5 px-2 py-0.5 rounded font-bold">{activePatient.profile.patient_code}</span>
+                <span className="font-mono ios-glass-pill px-2.5 py-0.5 rounded-full font-bold">{activePatient.profile.patient_code}</span>
               </div>
             </div>
 

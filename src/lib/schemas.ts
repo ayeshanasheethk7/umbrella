@@ -112,23 +112,45 @@ export const baselineSubmissionSchema = z.object({
 });
 export type BaselineSubmissionInput = z.infer<typeof baselineSubmissionSchema>;
 
+// Lenient triage medication and surgery item schemas so formatting quirks don't block life-saving emergency care
+export const triageMedicationItemSchema = z.object({
+  name: z.string().trim().min(1, 'Medication name is required').max(100),
+  dosage: z.string().trim().nullable().optional().transform((v) => v || ''),
+  frequency: z.string().trim().nullable().optional().transform((v) => v || ''),
+  prescribed_by: z.string().trim().nullable().optional().transform((v) => v || ''),
+  notes: z.string().trim().nullable().optional().transform((v) => v || ''),
+});
+
+export const triageSurgeryItemSchema = z.object({
+  procedure: z.string().trim().min(1, 'Surgical procedure is required').max(100),
+  year: z.union([
+    z.number().int().min(1900).max(2100).transform(String),
+    z.string().trim().regex(surgeryYearRegex, 'Year must be a valid 4-digit year between 1900 and 2099'),
+    z.string().trim().nullable().optional().transform((v) => v || ''),
+  ]).nullable().optional().transform((v) => v || ''),
+  notes: z.string().trim().nullable().optional().transform((v) => v || ''),
+});
+
 // Emergency triage schema (N1 whitelist projection)
 export const emergencyTriageSchema = z
   .object({
-    full_name: z.string().trim().min(1, 'Patient name is required'),
-    contact_phone: z.string().default(''),
-    patient_code: z.string().trim().default(''),
-    age: z.coerce.number().int().min(0).max(130),
-    blood_group: bloodGroupEnum,
-    emergency_contact_name: z.string().default(''),
-    emergency_contact_phone: z.string().default(''),
-    emergency_contact_relation: z.string().default(''),
-    medical_conditions: z.array(z.string().trim()).default([]),
-    current_medication: z.array(medicationItemSchema).default([]),
-    previous_surgeries: z.array(surgeryItemSchema).default([]),
-    allergies: z.array(z.string().trim()).default([]),
-    last_appointment_date: z.string().nullable().default(null),
-    is_doctor_verified: z.boolean().default(false),
+    full_name: z.string().nullable().optional().transform((val) => val?.trim() || 'Unknown Patient'),
+    contact_phone: z.string().nullable().optional().transform((val) => val || ''),
+    patient_code: z.string().nullable().optional().transform((val) => val?.trim() || ''),
+    age: z.coerce.number().int().min(0).max(130).nullable().optional().transform((val) => val ?? 0),
+    blood_group: z.preprocess(
+      (val) => (!val || typeof val !== 'string' || !['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Unknown'].includes(val) ? 'Unknown' : val),
+      bloodGroupEnum
+    ),
+    emergency_contact_name: z.string().nullable().optional().transform((val) => val || ''),
+    emergency_contact_phone: z.string().nullable().optional().transform((val) => val || ''),
+    emergency_contact_relation: z.string().nullable().optional().transform((val) => val || ''),
+    medical_conditions: z.array(z.string().trim()).nullable().optional().transform((val) => val || []),
+    current_medication: z.array(triageMedicationItemSchema).nullable().optional().transform((val) => val || []),
+    previous_surgeries: z.array(triageSurgeryItemSchema).nullable().optional().transform((val) => val || []),
+    allergies: z.array(z.string().trim()).nullable().optional().transform((val) => val || []),
+    last_appointment_date: z.string().nullable().optional().default(null),
+    is_doctor_verified: z.boolean().nullable().optional().transform((val) => Boolean(val)),
     updated_at: z.string().nullable().optional().transform((val) => val || ''),
   })
   .passthrough()

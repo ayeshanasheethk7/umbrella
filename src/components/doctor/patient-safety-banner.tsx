@@ -44,13 +44,13 @@ export const PatientSafetyBanner: React.FC<PatientSafetyBannerProps> = ({
   return (
     <aside
       aria-label="Active Patient Safety Banner"
-      className="sticky top-16 z-30 w-full bg-surface/95 backdrop-blur-md border-b border-black/10 shadow-xs transition-all"
+      className="sticky top-16 z-30 w-full bg-white/80 backdrop-blur-xl border-b border-black/10 shadow-[0_4px_20px_rgba(14,116,144,0.06),inset_0_-1px_0_rgba(255,255,255,0.8)] transition-all"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Identity & Read-Only Indicator */}
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black/5 text-text-primary">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ios-glass-pill text-text-primary shadow-xs">
               <User className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -58,7 +58,7 @@ export const PatientSafetyBanner: React.FC<PatientSafetyBannerProps> = ({
                 <h2 className="text-base sm:text-lg font-bold tracking-tight text-text-primary leading-tight">
                   {fullName}
                 </h2>
-                <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-black/5 text-text-body-secondary font-semibold border border-black/10 select-all">
+                <span className="font-mono text-xs px-2.5 py-0.5 rounded-full ios-glass-pill text-text-body-secondary font-bold select-all shadow-xs">
                   {patientCode}
                 </span>
               </div>

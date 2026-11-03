@@ -37,7 +37,7 @@ export default defineConfig({
         deviceScaleFactor: 2,
         isMobile: true,
         hasTouch: true,
-        defaultBrowserType: 'chromium',
+        channel: 'msedge',
       },
     },
     {
@@ -47,7 +47,7 @@ export default defineConfig({
         deviceScaleFactor: 1,
         isMobile: false,
         hasTouch: false,
-        defaultBrowserType: 'chromium',
+        channel: 'msedge',
       },
     },
   ],

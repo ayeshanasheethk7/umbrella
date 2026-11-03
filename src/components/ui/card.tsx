@@ -8,15 +8,15 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', children, ...props }, ref) => {
     const variants = {
-      default: 'bg-surface border border-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]',
-      critical: 'bg-red-50/50 border border-clinical-critical/20 shadow-sm',
-      verified: 'bg-green-50/50 border border-clinical-verified/20 shadow-sm',
+      default: 'ios-glass-card',
+      critical: 'ios-glass-card-critical',
+      verified: 'ios-glass-card-verified',
     };
 
     return (
       <div
         ref={ref}
-        className={cn('rounded-[18px] p-6 text-text-primary', variants[variant], className)}
+        className={cn('rounded-[22px] p-6 text-text-primary transition-all duration-200', variants[variant], className)}
         {...props}
       >
         {children}

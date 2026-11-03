@@ -153,14 +153,14 @@ export const AppointmentManager: React.FC<AppointmentManagerProps> = ({
               <Card key={appt.id} className="p-4 sm:p-5">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-black/5 text-text-primary border border-black/10">
+                    <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-2xl ios-glass-pill text-text-primary shadow-xs">
                       <span className="text-[10px] uppercase font-bold text-text-body-secondary">{d.toLocaleDateString('en-US', { month: 'short' })}</span>
                       <span className="text-base font-extrabold leading-none">{d.getDate()}</span>
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-base font-bold text-text-primary">{appt.patient.fullName}</span>
-                        <span className="font-mono text-xs px-2 py-0.5 rounded bg-black/5 text-text-body-secondary font-semibold">{appt.patient.patientCode}</span>
+                        <span className="font-mono text-xs px-2.5 py-0.5 rounded-full ios-glass-pill text-text-body-secondary font-bold shadow-xs">{appt.patient.patientCode}</span>
                       </div>
                       <div className="flex items-center gap-1.5 text-xs text-text-body-secondary mt-1">
                         <Clock className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export const AppointmentManager: React.FC<AppointmentManagerProps> = ({
         description="Record final consultation assessment. Completing will sync summary notes with the patient's clinical file (D8)."
       >
         <form onSubmit={handleCompleteSubmit} className="space-y-4">
-          <div className="rounded-xl border border-black/10 bg-black/5 p-3 text-xs">
+          <div className="rounded-2xl ios-glass-card p-3.5 text-xs shadow-xs">
             <span className="font-semibold text-text-primary">Patient: {completingAppt?.patient.fullName}</span>
             <p className="text-text-body-secondary mt-0.5">Reason: {completingAppt?.reason}</p>
           </div>
@@ -231,7 +231,7 @@ export const AppointmentManager: React.FC<AppointmentManagerProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Clinical findings, instructions, and follow-up plan..."
-              className="w-full rounded-xl border border-black/10 bg-surface p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
+              className="w-full rounded-xl ios-glass-input p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
             />
           </div>
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-black/5">

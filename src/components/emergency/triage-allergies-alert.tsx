@@ -12,7 +12,7 @@ interface TriageAllergiesAlertProps {
 export const TriageAllergiesAlert: React.FC<TriageAllergiesAlertProps> = ({ allergies }) => {
   if (!allergies || allergies.length === 0) {
     return (
-      <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm">
+      <section className="ios-glass-card rounded-[22px] p-5">
         <div className="flex items-center gap-2 mb-2">
           <AlertOctagon className="w-5 h-5 text-text-body-secondary shrink-0" aria-hidden="true" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-text-body-secondary">
@@ -29,7 +29,7 @@ export const TriageAllergiesAlert: React.FC<TriageAllergiesAlertProps> = ({ alle
   return (
     <section
       role="alert"
-      className="bg-surface rounded-2xl p-5 border-2 border-clinical-critical bg-clinical-critical/5 shadow-sm"
+      className="rounded-[22px] border-2 border-clinical-critical bg-red-50/80 backdrop-blur-xl p-5 shadow-[0_6px_24px_rgba(255,59,48,0.1),inset_0_1px_0_rgba(255,255,255,0.9)]"
     >
       <div className="flex items-center gap-2 mb-3">
         <AlertOctagon className="w-5 h-5 text-clinical-critical-text shrink-0" aria-hidden="true" />
@@ -41,7 +41,7 @@ export const TriageAllergiesAlert: React.FC<TriageAllergiesAlertProps> = ({ alle
         {allergies.map((allergy, idx) => (
           <span
             key={idx}
-            className="px-3 py-1.5 bg-clinical-critical text-white text-sm font-bold rounded-xl shadow-xs"
+            className="px-3.5 py-1.5 bg-clinical-critical text-white text-sm font-bold rounded-xl shadow-[0_2px_8px_rgba(255,59,48,0.32),inset_0_1px_0_rgba(255,255,255,0.3)]"
           >
             {allergy}
           </span>

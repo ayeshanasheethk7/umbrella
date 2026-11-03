@@ -92,7 +92,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-xs font-medium text-text-body-secondary select-none shrink-0 self-start sm:self-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-pill text-xs font-medium text-text-body-secondary select-none shrink-0 self-start sm:self-center">
           <Lock className="h-3.5 w-3.5 text-accent-action" aria-hidden="true" />
           <span>Private: Excluded from emergency QR triage scan (N1)</span>
         </div>
@@ -101,7 +101,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
       <form onSubmit={handleSubmit} className="mt-6 space-y-6">
         {successMessage && (
           <div
-            className="p-3.5 rounded-xl bg-clinical-verified/10 border border-clinical-verified/30 text-sm text-clinical-verified-text flex items-center gap-2"
+            className="p-3.5 rounded-2xl ios-glass-card-verified text-sm text-clinical-verified-text flex items-center gap-2"
             role="status"
           >
             <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -111,7 +111,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
 
         {errorMessage && (
           <div
-            className="p-3.5 rounded-xl bg-clinical-critical/10 border border-clinical-critical/30 text-sm text-clinical-critical-text flex items-center gap-2"
+            className="p-3.5 rounded-2xl ios-glass-card-critical text-sm text-clinical-critical-text flex items-center gap-2"
             role="alert"
           >
             <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -169,7 +169,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
                 id="blood-group-select"
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value as BloodGroup)}
-                className="flex h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface px-3.5 py-2 text-base text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                className="flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
               >
                 {(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Unknown'] as BloodGroup[]).map(
                   (bg) => (

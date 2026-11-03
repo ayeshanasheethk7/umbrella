@@ -9,14 +9,12 @@ import {
   UserCheck,
   Stethoscope,
   ArrowRight,
-  Lock,
-  HeartPulse,
-  PhoneCall,
   Search,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { SafetyHighlights } from '@/components/home/safety-highlights';
 
 export default function HomePage() {
   const router = useRouter();
@@ -27,19 +25,41 @@ export default function HomePage() {
     e.preventDefault();
     const trimmed = tokenInput.trim();
     if (!trimmed) {
-      setTokenError('Please enter a token UUID or scan a QR code');
+      setTokenError('Please enter a QR token UUID or scan a QR code');
       return;
     }
 
-    // Direct routing to emergency triage page per Non-negotiable N1
-    router.push(`/emergency/${encodeURIComponent(trimmed)}`);
+    if (/^UMB-[A-Z0-9]+/i.test(trimmed)) {
+      setTokenError(
+        'Patient codes (UMB-...) can only be searched by licensed physicians in the Doctor Portal. Roadside emergency lookup requires the QR token UUID.'
+      );
+      return;
+    }
+
+    const uuidMatch = trimmed.match(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
+    );
+    if (uuidMatch) {
+      router.push(`/emergency/${uuidMatch[0].toLowerCase()}`);
+      return;
+    }
+
+    const hex32Match = trimmed.match(/[0-9a-f]{32}/i);
+    if (hex32Match) {
+      const h = hex32Match[0].toLowerCase();
+      const formatted = `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+      router.push(`/emergency/${formatted}`);
+      return;
+    }
+
+    setTokenError('Please enter a valid 36-character QR token UUID or scan the QR code.');
   };
 
   return (
     <div className="flex flex-col items-center justify-center">
       {/* Hero Section */}
       <section className="w-full max-w-5xl px-4 pt-16 pb-20 md:pt-24 md:pb-28 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-surface px-4 py-1.5 text-xs font-semibold text-text-primary shadow-xs mb-8">
+        <div className="inline-flex items-center gap-2 rounded-full ios-glass-pill px-4 py-1.5 text-xs font-semibold text-text-primary mb-8">
           <ShieldAlert className="h-4 w-4 text-clinical-critical" />
           <span>Zero-Login Emergency Roadside Triage Architecture</span>
         </div>
@@ -56,12 +76,12 @@ export default function HomePage() {
         {/* Emergency Direct Lookup Input Box */}
         <div
           id="emergency-lookup"
-          className="mt-10 mx-auto max-w-lg rounded-[22px] bg-surface p-4 sm:p-5 border border-black/10 shadow-ceiling"
+          className="mt-10 mx-auto max-w-lg rounded-[24px] ios-glass-dock p-5 sm:p-6"
         >
           <form onSubmit={handleLookup} className="space-y-3">
             <div className="flex items-center gap-2 text-left px-1">
               <QrCode className="h-5 w-5 text-clinical-critical" />
-              <span className="text-sm font-semibold text-text-primary">
+              <span className="text-sm font-bold text-text-primary">
                 First Responder Direct Token Access
               </span>
             </div>
@@ -82,7 +102,7 @@ export default function HomePage() {
                 type="submit"
                 variant="destructive"
                 size="default"
-                className="font-semibold shrink-0"
+                className="font-bold shrink-0"
               >
                 <Search className="h-4 w-4 mr-1.5" />
                 Access Triage
@@ -96,7 +116,7 @@ export default function HomePage() {
       </section>
 
       {/* Gateway Portals Section */}
-      <section className="w-full bg-surface border-y border-black/10 py-16 md:py-24">
+      <section className="w-full py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary">
@@ -109,7 +129,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Patient Portal Gateway Card */}
-            <Card className="flex flex-col justify-between border border-black/10 hover:border-black/20 transition-all shadow-sm">
+            <Card className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black/5 text-accent-action mb-4">
                   <UserCheck className="h-6 w-6" />
@@ -154,7 +174,7 @@ export default function HomePage() {
             </Card>
 
             {/* Doctor Portal Gateway Card */}
-            <Card className="flex flex-col justify-between border border-black/10 hover:border-black/20 transition-all shadow-sm">
+            <Card className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black/5 text-clinical-critical mb-4">
                   <Stethoscope className="h-6 w-6" />
@@ -202,42 +222,7 @@ export default function HomePage() {
       </section>
 
       {/* Safety & Invariant Highlights */}
-      <section className="w-full max-w-5xl px-4 py-16 md:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-[18px] bg-surface p-6 border border-black/10 shadow-xs">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/5 text-clinical-critical mb-4">
-              <PhoneCall className="h-5 w-5" />
-            </div>
-            <h3 className="text-base font-semibold text-text-primary">56px One-Tap Call</h3>
-            <p className="mt-2 text-xs text-text-body-secondary leading-relaxed">
-              First responders can immediately dial primary emergency contacts directly from roadside triage
-              screens with zero delay or login gates.
-            </p>
-          </div>
-
-          <div className="rounded-[18px] bg-surface p-6 border border-black/10 shadow-xs">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/5 text-accent-action mb-4">
-              <Lock className="h-5 w-5" />
-            </div>
-            <h3 className="text-base font-semibold text-text-primary">Zero Address Leaks (N1)</h3>
-            <p className="mt-2 text-xs text-text-body-secondary leading-relaxed">
-              Residential addresses and dependents are completely excluded from emergency database RPC projections,
-              preventing physical home burglaries during accidents.
-            </p>
-          </div>
-
-          <div className="rounded-[18px] bg-surface p-6 border border-black/10 shadow-xs">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/5 text-clinical-verified mb-4">
-              <HeartPulse className="h-5 w-5" />
-            </div>
-            <h3 className="text-base font-semibold text-text-primary">Verified Clinical Badges</h3>
-            <p className="mt-2 text-xs text-text-body-secondary leading-relaxed">
-              Clear visual distinction between patient self-reported baselines and licensed physician
-              verified medical history.
-            </p>
-          </div>
-        </div>
-      </section>
+      <SafetyHighlights />
     </div>
   );
 }

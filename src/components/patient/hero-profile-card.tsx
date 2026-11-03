@@ -58,7 +58,7 @@ export const HeroProfileCard: React.FC<HeroProfileCardProps> = ({
         {/* Left: Avatar & Name */}
         <div className="flex items-center gap-4">
           <div
-            className="h-14 w-14 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center text-text-primary font-bold text-xl select-none shrink-0"
+            className="h-14 w-14 rounded-2xl ios-glass-pill flex items-center justify-center text-text-primary font-bold text-xl select-none shrink-0 shadow-xs"
             aria-hidden="true"
           >
             {initials}
@@ -92,7 +92,7 @@ export const HeroProfileCard: React.FC<HeroProfileCardProps> = ({
       <div className="mt-6 pt-5 border-t border-black/5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           {/* Patient Code with Copy Feedback */}
-          <div className="inline-flex items-center gap-2 bg-black/5 rounded-xl px-3 py-1.5 border border-black/10">
+          <div className="inline-flex items-center gap-2 ios-glass-pill px-3 py-1.5 shadow-xs">
             <span className="text-xs uppercase font-semibold tracking-wider text-text-body-secondary">
               ID Code
             </span>
@@ -117,7 +117,7 @@ export const HeroProfileCard: React.FC<HeroProfileCardProps> = ({
           </div>
 
           {/* Age */}
-          <div className="inline-flex items-center gap-1.5 bg-black/5 rounded-xl px-3 py-1.5 border border-black/10 text-sm font-medium text-text-primary">
+          <div className="inline-flex items-center gap-1.5 ios-glass-pill px-3 py-1.5 text-sm font-medium text-text-primary shadow-xs">
             <User className="h-3.5 w-3.5 text-text-body-secondary" aria-hidden="true" />
             <span>{age} yrs</span>
           </div>

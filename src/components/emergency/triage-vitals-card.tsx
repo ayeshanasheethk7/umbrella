@@ -24,13 +24,13 @@ export const TriageVitalsCard: React.FC<TriageVitalsCardProps> = ({
   isDoctorVerified,
 }) => {
   return (
-    <section className="bg-surface rounded-2xl p-5 border border-black/10 shadow-sm space-y-4">
+    <section className="ios-glass-card rounded-[22px] p-5 sm:p-6 space-y-4">
       {/* Verification Status Banner */}
       <div
-        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold select-none ${
+        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold select-none backdrop-blur-md ${
           isDoctorVerified
-            ? 'bg-clinical-verified/10 text-clinical-verified-text border border-clinical-verified/30'
-            : 'bg-clinical-pending/10 text-clinical-pending-text border border-clinical-pending/30'
+            ? 'bg-clinical-verified/12 text-clinical-verified-text border border-clinical-verified/30'
+            : 'bg-clinical-pending/12 text-clinical-pending-text border border-clinical-pending/30'
         }`}
       >
         {isDoctorVerified ? (

@@ -31,7 +31,6 @@ export const Modal: React.FC<ModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    // Save previous active element to restore focus on unmount/close
     previousActiveElementRef.current = document.activeElement as HTMLElement | null;
 
     const getFocusableElements = (): HTMLElement[] => {
@@ -43,7 +42,6 @@ export const Modal: React.FC<ModalProps> = ({
       );
     };
 
-    // Auto-focus first focusable element on open
     const focusTimer = setTimeout(() => {
       const focusable = getFocusableElements();
       if (focusable.length > 0) {
@@ -60,7 +58,6 @@ export const Modal: React.FC<ModalProps> = ({
         return;
       }
 
-      // Keyboard focus trap: Tab and Shift+Tab loop within modal
       if (e.key === 'Tab') {
         const focusable = getFocusableElements();
         if (focusable.length === 0) {
@@ -114,7 +111,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/35 backdrop-blur-md"
             onClick={() => {
               if (!isDestructive) onClose();
             }}
@@ -129,12 +126,12 @@ export const Modal: React.FC<ModalProps> = ({
             animate="visible"
             exit="exit"
             className={cn(
-              'relative z-10 w-full max-w-lg rounded-[20px] bg-surface p-6 shadow-2xl border border-black/10 focus:outline-none'
+              'relative z-10 w-full max-w-lg rounded-[26px] bg-white/85 backdrop-blur-2xl p-6 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] border border-black/10 focus:outline-none'
             )}
           >
             <div className="flex items-start justify-between pb-4">
               <div>
-                <h2 id="modal-title" className="text-xl font-semibold text-text-primary tracking-[-0.022em]">
+                <h2 id="modal-title" className="text-xl font-bold text-text-primary tracking-[-0.022em]">
                   {title}
                 </h2>
                 {description && (

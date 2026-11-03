@@ -12,7 +12,7 @@ export default function PatientLoading() {
       {/* Responsive Bento Grid Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Row 1: Hero Profile Card Skeleton (8 cols) */}
-        <div className="lg:col-span-8 rounded-[18px] bg-surface border border-black/10 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] space-y-4">
+        <div className="lg:col-span-8 rounded-[22px] ios-glass-card p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="space-y-2">
               <div className="h-6 w-48 bg-black/10 rounded-md" />
@@ -31,14 +31,14 @@ export default function PatientLoading() {
         </div>
 
         {/* Row 1: QR Studio Skeleton (4 cols) */}
-        <div className="lg:col-span-4 rounded-[18px] bg-surface border border-black/10 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center space-y-3">
+        <div className="lg:col-span-4 rounded-[22px] ios-glass-card p-6 shadow-xs flex flex-col items-center justify-center space-y-3">
           <div className="h-5 w-32 bg-black/10 rounded-md" />
           <div className="h-44 w-44 bg-black/10 rounded-xl" />
           <div className="h-4 w-28 bg-black/5 rounded" />
         </div>
 
         {/* Row 2: Emergency Contact Skeleton (4 cols) */}
-        <div className="lg:col-span-4 rounded-[18px] bg-surface border border-black/10 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] space-y-3">
+        <div className="lg:col-span-4 rounded-[22px] ios-glass-card p-6 shadow-xs space-y-3">
           <div className="h-5 w-36 bg-black/10 rounded-md" />
           <div className="space-y-2 pt-2">
             <div className="h-4 w-28 bg-black/5 rounded" />
@@ -48,7 +48,7 @@ export default function PatientLoading() {
         </div>
 
         {/* Row 2: Medical Overview Skeleton (8 cols) */}
-        <div className="lg:col-span-8 rounded-[18px] bg-surface border border-black/10 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] space-y-4">
+        <div className="lg:col-span-8 rounded-[22px] ios-glass-card p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="h-5 w-40 bg-black/10 rounded-md" />
             <div className="h-6 w-20 bg-black/10 rounded-full" />
@@ -66,7 +66,7 @@ export default function PatientLoading() {
         </div>
 
         {/* Row 3: Demographics Skeleton (12 cols) */}
-        <div className="lg:col-span-12 rounded-[18px] bg-surface border border-black/10 p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] space-y-4">
+        <div className="lg:col-span-12 rounded-[22px] ios-glass-card p-6 shadow-xs space-y-4">
           <div className="h-5 w-48 bg-black/10 rounded-md" />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             {[1, 2, 3].map((i) => (

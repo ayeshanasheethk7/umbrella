@@ -133,7 +133,7 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
           }}
           onKeyDown={handleKeyDown}
           placeholder="Lookup patient by UMB-XXXXXX, full name, phone, or UUID..."
-          className="h-[44px] min-h-[44px] w-full rounded-xl border border-black/10 bg-surface pl-10 pr-12 text-sm text-text-primary placeholder:text-text-secondary shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action transition-all"
+          className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input pl-10 pr-12 text-sm text-text-primary placeholder:text-text-secondary shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action transition-all"
         />
         {query && (
           <button
@@ -164,7 +164,7 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
         <div
           id="patient-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-80 overflow-y-auto rounded-2xl border border-black/10 bg-surface p-2 shadow-ceiling"
+          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-[22px] border border-black/10 bg-white/85 backdrop-blur-2xl p-2 shadow-[0_16px_40px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]"
         >
           {error && (
             <div className="p-3 text-xs text-clinical-critical-text font-medium text-center">

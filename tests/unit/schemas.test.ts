@@ -118,6 +118,31 @@ describe('Tier 1: Zod Runtime Schemas — Happy-Path Isolation', () => {
     expect(res.full_name).toBe('David Kim');
     expect(res.is_doctor_verified).toBe(true);
   });
+
+  it('T1-TRIAGE-02: resiliently parses triage records with null database fields', () => {
+    const res = emergencyTriageSchema.parse({
+      full_name: null,
+      contact_phone: null,
+      patient_code: null,
+      age: null,
+      blood_group: null,
+      emergency_contact_name: null,
+      emergency_contact_phone: null,
+      emergency_contact_relation: null,
+      medical_conditions: null,
+      current_medication: null,
+      previous_surgeries: null,
+      allergies: null,
+      last_appointment_date: null,
+      is_doctor_verified: null,
+      updated_at: null,
+    });
+    expect(res.full_name).toBe('Unknown Patient');
+    expect(res.contact_phone).toBe('');
+    expect(res.patient_code).toBe('');
+    expect(res.blood_group).toBe('Unknown');
+    expect(res.is_doctor_verified).toBe(false);
+  });
 });
 
 describe('Tier 2: Zod Runtime Schemas — Boundaries & Corner Cases', () => {

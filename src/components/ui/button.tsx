@@ -28,21 +28,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-xl transition-colors duration-150 ' +
+      'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 ' +
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:ring-offset-2 ' +
       'disabled:pointer-events-none disabled:opacity-50 select-none';
 
     const variants = {
       primary:
-        'bg-accent-action text-white hover:bg-accent-action-hover active:bg-accent-action-active shadow-sm',
+        'bg-accent-action text-white shadow-[0_2px_10px_rgba(2,132,199,0.32),inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-accent-action-hover active:bg-accent-action-active',
       secondary:
-        'bg-surface text-text-primary border border-black/10 hover:bg-black/5 active:bg-black/10',
+        'bg-white/70 backdrop-blur-md text-text-primary border border-black/10 shadow-[0_2px_8px_rgba(0,0,0,0.03),inset_0_1px_0_rgba(255,255,255,0.85)] hover:bg-white/85 active:bg-white/60',
       destructive:
-        'bg-clinical-critical text-white hover:bg-clinical-critical-hover active:bg-clinical-critical-active shadow-sm',
+        'bg-clinical-critical text-white shadow-[0_4px_16px_rgba(255,59,48,0.32),inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-clinical-critical-hover active:bg-clinical-critical-active',
       ghost:
         'bg-transparent text-text-primary hover:bg-black/5 active:bg-black/10',
       emergency:
-        'bg-clinical-critical text-white font-bold text-lg hover:bg-clinical-critical-hover active:bg-clinical-critical-active shadow-md',
+        'bg-clinical-critical text-white font-extrabold text-lg shadow-[0_6px_22px_rgba(255,59,48,0.38),inset_0_1px_0_rgba(255,255,255,0.35)] hover:bg-clinical-critical-hover active:bg-clinical-critical-active',
     };
 
     const sizes = {

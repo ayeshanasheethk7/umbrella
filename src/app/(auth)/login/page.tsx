@@ -80,10 +80,10 @@ function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-md bg-surface shadow-ceiling border border-black/10">
+    <Card className="w-full max-w-md shadow-[0_20px_50px_rgba(14,116,144,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
       <CardHeader className="text-center pb-6">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-black/5 text-accent-action">
-          <Shield className="h-6 w-6" aria-hidden="true" />
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl ios-glass-pill text-accent-action shadow-xs">
+          <Shield className="h-7 w-7" aria-hidden="true" />
         </div>
         <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
           Sign In to Umbrella
@@ -96,7 +96,7 @@ function LoginForm() {
       <CardContent>
         {authError && (
           <div
-            className="mb-5 flex items-start gap-3 rounded-xl border border-clinical-critical/30 bg-clinical-critical/10 p-3.5 text-sm text-clinical-critical-text"
+            className="mb-5 flex items-start gap-3 rounded-2xl ios-glass-card-critical p-4 text-sm text-clinical-critical-text"
             role="alert"
           >
             <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />

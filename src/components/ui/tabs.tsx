@@ -31,7 +31,7 @@ export const Tabs: React.FC<TabsProps> = ({
       role="tablist"
       aria-orientation="horizontal"
       className={cn(
-        'inline-flex h-[44px] min-h-[44px] items-center rounded-xl bg-black/5 p-1 text-sm font-medium',
+        'inline-flex h-[44px] min-h-[44px] items-center rounded-2xl bg-black/[0.04] backdrop-blur-md border border-black/5 p-1 text-sm font-medium',
         className
       )}
     >
@@ -45,7 +45,7 @@ export const Tabs: React.FC<TabsProps> = ({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'relative z-10 flex h-full items-center justify-center px-4 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action rounded-lg select-none',
+              'relative z-10 flex h-full items-center justify-center px-4 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action rounded-xl select-none',
               isActive
                 ? 'text-text-primary font-semibold'
                 : 'text-text-body-secondary hover:text-text-primary'
@@ -55,7 +55,7 @@ export const Tabs: React.FC<TabsProps> = ({
               <motion.div
                 layoutId={layoutId}
                 transition={segmentedPillTransition}
-                className="absolute inset-0 z-[-1] rounded-lg bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.1),0_1px_2px_rgba(0,0,0,0.06)]"
+                className="absolute inset-0 z-[-1] rounded-xl bg-white/90 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]"
               />
             )}
             <span className="flex items-center gap-1.5">

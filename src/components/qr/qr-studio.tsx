@@ -124,7 +124,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
   };
 
   return (
-    <Card className={`p-6 border-black/10 bg-surface shadow-xs space-y-5 ${className}`}>
+    <Card className={`p-6 space-y-5 ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-black/5 pb-4">
         <div>
           <div className="flex items-center gap-2">
@@ -136,14 +136,14 @@ export const QrStudio: React.FC<QrStudioProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-black/10 bg-canvas p-1" role="tablist">
+        <div className="inline-flex rounded-full ios-glass-dock p-1" role="tablist">
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'qr'}
             onClick={() => setActiveTab('qr')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 ${
-              activeTab === 'qr' ? 'bg-surface text-text-primary shadow-xs' : 'text-text-body-secondary'
+            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 ${
+              activeTab === 'qr' ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
             }`}
           >
             <QrCode className="h-3.5 w-3.5" />
@@ -154,8 +154,8 @@ export const QrStudio: React.FC<QrStudioProps> = ({
             role="tab"
             aria-selected={activeTab === 'card'}
             onClick={() => setActiveTab('card')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors flex items-center gap-1.5 ${
-              activeTab === 'card' ? 'bg-surface text-text-primary shadow-xs' : 'text-text-body-secondary'
+            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 ${
+              activeTab === 'card' ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
             }`}
           >
             <CreditCard className="h-3.5 w-3.5" />
@@ -165,14 +165,14 @@ export const QrStudio: React.FC<QrStudioProps> = ({
       </div>
 
       {rotateSuccess && (
-        <div role="status" className="p-3 bg-clinical-verified/10 border border-clinical-verified/30 rounded-xl flex items-start gap-2.5 text-xs text-clinical-verified-text">
+        <div role="status" className="p-3.5 rounded-2xl ios-glass-card-verified flex items-start gap-2.5 text-xs text-clinical-verified-text">
           <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{rotateSuccess}</span>
         </div>
       )}
 
       {rotateError && (
-        <div role="alert" className="p-3 bg-clinical-critical/10 border border-clinical-critical/30 rounded-xl flex items-start gap-2.5 text-xs text-clinical-critical-text">
+        <div role="alert" className="p-3.5 rounded-2xl ios-glass-card-critical flex items-start gap-2.5 text-xs text-clinical-critical-text">
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{rotateError}</span>
         </div>
@@ -181,7 +181,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
       <div className={activeTab === 'qr' ? 'flex flex-col items-center space-y-4' : 'hidden'}>
         <div
           ref={qrContainerRef}
-          className="w-[224px] h-[224px] sm:w-[240px] sm:h-[240px] flex items-center justify-center p-3 bg-surface rounded-2xl border-2 border-black/10 shadow-xs"
+          className="w-[224px] h-[224px] sm:w-[240px] sm:h-[240px] flex items-center justify-center p-3 bg-white rounded-2xl border border-black/10 shadow-md"
         >
           {!mounted || !emergencyUrl ? (
             <div className="w-full h-full bg-black/5 rounded-xl animate-pulse flex items-center justify-center">
@@ -201,7 +201,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
         </div>
 
         <div className="text-center space-y-1">
-          <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-canvas border border-black/10 text-text-body-secondary">
+          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold ios-glass-pill text-text-body-secondary shadow-xs">
             ID: {patientCode}
           </span>
           <p className="text-xs text-text-body-secondary max-w-xs">

@@ -126,7 +126,7 @@ export default async function RootLayout({
                   <form action={handleLogout}>
                     <button
                       type="submit"
-                      className="inline-flex h-[44px] min-h-[44px] items-center gap-1.5 rounded-lg border border-black/10 bg-surface px-4 text-xs font-medium text-text-primary hover:bg-black/5 active:bg-black/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                      className="inline-flex h-[44px] min-h-[44px] items-center gap-1.5 rounded-full ios-glass-pill px-4 text-xs font-semibold text-text-primary hover:bg-white/90 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-xs"
                       aria-label="Sign out of Umbrella"
                     >
                       <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -138,13 +138,13 @@ export default async function RootLayout({
                 <div className="flex items-center gap-2">
                   <Link
                     href="/login"
-                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-lg px-4 text-xs font-medium text-text-primary hover:bg-black/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full ios-glass-pill px-4 text-xs font-semibold text-text-primary hover:bg-white/90 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-xs"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/signup"
-                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-lg bg-accent-action px-4 text-xs font-semibold text-white hover:bg-accent-action-hover active:bg-accent-action-active transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-xs"
+                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full bg-accent-action px-5 text-xs font-bold text-white hover:bg-accent-action-hover active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-[0_4px_14px_rgba(2,132,199,0.35),inset_0_1px_0_rgba(255,255,255,0.4)]"
                   >
                     Sign Up
                   </Link>
@@ -156,7 +156,7 @@ export default async function RootLayout({
           {/* Mobile Responsive Navigation Bar */}
           <nav
             aria-label="Mobile navigation"
-            className="flex md:hidden items-center justify-around border-t border-black/5 bg-surface/80 px-4 py-1 text-xs font-medium text-text-body-secondary"
+            className="flex md:hidden items-center justify-around border-t border-black/10 bg-white/75 backdrop-blur-xl px-4 py-1 text-xs font-medium text-text-body-secondary"
           >
             <Link
               href="/#emergency-lookup"
@@ -187,7 +187,7 @@ export default async function RootLayout({
         </MotionConfig>
 
         {/* Global Footer */}
-        <footer className="w-full border-t border-black/10 bg-surface py-8 text-center text-xs text-text-body-secondary">
+        <footer className="w-full border-t border-black/10 bg-white/60 backdrop-blur-lg py-8 text-center text-xs text-text-body-secondary">
           <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-text-primary font-medium">
               <Shield className="h-4 w-4 text-clinical-critical" />
