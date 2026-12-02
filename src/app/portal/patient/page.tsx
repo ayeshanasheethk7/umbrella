@@ -4,9 +4,12 @@ import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { HeroProfileCard } from '@/components/patient/hero-profile-card';
 import { QrStudio } from '@/components/qr/qr-studio';
-import { EmergencyQrCard } from '@/components/patient/emergency-qr-card';
 import { EmergencyContactCard } from '@/components/patient/emergency-contact-card';
 import { MedicalOverviewCard } from '@/components/patient/medical-overview-card';
+import {
+  PatientAppointmentsCard,
+  type PatientAppointmentItem,
+} from '@/components/patient/patient-appointments-card';
 import { BaselineEditor } from '@/components/patient/baseline-editor';
 import { DemographicsCard } from '@/components/patient/demographics-card';
 import { Card } from '@/components/ui/card';
@@ -16,15 +19,25 @@ import type {
   AccountRow,
   PatientProfileRow,
   ClinicalRecordRow,
+  AppointmentStatus,
   SpouseDependent,
   MedicationItem,
   SurgeryItem,
 } from '@/lib/supabase/types';
 
 export const metadata: Metadata = {
-  title: 'Patient Medical ID Portal — Umbrella',
+  title: 'Patient Medical ID Portal — MediQR',
   description: 'Manage emergency ID credentials, vital medical demographics, and baseline health records.',
 };
+
+interface PatientApptQueryRow {
+  id: string;
+  scheduled_at: string;
+  status: string;
+  reason: string;
+  clinical_notes: string | null;
+  accounts: { full_name: string; specialization: string | null } | { full_name: string; specialization: string | null }[] | null;
+}
 
 /**
  * Server Component: Entry point for /portal/patient
@@ -33,7 +46,6 @@ export const metadata: Metadata = {
 export default async function PatientPortalPage() {
   const supabase = createClient();
 
-  // 1. Invariant N3: Identify caller strictly with auth.getUser()
   const {
     data: { user },
     error: authError,
@@ -43,8 +55,7 @@ export default async function PatientPortalPage() {
     redirect('/login?next=/portal/patient');
   }
 
-  // 2. Fetch Account, Patient Profile, and Clinical Record concurrently
-  const [accountRes, profileRes, clinicalRes] = await Promise.all([
+  const [accountRes, profileRes, clinicalRes, appointmentsRes] = await Promise.all([
     supabase
       .from('accounts')
       .select('id, email, role, full_name, contact_phone, created_at, updated_at')
@@ -64,13 +75,19 @@ export default async function PatientPortalPage() {
       )
       .eq('patient_id', user.id)
       .single(),
+    supabase
+      .from('appointments')
+      .select(
+        'id, scheduled_at, status, reason, clinical_notes, accounts!appointments_doctor_id_fkey(full_name, specialization)'
+      )
+      .eq('patient_id', user.id)
+      .order('scheduled_at', { ascending: false }),
   ]);
 
-  // Account Fetch Error / Missing Account
   if (accountRes.error || !accountRes.data) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center p-6 bg-canvas">
-        <Card className="max-w-md w-full ios-glass-card-critical p-6 text-center shadow-md">
+        <Card className="max-w-md w-full ios-glass-card-critical p-6 text-center">
           <AlertCircle className="mx-auto h-10 w-10 text-clinical-critical mb-3" />
           <h2 className="text-lg font-semibold text-text-primary">Account Profile Unavailable</h2>
           <p className="text-sm text-text-body-secondary mt-1">
@@ -88,16 +105,14 @@ export default async function PatientPortalPage() {
 
   const account = accountRes.data as AccountRow;
 
-  // Role Gate: Redirect physicians away from patient portal
   if (account.role === 'doctor') {
     redirect('/portal/doctor');
   }
 
-  // Handle Missing Profile
   if (profileRes.error || !profileRes.data) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center p-6 bg-canvas">
-        <Card className="max-w-md w-full ios-glass-card p-6 text-center shadow-md">
+        <Card className="max-w-md w-full ios-glass-card p-6 text-center">
           <RefreshCw className="mx-auto h-10 w-10 text-clinical-pending-text mb-3 animate-spin" />
           <h2 className="text-lg font-semibold text-text-primary">Profile Initializing</h2>
           <p className="text-sm text-text-body-secondary mt-1">
@@ -115,7 +130,6 @@ export default async function PatientPortalPage() {
 
   const profile = profileRes.data as PatientProfileRow;
 
-  // Clinical record fallback
   const clinical: ClinicalRecordRow = (clinicalRes.data as ClinicalRecordRow) || {
     patient_id: user.id,
     medical_conditions: [],
@@ -130,7 +144,6 @@ export default async function PatientPortalPage() {
     updated_at: new Date().toISOString(),
   };
 
-  // Safely parse JSON arrays
   const parsedDependents: SpouseDependent[] = Array.isArray(profile.spouse_dependents)
     ? (profile.spouse_dependents as unknown as SpouseDependent[])
     : [];
@@ -143,7 +156,21 @@ export default async function PatientPortalPage() {
     ? (clinical.previous_surgeries as unknown as SurgeryItem[])
     : [];
 
-  // Look up verifying doctor name if doctor verified
+  const parsedAppointments: PatientAppointmentItem[] = (
+    (appointmentsRes.data || []) as unknown as PatientApptQueryRow[]
+  ).map((row) => {
+    const doc = Array.isArray(row.accounts) ? row.accounts[0] : row.accounts;
+    return {
+      id: row.id,
+      scheduled_at: row.scheduled_at,
+      status: row.status as AppointmentStatus,
+      reason: row.reason,
+      clinical_notes: row.clinical_notes,
+      doctorName: doc?.full_name || null,
+      doctorSpecialization: doc?.specialization || null,
+    };
+  });
+
   let verifyingDoctorName: string | null = null;
   if (clinical.is_doctor_verified && clinical.last_updated_by_doctor_id) {
     const { data: doctorAccount } = await supabase
@@ -155,12 +182,14 @@ export default async function PatientPortalPage() {
     verifyingDoctorName = doctorAccount?.full_name || null;
   }
 
+  const conditions = clinical.medical_conditions || [];
+  const allergies = clinical.allergies || [];
+
   return (
-    <main className="min-h-screen bg-canvas p-6 max-w-7xl mx-auto space-y-4">
-      {/* Responsive Bento Grid (12-col Desktop, 1-col Mobile, 16px Gap) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Row 1: Hero Identity Card (8 cols) & Emergency QR Studio (4 cols) */}
-        <div className="lg:col-span-8">
+    <main className="min-h-screen bg-canvas p-6 max-w-7xl mx-auto">
+      {/* Balanced 2-Column Asymmetric Bento Grid (16px gap, zero empty voids) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-8 space-y-4">
           <HeroProfileCard
             fullName={account.full_name}
             email={account.email}
@@ -168,34 +197,14 @@ export default async function PatientPortalPage() {
             age={profile.age}
             bloodGroup={profile.blood_group}
             isDoctorVerified={clinical.is_doctor_verified}
+            allergiesCount={allergies.length}
+            medicationsCount={parsedMedications.length}
+            conditionsCount={conditions.length}
           />
-        </div>
 
-        <div className="lg:col-span-4">
-          <QrStudio
-            initialQrToken={profile.qr_token}
-            patientCode={profile.patient_code}
-            patientName={account.full_name}
-            bloodGroup={profile.blood_group}
-            emergencyContactName={profile.emergency_contact_name}
-            emergencyContactPhone={profile.emergency_contact_phone}
-            emergencyContactRelation={profile.emergency_contact_relation}
-          />
-        </div>
-
-        {/* Row 2: Emergency Contact (4 cols) & Medical Overview (8 cols) */}
-        <div className="lg:col-span-4">
-          <EmergencyContactCard
-            contactName={profile.emergency_contact_name}
-            contactRelation={profile.emergency_contact_relation}
-            contactPhone={profile.emergency_contact_phone}
-          />
-        </div>
-
-        <div className="lg:col-span-8">
           <MedicalOverviewCard
-            conditions={clinical.medical_conditions || []}
-            allergies={clinical.allergies || []}
+            conditions={conditions}
+            allergies={allergies}
             medications={parsedMedications}
             surgeries={parsedSurgeries}
             isDoctorVerified={clinical.is_doctor_verified}
@@ -204,21 +213,17 @@ export default async function PatientPortalPage() {
             lastAppointmentSummary={clinical.last_appointment_summary}
             updatedAt={clinical.updated_at}
           />
-        </div>
 
-        {/* Disappearing Edit UI (DECISIONS D3 & D7): Only rendered when unverified */}
-        {!clinical.is_doctor_verified && (
-          <div className="lg:col-span-12">
+          <PatientAppointmentsCard appointments={parsedAppointments} />
+
+          {!clinical.is_doctor_verified && (
             <BaselineEditor
-              initialConditions={clinical.medical_conditions || []}
-              initialAllergies={clinical.allergies || []}
+              initialConditions={conditions}
+              initialAllergies={allergies}
               isDoctorVerified={clinical.is_doctor_verified}
             />
-          </div>
-        )}
+          )}
 
-        {/* Row 3: Demographics & Contacts Form (12 cols) */}
-        <div className="lg:col-span-12">
           <DemographicsCard
             initialFullName={account.full_name}
             initialContactPhone={account.contact_phone}
@@ -231,6 +236,24 @@ export default async function PatientPortalPage() {
             initialSpouseDependents={parsedDependents}
           />
         </div>
+
+        <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <QrStudio
+            initialQrToken={profile.qr_token}
+            patientCode={profile.patient_code}
+            patientName={account.full_name}
+            bloodGroup={profile.blood_group}
+            emergencyContactName={profile.emergency_contact_name}
+            emergencyContactPhone={profile.emergency_contact_phone}
+            emergencyContactRelation={profile.emergency_contact_relation}
+          />
+
+          <EmergencyContactCard
+            contactName={profile.emergency_contact_name}
+            contactRelation={profile.emergency_contact_relation}
+            contactPhone={profile.emergency_contact_phone}
+          />
+        </aside>
       </div>
     </main>
   );

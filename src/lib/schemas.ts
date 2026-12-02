@@ -5,6 +5,19 @@ export const uuidSchema = z.string().uuid('Invalid UUID format');
 export const phoneRegex = /^\+?[0-9\s\-().]{7,20}$/;
 export const surgeryYearRegex = /^(19|20)\d{2}$/;
 
+const ageSchema = z.coerce
+  .number({ invalid_type_error: 'Please enter a valid age between 0 and 130' })
+  .int('Age must be a whole number')
+  .min(0, 'Age must be 0 or greater')
+  .max(130, 'Age cannot exceed 130');
+
+const optionalEmergencyPhone = z
+  .string()
+  .trim()
+  .regex(phoneRegex, 'Please provide a valid emergency contact phone number')
+  .optional()
+  .or(z.literal(''));
+
 // Authentication schemas
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email('Please enter a valid email address').max(254),
@@ -18,7 +31,7 @@ export const patientSignupSchema = z.object({
   password: z.string().min(8, 'Password must be at least 8 characters long').max(128),
   fullName: z.string().trim().min(2, 'Full name must be at least 2 characters').max(100),
   contactPhone: z.string().trim().regex(phoneRegex, 'Please provide a valid contact phone number'),
-  age: z.coerce.number().int('Age must be a whole number').min(0).max(130),
+  age: ageSchema,
   bloodGroup: bloodGroupEnum,
   emergencyContactName: z.string().trim().min(2, 'Emergency contact name is required').max(100),
   emergencyContactPhone: z.string().trim().regex(phoneRegex, 'Emergency contact phone number must be a valid phone format'),
@@ -55,10 +68,10 @@ export const spouseDependentSchema = z.object({
 }));
 
 export const patientProfileSchema = z.object({
-  age: z.coerce.number().int().min(0).max(130),
+  age: ageSchema,
   bloodGroup: bloodGroupEnum,
   emergencyContactName: z.string().trim().max(100).default(''),
-  emergencyContactPhone: z.string().trim().default(''),
+  emergencyContactPhone: optionalEmergencyPhone.default(''),
   emergencyContactRelation: z.string().trim().max(50).default(''),
   residentialAddress: z.string().trim().max(255).default('').nullable().transform((val) => val || ''),
   spouseDependents: z.array(spouseDependentSchema).max(10).default([]),
@@ -68,10 +81,10 @@ export type PatientProfileInput = z.infer<typeof patientProfileSchema>;
 export const updateDemographicsSchema = z.object({
   fullName: z.string().trim().min(2, 'Full name must be at least 2 characters').max(100),
   contactPhone: z.string().trim().regex(phoneRegex, 'Please provide a valid contact phone number').optional().or(z.literal('')),
-  age: z.coerce.number().int('Age must be a whole number').min(0).max(130),
+  age: ageSchema,
   bloodGroup: bloodGroupEnum,
   emergencyContactName: z.string().trim().max(100).optional().or(z.literal('')),
-  emergencyContactPhone: z.string().trim().optional().or(z.literal('')),
+  emergencyContactPhone: optionalEmergencyPhone,
   emergencyContactRelation: z.string().trim().max(50).optional().or(z.literal('')),
   residentialAddress: z.string().trim().max(255).default('').nullable().transform((val) => val || ''),
   spouseDependents: z.array(spouseDependentSchema).max(10, 'Maximum 10 dependents allowed').default([]),

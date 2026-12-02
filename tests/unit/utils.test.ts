@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { safeNext, sanitizeTel, formatPhone, buildEmergencyUrl, cn } from '@/lib/utils';
+import { safeNext, sanitizeTel, formatPhone, buildEmergencyUrl, formatDoctorName, cn } from '@/lib/utils';
+import { mapAuthError, mapDbError } from '@/lib/errors';
 
 describe('Tier 1: Platform Utilities — Happy-Path Isolation', () => {
   it('T1-SAFENEXT-01: accepts standard relative paths for portal routing', () => {
@@ -139,5 +140,20 @@ describe('Tier 2: Platform Utilities — Boundaries & Adversarial Edge Cases', (
     expect(cn()).toBe('');
     expect(cn(null, undefined, false, '')).toBe('');
     expect(cn('first', [null, undefined, ['second', false]])).toBe('first second');
+  });
+
+  it('T2-DOCNAME-01: formatDoctorName prevents duplicate Dr. prefixes', () => {
+    expect(formatDoctorName('Dr. Sarah Jenkins')).toBe('Dr. Sarah Jenkins');
+    expect(formatDoctorName('dr. Marcus Vance')).toBe('dr. Marcus Vance');
+    expect(formatDoctorName('Sarah Jenkins')).toBe('Dr. Sarah Jenkins');
+    expect(formatDoctorName('')).toBe('Attending Physician');
+    expect(formatDoctorName(null)).toBe('Attending Physician');
+  });
+
+  it('T2-ERR-01: mapAuthError and mapDbError return friendly messages without raw internals', () => {
+    expect(mapAuthError(new TypeError('Failed to fetch'))).toContain('Unable to reach the authentication service');
+    expect(mapAuthError(new Error('Invalid login credentials'))).toContain('Invalid email or password');
+    expect(mapDbError(new Error('Record is already doctor-verified'), 'fallback')).toContain('officially verified by a physician');
+    expect(mapDbError(new Error('relation "public.accounts" violates check'), 'Friendly fallback')).toBe('Friendly fallback');
   });
 });

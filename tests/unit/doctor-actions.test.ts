@@ -21,14 +21,17 @@ describe('Tier 1: Doctor Actions Pure Logic — Happy-Path Isolation', () => {
     expect(escapeSearchTerm('\tTaylor\n')).toBe('Taylor');
   });
 
-  it('T1-CODE-01: PATIENT_CODE_REGEX matches standard uppercase code UMB-XXXXXX', () => {
+  it('T1-CODE-01: PATIENT_CODE_REGEX matches standard uppercase code UMB-XXXXXX and MQR-XXXXXX', () => {
     expect(PATIENT_CODE_REGEX.test('UMB-A1B2C3')).toBe(true);
     expect(PATIENT_CODE_REGEX.test('UMB-001122')).toBe(true);
+    expect(PATIENT_CODE_REGEX.test('MQR-A1B2C3')).toBe(true);
+    expect(PATIENT_CODE_REGEX.test('MQR-ALX001')).toBe(true);
   });
 
-  it('T1-CODE-02: PATIENT_CODE_REGEX matches lowercase code umb-xxxxxx case-insensitively', () => {
+  it('T1-CODE-02: PATIENT_CODE_REGEX matches lowercase code umb-xxxxxx and mqr-xxxxxx case-insensitively', () => {
     expect(PATIENT_CODE_REGEX.test('umb-a1b2c3')).toBe(true);
     expect(PATIENT_CODE_REGEX.test('umb-998877')).toBe(true);
+    expect(PATIENT_CODE_REGEX.test('mqr-alx001')).toBe(true);
   });
 
   it('T1-UUID-01: QR_TOKEN_UUID_REGEX matches standard RFC 4122 v4 lowercase UUID', () => {
@@ -51,8 +54,8 @@ describe('Tier 1: Doctor Actions Pure Logic — Happy-Path Isolation', () => {
   });
 
   it('T1-CLASS-01: classifySearchQuery classifies valid patient code and normalizes to uppercase', () => {
-    const res = classifySearchQuery('umb-a1b2c3');
-    expect(res).toEqual({ type: 'patient_code', sanitized: 'UMB-A1B2C3' });
+    expect(classifySearchQuery('umb-a1b2c3')).toEqual({ type: 'patient_code', sanitized: 'UMB-A1B2C3' });
+    expect(classifySearchQuery('mqr-alx001')).toEqual({ type: 'patient_code', sanitized: 'MQR-ALX001' });
   });
 
   it('T1-CLASS-02: classifySearchQuery classifies UUID query and normalizes to lowercase', () => {

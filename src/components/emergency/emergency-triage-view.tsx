@@ -5,7 +5,6 @@ import { TriageAllergiesAlert } from './triage-allergies-alert';
 import { TriageClinicalHistory } from './triage-clinical-history';
 import { TriageEscalationFooter } from './triage-escalation-footer';
 import { StickyEmergencyCallBar } from './sticky-emergency-call-bar';
-import { sanitizeTel } from '@/lib/utils';
 
 interface EmergencyTriageViewProps {
   triage: EmergencyTriageData;
@@ -23,24 +22,23 @@ interface EmergencyTriageViewProps {
 export const EmergencyTriageView: React.FC<EmergencyTriageViewProps> = ({ triage, token }) => {
   return (
     <div className="min-h-screen bg-canvas text-text-primary">
-      {/* Top Header Bar */}
+      {/* Single Clean Emergency Triage Header */}
       <header className="glass-header px-4 py-3 sticky top-0 z-30">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+        <div className="max-w-2xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-clinical-critical animate-pulse" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-full bg-clinical-critical shrink-0" aria-hidden="true" />
             <h1 className="text-xs font-extrabold uppercase tracking-wider text-text-primary">
-              Emergency Medical ID
+              MediQR &bull; Emergency Medical ID
             </h1>
           </div>
-          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-black/5 text-text-body-secondary">
+          <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/5 text-text-body-secondary">
             {triage.patient_code}
           </span>
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <main id="main-content" className="max-w-2xl mx-auto px-4 pt-4 pb-12 space-y-4">
-        {/* Vitals, Demographics, Blood Group & Verification Badge */}
+      {/* Main Content Area — optimized so critical vitals & allergies sit above the fold at 375x667 */}
+      <main id="main-content" className="max-w-2xl mx-auto px-4 pt-3 pb-12 space-y-3.5">
         <TriageVitalsCard
           fullName={triage.full_name}
           patientCode={triage.patient_code}
@@ -49,10 +47,8 @@ export const EmergencyTriageView: React.FC<EmergencyTriageViewProps> = ({ triage
           isDoctorVerified={triage.is_doctor_verified}
         />
 
-        {/* Critical Allergies Banner */}
         <TriageAllergiesAlert allergies={triage.allergies} />
 
-        {/* Clinical History: Conditions, Medications, Surgeries, Emergency Contact */}
         <TriageClinicalHistory
           medicalConditions={triage.medical_conditions}
           currentMedications={triage.current_medication}
@@ -64,11 +60,9 @@ export const EmergencyTriageView: React.FC<EmergencyTriageViewProps> = ({ triage
           updatedAt={triage.updated_at}
         />
 
-        {/* Doctor Portal Escalation Footer */}
         <TriageEscalationFooter token={token} />
       </main>
 
-      {/* Sticky 56px Emergency Call Button */}
       <StickyEmergencyCallBar
         contactName={triage.emergency_contact_name}
         contactPhone={triage.emergency_contact_phone}

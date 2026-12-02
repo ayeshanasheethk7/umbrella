@@ -11,11 +11,13 @@ import {
   AlertTriangle,
   CheckCircle2,
   CreditCard,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Modal } from '@/components/ui/modal';
 import { CardPreview } from '@/components/qr/card-preview';
+import { RotateTokenModal } from '@/components/qr/rotate-token-modal';
 import { buildEmergencyUrl } from '@/lib/utils';
 import { exportQrPng, exportCr80Pdf } from '@/lib/qr-export';
 import { rotateQrTokenAction } from '@/app/portal/patient/actions';
@@ -30,6 +32,16 @@ export interface QrStudioProps {
   emergencyContactPhone?: string;
   emergencyContactRelation?: string;
   className?: string;
+}
+
+function isPreviewOrLocalOrigin(origin: string): boolean {
+  try {
+    const hostname = new URL(origin).hostname.toLowerCase();
+    if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0') return true;
+    return hostname.endsWith('.vercel.app') && hostname.includes('-git-');
+  } catch {
+    return false;
+  }
 }
 
 export const QrStudio: React.FC<QrStudioProps> = ({
@@ -52,6 +64,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
   const [rotateError, setRotateError] = useState<string | null>(null);
   const [isExportingPng, setIsExportingPng] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const qrContainerRef = useRef<HTMLDivElement>(null);
 
@@ -61,12 +74,23 @@ export const QrStudio: React.FC<QrStudioProps> = ({
   }, []);
 
   const emergencyUrl = mounted && origin ? buildEmergencyUrl(origin, qrToken) : '';
+  const isNonProd = mounted && isPreviewOrLocalOrigin(origin);
 
-  const isNonProd =
-    mounted &&
-    (origin.includes('localhost') ||
-      origin.includes('127.0.0.1') ||
-      (origin.includes('.vercel.app') && !origin.includes('production')));
+  const handleCopyUrl = async () => {
+    if (!emergencyUrl) return;
+    try {
+      await navigator.clipboard.writeText(emergencyUrl);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = emergencyUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
 
   const handleConfirmRotation = async () => {
     setIsRotating(true);
@@ -76,7 +100,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
       const res = await rotateQrTokenAction();
       if (res.ok) {
         setQrToken(res.data.qrToken);
-        setRotateSuccess('Emergency QR code regenerated successfully. Please reprint or re-download your new card.');
+        setRotateSuccess('Emergency QR code regenerated. Please re-download and reprint your wallet card.');
         setIsRotateModalOpen(false);
       } else {
         setRotateError(res.error || 'Failed to rotate QR token.');
@@ -125,10 +149,10 @@ export const QrStudio: React.FC<QrStudioProps> = ({
 
   return (
     <Card className={`p-6 space-y-5 ${className}`}>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-black/5 pb-4">
+      <div className="flex flex-col gap-3 border-b border-black/5 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-accent-action" />
+            <QrCode className="h-5 w-5 text-accent-action" aria-hidden="true" />
             <h3 className="font-semibold text-text-primary text-base">Emergency QR Studio</h3>
           </div>
           <p className="text-xs text-text-body-secondary mt-0.5">
@@ -136,44 +160,38 @@ export const QrStudio: React.FC<QrStudioProps> = ({
           </p>
         </div>
 
-        <div className="inline-flex rounded-full ios-glass-dock p-1" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'qr'}
-            onClick={() => setActiveTab('qr')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 ${
-              activeTab === 'qr' ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
-            }`}
-          >
-            <QrCode className="h-3.5 w-3.5" />
-            <span>QR Code</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'card'}
-            onClick={() => setActiveTab('card')}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center gap-1.5 ${
-              activeTab === 'card' ? 'ios-glass-pill bg-white/90 text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
-            }`}
-          >
-            <CreditCard className="h-3.5 w-3.5" />
-            <span>Card Preview</span>
-          </button>
+        <div className="grid grid-cols-2 rounded-full bg-canvas border border-black/10 p-1" role="tablist">
+          {([
+            { id: 'qr' as const, label: 'QR Code', icon: <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
+            { id: 'card' as const, label: 'ID Card', icon: <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
+          ]).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`min-h-[44px] px-3 py-1.5 text-xs font-semibold rounded-full transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                activeTab === tab.id ? 'bg-surface text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       {rotateSuccess && (
         <div role="status" className="p-3.5 rounded-2xl ios-glass-card-verified flex items-start gap-2.5 text-xs text-clinical-verified-text">
-          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{rotateSuccess}</span>
         </div>
       )}
 
       {rotateError && (
         <div role="alert" className="p-3.5 rounded-2xl ios-glass-card-critical flex items-start gap-2.5 text-xs text-clinical-critical-text">
-          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{rotateError}</span>
         </div>
       )}
@@ -181,7 +199,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
       <div className={activeTab === 'qr' ? 'flex flex-col items-center space-y-4' : 'hidden'}>
         <div
           ref={qrContainerRef}
-          className="w-[224px] h-[224px] sm:w-[240px] sm:h-[240px] flex items-center justify-center p-3 bg-white rounded-2xl border border-black/10 shadow-md"
+          className="w-[224px] h-[224px] sm:w-[236px] sm:h-[236px] flex items-center justify-center p-3 bg-white rounded-2xl border border-black/10 shadow-sm"
         >
           {!mounted || !emergencyUrl ? (
             <div className="w-full h-full bg-black/5 rounded-xl animate-pulse flex items-center justify-center">
@@ -200,12 +218,12 @@ export const QrStudio: React.FC<QrStudioProps> = ({
           )}
         </div>
 
-        <div className="text-center space-y-1">
-          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold ios-glass-pill text-text-body-secondary shadow-xs">
+        <div className="text-center space-y-1.5">
+          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold ios-glass-pill text-text-body-secondary">
             ID: {patientCode}
           </span>
           <p className="text-xs text-text-body-secondary max-w-xs">
-            Point any mobile camera at this code to open public emergency triage page.
+            Point any mobile camera at this code to open the public emergency triage view.
           </p>
         </div>
       </div>
@@ -224,7 +242,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
 
       {isNonProd && (
         <div role="status" className="p-3 bg-clinical-pending/10 border border-clinical-pending/30 rounded-xl flex items-start gap-2.5 text-xs text-clinical-pending-text">
-          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-0.5">
             <span className="font-semibold">Testing environment</span>
             <p className="leading-relaxed">
@@ -234,89 +252,57 @@ export const QrStudio: React.FC<QrStudioProps> = ({
         </div>
       )}
 
-      <div className="pt-2 border-t border-black/5 space-y-3">
+      <div className="pt-2 border-t border-black/5 space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={handleExportPng}
-            disabled={!mounted || isExportingPng}
-            className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2"
-          >
-            <Download className="h-4 w-4" />
-            <span>{isExportingPng ? 'Generating PNG...' : 'Save PNG (Lock Screen)'}</span>
+          <Button type="button" variant="secondary" onClick={handleExportPng} disabled={!mounted || isExportingPng} className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2">
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{isExportingPng ? 'Generating...' : 'Save PNG'}</span>
           </Button>
-
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={handleExportPdf}
-            disabled={!mounted || isExportingPdf}
-            className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2"
-          >
-            <Printer className="h-4 w-4" />
-            <span>{isExportingPdf ? 'Generating PDF...' : 'Print ID Card (PDF)'}</span>
+          <Button type="button" variant="secondary" onClick={handleExportPdf} disabled={!mounted || isExportingPdf} className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2">
+            <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{isExportingPdf ? 'Generating...' : 'Print Card (PDF)'}</span>
           </Button>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-xs">
+        <Button type="button" variant="ghost" onClick={handleCopyUrl} disabled={!mounted || !emergencyUrl} className="w-full min-h-[44px] text-xs font-semibold border border-black/10">
+          {copiedLink ? (
+            <>
+              <Check className="h-4 w-4 mr-1.5 text-clinical-verified-text" aria-hidden="true" />
+              <span className="text-clinical-verified-text">Emergency Link Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-4 w-4 mr-1.5" aria-hidden="true" />
+              <span>Copy Emergency Triage Link</span>
+            </>
+          )}
+        </Button>
+
+        <div className="flex flex-col gap-1 pt-1 text-xs">
           <a
             href={mounted ? `/emergency/${qrToken}` : '#'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-accent-action hover:underline min-h-[44px] font-medium"
+            className="inline-flex items-center justify-center gap-1.5 text-accent-action hover:underline min-h-[44px] font-medium"
             aria-label="Preview emergency triage page in new tab"
           >
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Preview Public Emergency View</span>
           </a>
 
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => setIsRotateModalOpen(true)}
-            className="text-clinical-critical hover:bg-clinical-critical/10 min-h-[44px] text-xs font-medium"
-          >
-            <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
+          <Button type="button" variant="ghost" onClick={() => setIsRotateModalOpen(true)} className="text-clinical-critical-text hover:bg-clinical-critical/10 min-h-[44px] text-xs font-medium">
+            <RefreshCw className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
             <span>Regenerate Emergency QR Code</span>
           </Button>
         </div>
       </div>
 
-      <Modal
+      <RotateTokenModal
         isOpen={isRotateModalOpen}
-        onClose={() => !isRotating && setIsRotateModalOpen(false)}
-        title="Regenerate Emergency QR Code?"
-        description="Your current QR code will stop working immediately. Printed or saved copies will show 'not found'. Continue?"
-        isDestructive={true}
-        footer={
-          <div className="flex items-center justify-end gap-3 w-full">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => setIsRotateModalOpen(false)}
-              disabled={isRotating}
-              className="min-h-[44px]"
-            >
-              Keep Current Token
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={handleConfirmRotation}
-              isLoading={isRotating}
-              disabled={isRotating}
-              className="min-h-[44px]"
-            >
-              Regenerate Token
-            </Button>
-          </div>
-        }
-      >
-        <p className="py-2 text-xs text-text-body-secondary">
-          Regenerating your token invalidates all printed cards immediately. You will need to download and reprint your emergency ID card.
-        </p>
-      </Modal>
+        isRotating={isRotating}
+        onClose={() => setIsRotateModalOpen(false)}
+        onConfirm={handleConfirmRotation}
+      />
     </Card>
   );
 };

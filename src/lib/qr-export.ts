@@ -126,7 +126,7 @@ export async function exportQrPng({
         const downloadUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = downloadUrl;
-        a.download = `umbrella-emergency-id-${patientCode}.png`;
+        a.download = `mediqr-emergency-id-${patientCode}.png`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -186,7 +186,7 @@ export async function exportCr80Pdf({
     doc.text('EMERGENCY MEDICAL ID', 4, 5.5);
 
     doc.setFontSize(7);
-    doc.text('UMBRELLA TRIAGE PASS', 81.6, 5.5, { align: 'right' });
+    doc.text('MEDIQR TRIAGE PASS', 81.6, 5.5, { align: 'right' });
 
     // Left Column: Patient info with long name protection (maxWidth: 44)
     doc.setTextColor(0, 0, 0);
@@ -266,9 +266,9 @@ export async function exportCr80Pdf({
     doc.setFontSize(5.5);
     doc.setFont('helvetica', 'italic');
     doc.setTextColor(160, 160, 160);
-    doc.text('Certified Umbrella Emergency Triage Pass. Privacy Protected (N1).', 4, 49);
+    doc.text('Certified MediQR Emergency Triage Pass. Privacy Protected (N1).', 4, 49);
 
-    doc.save(`umbrella-emergency-card-${patientCode}.pdf`);
+    doc.save(`mediqr-emergency-card-${patientCode}.pdf`);
   } finally {
     cleanup();
   }

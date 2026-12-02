@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
-  title: 'Verification Pending — Umbrella Physician Portal',
+  title: 'Verification Pending — MediQR Physician Portal',
   description: 'Physician credential verification pending approval per platform policy D1.',
 };
 

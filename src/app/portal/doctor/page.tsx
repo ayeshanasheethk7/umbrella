@@ -1,17 +1,21 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ShieldAlert, ArrowRight, LogOut } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { DoctorWorkspace } from '@/components/doctor/doctor-workspace';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import {
   getPatientClinicalRecordAction,
-  getDoctorAppointmentsAction,
   type DetailedPatientRecord,
 } from '@/app/portal/doctor/actions';
+import { getDoctorAppointmentsAction } from '@/app/portal/doctor/appointment-actions';
 import { uuidSchema } from '@/lib/schemas';
 
 export const metadata: Metadata = {
-  title: 'Physician Consultation Portal — Umbrella',
+  title: 'Physician Consultation Portal — MediQR',
   description: 'Authoritative clinical records, verification workflows, and appointment management.',
 };
 
@@ -20,6 +24,13 @@ export interface DoctorPageProps {
     patient_token?: string;
     patient_id?: string;
   }>;
+}
+
+async function handleDoctorSwitchSignOut() {
+  'use server';
+  const supabase = createClient();
+  await supabase.auth.signOut();
+  redirect('/login?next=/portal/doctor');
 }
 
 export default async function DoctorPortalPage(props: DoctorPageProps) {
@@ -43,12 +54,42 @@ export default async function DoctorPortalPage(props: DoctorPageProps) {
     redirect('/login');
   }
 
-  // Cross-role redirect
+  // DECISIONS D15: Logged-in non-doctor sees explicit "Doctor account required" screen, never a 500
   if (account.role !== 'doctor') {
-    redirect('/portal/patient');
+    return (
+      <div className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12">
+        <Card className="w-full max-w-lg text-center space-y-5 shadow-ceiling">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-clinical-pending/12 text-clinical-pending-text">
+            <ShieldAlert className="h-7 w-7" aria-hidden="true" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-2xl font-bold tracking-tight text-text-primary">
+              Doctor Account Required
+            </h1>
+            <p className="text-sm text-text-body-secondary leading-relaxed">
+              You are currently signed in as a patient (<span className="font-medium text-text-primary">{account.email}</span>).
+              Physician clinical workspaces require a verified medical provider account.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <Link href="/portal/patient" className="flex-1">
+              <Button type="button" variant="primary" className="w-full">
+                Go to Patient Portal
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Button>
+            </Link>
+            <form action={handleDoctorSwitchSignOut} className="flex-1">
+              <Button type="submit" variant="secondary" className="w-full">
+                <LogOut className="mr-2 h-4 w-4" aria-hidden="true" />
+                Sign In as Physician
+              </Button>
+            </form>
+          </div>
+        </Card>
+      </div>
+    );
   }
 
-  // Approval gate (DECISIONS D1)
   if (account.doctor_status !== 'approved') {
     redirect('/portal/doctor/pending');
   }
@@ -56,7 +97,6 @@ export default async function DoctorPortalPage(props: DoctorPageProps) {
   const params = props.searchParams ? await props.searchParams : {};
   let initialPatient: DetailedPatientRecord | null = null;
 
-  // Direct-load patient support (DECISIONS D15)
   if (params.patient_id) {
     const res = await getPatientClinicalRecordAction(params.patient_id);
     if (res.ok) {
@@ -76,10 +116,11 @@ export default async function DoctorPortalPage(props: DoctorPageProps) {
     const uuidCheck = uuidSchema.safeParse(candidate);
     if (uuidCheck.success) {
       const token = uuidCheck.data;
+      // Parameterized strict qr_token lookup (Rule 02 #5, S1/S8)
       const { data: profile } = await supabase
         .from('patient_profiles')
         .select('patient_id')
-        .or(`qr_token.eq.${token},patient_id.eq.${token}`)
+        .eq('qr_token', token)
         .maybeSingle();
 
       if (profile) {
@@ -91,7 +132,6 @@ export default async function DoctorPortalPage(props: DoctorPageProps) {
     }
   }
 
-  // Fetch initial appointments for the doctor
   const appointmentsRes = await getDoctorAppointmentsAction();
   const initialAppointments = appointmentsRes.ok ? appointmentsRes.data : [];
 

@@ -2,7 +2,7 @@
   "name": "medi_qr",
   "version": "1.0.0",
   "private": true,
-  "description": "Umbrella — Zero-login emergency medical ID platform",
+  "description": "MediQR — Zero-login emergency medical ID platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -4,7 +4,7 @@ import React, { useState, useTransition } from 'react';
 import { Calendar, Clock, FileText, Check } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
-import { createAppointmentAction } from '@/app/portal/doctor/actions';
+import { createAppointmentAction } from '@/app/portal/doctor/appointment-actions';
 import type { AppointmentRow } from '@/lib/supabase/types';
 
 export interface ScheduleAppointmentModalProps {
@@ -119,7 +119,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
                 required
                 value={scheduledDate}
                 onChange={(e) => setScheduledDate(e.target.value)}
-                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
                 required
                 value={scheduledTime}
                 onChange={(e) => setScheduledTime(e.target.value)}
-                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
               />
             </div>
           </div>
@@ -143,7 +143,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
 
         <div className="space-y-1.5">
           <label htmlFor="appt-reason" className="block text-xs font-semibold text-text-primary">
-            Reason for Visit <span className="text-clinical-critical">*</span>
+            Reason for Visit <span className="text-clinical-critical-text">*</span>
           </label>
           <input
             id="appt-reason"
@@ -153,7 +153,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="e.g. Annual Cardiovascular Review & Medication Check"
-            className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+            className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
           />
         </div>
 
@@ -168,7 +168,7 @@ export const ScheduleAppointmentModal: React.FC<ScheduleAppointmentModalProps> =
             value={clinicalNotes}
             onChange={(e) => setClinicalNotes(e.target.value)}
             placeholder="Preliminary clinical context, requested lab work, or patient instructions..."
-            className="w-full rounded-xl ios-glass-input p-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
+            className="w-full rounded-xl ios-glass-input p-3 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action resize-none"
           />
         </div>
 

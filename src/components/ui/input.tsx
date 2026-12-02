@@ -6,10 +6,11 @@ export interface InputProps
   label?: string;
   error?: string;
   helperText?: string;
+  rightElement?: React.ReactNode;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type = 'text', label, error, helperText, id, required, ...props }, ref) => {
+  ({ className, type = 'text', label, error, helperText, rightElement, id, required, ...props }, ref) => {
     const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
     const errorId = inputId ? `${inputId}-error` : undefined;
     const helperId = inputId ? `${inputId}-helper` : undefined;
@@ -29,24 +30,30 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             )}
           </label>
         )}
-        <input
-          id={inputId}
-          type={type}
-          ref={ref}
-          required={required}
-          aria-invalid={Boolean(error)}
-          aria-describedby={
-            error ? errorId : helperText ? helperId : undefined
-          }
-          className={cn(
-            'flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary placeholder:text-text-secondary transition-all duration-150',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:border-transparent focus-visible:bg-white/85',
-            'disabled:cursor-not-allowed disabled:opacity-50',
-            error && 'border-clinical-critical focus-visible:ring-clinical-critical bg-red-50/60',
-            className
+        <div className="relative flex items-center">
+          <input
+            id={inputId}
+            type={type}
+            ref={ref}
+            required={required}
+            aria-invalid={Boolean(error)}
+            aria-describedby={
+              error ? errorId : helperText ? helperId : undefined
+            }
+            className={cn(
+              'flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary placeholder:text-text-secondary transition-colors duration-150',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:border-transparent',
+              'disabled:cursor-not-allowed disabled:opacity-50',
+              Boolean(rightElement) && 'pr-12',
+              error && 'border-clinical-critical focus-visible:ring-clinical-critical bg-[#fff5f5]',
+              className
+            )}
+            {...props}
+          />
+          {rightElement && (
+            <div className="absolute right-0 flex items-center pr-1">{rightElement}</div>
           )}
-          {...props}
-        />
+        </div>
         {error && (
           <p id={errorId} className="text-xs font-medium text-clinical-critical-text mt-1" role="alert">
             {error}

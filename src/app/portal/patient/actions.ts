@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
+import { mapDbError } from '@/lib/errors';
 import {
   updateDemographicsSchema,
   baselineSubmissionSchema,
@@ -25,8 +26,6 @@ export type ActionResponse<T = unknown> = ActionSuccess<T> | ActionFailure;
 
 /**
  * Server Action: Update patient demographics and identity details
- * Bound to updateDemographicsSchema in src/lib/schemas.ts
- * Complies with AGENTS.md N1, N3, N4
  */
 export async function updateDemographicsAction(
   rawData: unknown
@@ -34,7 +33,6 @@ export async function updateDemographicsAction(
   try {
     const supabase = createClient();
 
-    // 1. Authenticate caller strictly via getUser() per Invariant N3
     const {
       data: { user },
       error: authError,
@@ -47,7 +45,6 @@ export async function updateDemographicsAction(
       };
     }
 
-    // 2. Parse FormData if provided, otherwise treat as object
     let inputToValidate: unknown = rawData;
     if (rawData instanceof FormData) {
       const dependentsRaw = rawData.get('spouseDependents');
@@ -73,7 +70,6 @@ export async function updateDemographicsAction(
       };
     }
 
-    // 3. Validate against Zod schema
     const parseResult = updateDemographicsSchema.safeParse(inputToValidate);
     if (!parseResult.success) {
       const fieldErrors: Record<string, string> = {};
@@ -91,7 +87,6 @@ export async function updateDemographicsAction(
 
     const data: UpdateDemographicsInput = parseResult.data;
 
-    // 4. Update public.accounts (full_name, contact_phone)
     const { error: accountError } = await supabase
       .from('accounts')
       .update({
@@ -103,11 +98,10 @@ export async function updateDemographicsAction(
     if (accountError) {
       return {
         ok: false,
-        error: `Failed to update identity record: ${accountError.message}`,
+        error: mapDbError(accountError, 'Unable to update your name or phone number. Please try again.'),
       };
     }
 
-    // 5. Update public.patient_profiles
     const { error: profileError } = await supabase
       .from('patient_profiles')
       .update({
@@ -124,11 +118,10 @@ export async function updateDemographicsAction(
     if (profileError) {
       return {
         ok: false,
-        error: `Failed to update demographic profile: ${profileError.message}`,
+        error: mapDbError(profileError, 'Unable to update your demographic profile. Please try again.'),
       };
     }
 
-    // 6. Invalidate Next.js cache to trigger fresh rendering
     revalidatePath('/portal/patient');
 
     return {
@@ -136,15 +129,15 @@ export async function updateDemographicsAction(
       data: { message: 'Profile details saved successfully.' },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    return { ok: false, error: message };
+    return {
+      ok: false,
+      error: mapDbError(err, 'An unexpected error occurred while saving your profile.'),
+    };
   }
 }
 
 /**
- * Server Action: Submit self-reported medical baseline
- * Bound to baselineSubmissionSchema & Postgres RPC submit_self_reported_baseline
- * Complies with DECISIONS D7 & D3
+ * Server Action: Submit self-reported medical baseline (DECISIONS D7 & D3)
  */
 export async function submitBaselineAction(
   rawData: unknown
@@ -152,7 +145,6 @@ export async function submitBaselineAction(
   try {
     const supabase = createClient();
 
-    // 1. Authenticate caller strictly via getUser()
     const {
       data: { user },
       error: authError,
@@ -165,7 +157,6 @@ export async function submitBaselineAction(
       };
     }
 
-    // 2. Parse FormData if provided, otherwise treat as object
     let inputToValidate: unknown = rawData;
     if (rawData instanceof FormData) {
       const conditionsRaw = rawData.get('conditions');
@@ -194,7 +185,6 @@ export async function submitBaselineAction(
       };
     }
 
-    // 3. Validate against baseline schema
     const parseResult = baselineSubmissionSchema.safeParse(inputToValidate);
     if (!parseResult.success) {
       const fieldErrors: Record<string, string> = {};
@@ -212,39 +202,18 @@ export async function submitBaselineAction(
 
     const { conditions, allergies }: BaselineSubmissionInput = parseResult.data;
 
-    // 4. Execute Security Definer RPC
     const { error: rpcError } = await supabase.rpc('submit_self_reported_baseline', {
       p_conditions: conditions,
       p_allergies: allergies,
     });
 
     if (rpcError) {
-      // Invariant D7: Handle doctor-verified lockout cleanly with friendly message
-      if (
-        rpcError.message.includes('doctor-verified') ||
-        rpcError.message.includes('Record is already doctor-verified')
-      ) {
-        return {
-          ok: false,
-          error:
-            'This medical baseline has been officially verified by a healthcare provider and can no longer be self-edited. Please consult your physician for updates.',
-        };
-      }
-
-      if (rpcError.message.includes('Too many entries')) {
-        return {
-          ok: false,
-          error: 'Maximum 50 conditions and 50 allergies permitted per submission.',
-        };
-      }
-
       return {
         ok: false,
-        error: `Submission failed: ${rpcError.message}`,
+        error: mapDbError(rpcError, 'Unable to save your medical baseline. Please try again.'),
       };
     }
 
-    // 5. Invalidate Next.js cache
     revalidatePath('/portal/patient');
 
     return {
@@ -252,20 +221,20 @@ export async function submitBaselineAction(
       data: { message: 'Medical baseline updated successfully.' },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    return { ok: false, error: message };
+    return {
+      ok: false,
+      error: mapDbError(err, 'An unexpected error occurred while saving your baseline.'),
+    };
   }
 }
 
 /**
  * Server Action: Rotate active QR emergency token (DECISIONS D3)
- * Invalidates previous QR code immediately in the database.
  */
 export async function rotateQrTokenAction(): Promise<ActionResponse<{ qrToken: string; message: string }>> {
   try {
     const supabase = createClient();
 
-    // 1. Authenticate caller strictly via getUser()
     const {
       data: { user },
       error: authError,
@@ -278,28 +247,28 @@ export async function rotateQrTokenAction(): Promise<ActionResponse<{ qrToken: s
       };
     }
 
-    // 2. Call Postgres RPC regenerate_qr_token()
     const { data: newToken, error: rpcError } = await supabase.rpc('regenerate_qr_token');
 
-    if (rpcError) {
+    if (rpcError || !newToken) {
       return {
         ok: false,
-        error: `Failed to rotate QR token: ${rpcError.message}`,
+        error: mapDbError(rpcError, 'Unable to regenerate your emergency QR token. Please try again.'),
       };
     }
 
-    // 3. Revalidate cache
     revalidatePath('/portal/patient');
 
     return {
       ok: true,
       data: {
         qrToken: newToken,
-        message: 'Emergency QR code successfully rotated. Previous physical copies are now invalid.',
+        message: 'Emergency QR code rotated. Previous physical copies are now invalid.',
       },
     };
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
-    return { ok: false, error: message };
+    return {
+      ok: false,
+      error: mapDbError(err, 'An unexpected error occurred while rotating your QR token.'),
+    };
   }
 }

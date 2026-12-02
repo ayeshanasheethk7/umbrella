@@ -3,10 +3,11 @@
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Shield, AlertCircle, ArrowRight } from 'lucide-react';
+import { Shield, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { loginSchema } from '@/lib/schemas';
 import { safeNext } from '@/lib/utils';
+import { mapAuthError } from '@/lib/errors';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -15,11 +16,17 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get('next');
+  const callbackError = searchParams.get('error');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(
+    callbackError === 'auth_callback_failed'
+      ? 'Email verification link expired or was already used. Please sign in or request a new confirmation.'
+      : null
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,7 +34,6 @@ function LoginForm() {
     setAuthError(null);
     setFieldErrors({});
 
-    // Validate inputs with Zod
     const result = loginSchema.safeParse({ email, password });
     if (!result.success) {
       const errors: Record<string, string> = {};
@@ -44,52 +50,54 @@ function LoginForm() {
 
     try {
       const supabase = createClient();
-      // Real Supabase Auth signInWithPassword call per Non-negotiable N5
       const { data, error } = await supabase.auth.signInWithPassword({
         email: result.data.email,
         password: result.data.password,
       });
 
       if (error) {
-        setAuthError(error.message || 'Invalid email or password.');
+        setAuthError(mapAuthError(error));
         setIsLoading(false);
         return;
       }
 
       if (data.user) {
-        // Query server role from accounts table per Non-negotiable N3
+        // Query server role & doctor status from public.accounts per Non-negotiable N3
         const { data: account } = await supabase
           .from('accounts')
-          .select('role')
+          .select('role, doctor_status')
           .eq('id', data.user.id)
           .single();
 
-        const destination = nextUrl
-          ? safeNext(nextUrl, account?.role === 'doctor' ? '/portal/doctor' : '/portal/patient')
-          : account?.role === 'doctor'
-            ? '/portal/doctor'
+        const defaultTarget =
+          account?.role === 'doctor'
+            ? account.doctor_status === 'approved'
+              ? '/portal/doctor'
+              : '/portal/doctor/pending'
             : '/portal/patient';
+
+        const destination = nextUrl ? safeNext(nextUrl, defaultTarget) : defaultTarget;
 
         router.push(destination);
         router.refresh();
       }
     } catch (err) {
-      setAuthError('An unexpected network error occurred. Please try again.');
+      setAuthError(mapAuthError(err));
       setIsLoading(false);
     }
   };
 
   return (
-    <Card className="w-full max-w-md shadow-[0_20px_50px_rgba(14,116,144,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]">
+    <Card className="w-full max-w-md shadow-ceiling">
       <CardHeader className="text-center pb-6">
-        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl ios-glass-pill text-accent-action shadow-xs">
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-action/10 text-accent-action">
           <Shield className="h-7 w-7" aria-hidden="true" />
         </div>
         <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
-          Sign In to Umbrella
+          Sign In to MediQR
         </CardTitle>
         <CardDescription className="text-sm text-text-body-secondary mt-1">
-          Access your emergency medical records or physician clinical portal.
+          Access your emergency medical ID or physician clinical portal.
         </CardDescription>
       </CardHeader>
 
@@ -119,7 +127,7 @@ function LoginForm() {
 
           <Input
             id="login-password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             label="Password"
             required
             autoComplete="current-password"
@@ -127,6 +135,16 @@ function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             error={fieldErrors.password}
             placeholder="Enter your password"
+            rightElement={
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-text-body-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            }
           />
 
           <Button
@@ -141,7 +159,7 @@ function LoginForm() {
         </form>
 
         <div className="mt-6 text-center text-sm text-text-body-secondary border-t border-black/5 pt-5">
-          Don&apos;t have an Umbrella account?{' '}
+          Don&apos;t have a MediQR account?{' '}
           <Link
             href="/signup"
             className="font-medium text-accent-action hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action rounded-sm"

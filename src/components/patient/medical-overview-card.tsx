@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge, AllergyAlert } from '@/components/ui/badge';
+import { formatDoctorName } from '@/lib/utils';
 import type { MedicationItem, SurgeryItem } from '@/lib/supabase/types';
 
 export interface MedicalOverviewCardProps {
@@ -36,20 +37,16 @@ export const MedicalOverviewCard: React.FC<MedicalOverviewCardProps> = ({
   lastAppointmentSummary,
   updatedAt,
 }) => {
-  // Format verification date
   const dateToFormat = lastAppointmentDate || updatedAt;
   const formattedDate = dateToFormat
-    ? new Date(dateToFormat).toLocaleDateString('en-US', {
+    ? new Intl.DateTimeFormat(undefined, {
         month: 'short',
         day: 'numeric',
         year: 'numeric',
-      })
+      }).format(new Date(dateToFormat))
     : 'Recent Review';
 
-  // Build attribution text per prompt specification
-  const doctorTitle = verifyingDoctorName
-    ? (verifyingDoctorName.startsWith('Dr.') ? verifyingDoctorName : `Dr. ${verifyingDoctorName}`)
-    : 'Attending Clinician';
+  const doctorTitle = formatDoctorName(verifyingDoctorName);
 
   return (
     <Card className="p-6 space-y-6">

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -25,6 +25,8 @@ export const Modal: React.FC<ModalProps> = ({
   isDestructive = false,
   footer,
 }) => {
+  const titleId = useId();
+  const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
@@ -52,7 +54,8 @@ export const Modal: React.FC<ModalProps> = ({
     }, 50);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isDestructive) {
+      // Esc always closes per 01-design-system.md (backdrop click only blocked on destructive)
+      if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
         return;
@@ -93,7 +96,7 @@ export const Modal: React.FC<ModalProps> = ({
         previousActiveElementRef.current.focus();
       }
     };
-  }, [isOpen, onClose, isDestructive]);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
@@ -102,22 +105,20 @@ export const Modal: React.FC<ModalProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="modal-title"
-          aria-describedby={description ? 'modal-description' : undefined}
+          aria-labelledby={titleId}
+          aria-describedby={description ? descriptionId : undefined}
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 bg-black/35 backdrop-blur-md"
+            className="fixed inset-0 bg-black/35 backdrop-blur-sm"
             onClick={() => {
               if (!isDestructive) onClose();
             }}
           />
 
-          {/* Modal Content */}
           <motion.div
             ref={dialogRef}
             tabIndex={-1}
@@ -126,16 +127,16 @@ export const Modal: React.FC<ModalProps> = ({
             animate="visible"
             exit="exit"
             className={cn(
-              'relative z-10 w-full max-w-lg rounded-[26px] bg-white/85 backdrop-blur-2xl p-6 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] border border-black/10 focus:outline-none'
+              'relative z-10 w-full max-w-lg rounded-[20px] bg-surface p-6 sm:p-7 shadow-ceiling border border-black/10 focus:outline-none'
             )}
           >
             <div className="flex items-start justify-between pb-4">
               <div>
-                <h2 id="modal-title" className="text-xl font-bold text-text-primary tracking-[-0.022em]">
+                <h2 id={titleId} className="text-xl font-bold text-text-primary tracking-[-0.022em]">
                   {title}
                 </h2>
                 {description && (
-                  <p id="modal-description" className="text-sm text-text-body-secondary mt-1">
+                  <p id={descriptionId} className="text-sm text-text-body-secondary mt-1">
                     {description}
                   </p>
                 )}

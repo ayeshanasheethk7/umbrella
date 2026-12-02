@@ -52,7 +52,7 @@ export default function EmergencyNotFound() {
           className="inline-flex items-center gap-2 rounded-full ios-glass-pill px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-white/90 active:scale-[0.98] shadow-xs transition-all select-none"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Return to Umbrella Home</span>
+          <span>Return to MediQR Home</span>
         </Link>
       </footer>
     </div>

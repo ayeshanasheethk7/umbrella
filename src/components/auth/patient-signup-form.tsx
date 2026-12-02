@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { bloodGroupEnum } from '@/lib/schemas';
 import type { BloodGroup } from '@/lib/supabase/types';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
 }) => {
   const [patientEmail, setPatientEmail] = useState('');
   const [patientPassword, setPatientPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [patientFullName, setPatientFullName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [patientAge, setPatientAge] = useState('');
@@ -31,6 +33,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedAge = patientAge.trim();
     onSubmit(
       {
         role: 'patient',
@@ -38,7 +41,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
         password: patientPassword,
         fullName: patientFullName,
         contactPhone: patientPhone,
-        age: patientAge ? Number(patientAge) : undefined,
+        age: trimmedAge === '' ? undefined : Number(trimmedAge),
         bloodGroup: patientBloodGroup,
         emergencyContactName: patientEContactName,
         emergencyContactPhone: patientEContactPhone,
@@ -68,7 +71,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
           value={patientPhone}
           onChange={(e) => setPatientPhone(e.target.value)}
           error={fieldErrors.contactPhone}
-          placeholder="(555) 000-1122"
+          placeholder="+1-555-000-1122"
         />
       </div>
 
@@ -85,13 +88,23 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
         />
         <Input
           id="patient-password"
-          type="password"
+          type={showPassword ? 'text' : 'password'}
           label="Password (min 8 chars)"
           required
           value={patientPassword}
           onChange={(e) => setPatientPassword(e.target.value)}
           error={fieldErrors.password}
           placeholder="Create secure password"
+          rightElement={
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-text-body-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          }
         />
       </div>
 
@@ -152,7 +165,7 @@ export const PatientSignupForm: React.FC<PatientSignupFormProps> = ({
             value={patientEContactPhone}
             onChange={(e) => setPatientEContactPhone(e.target.value)}
             error={fieldErrors.emergencyContactPhone}
-            placeholder="(555) 000-3344"
+            placeholder="+1-555-000-3344"
           />
           <Input
             id="patient-econtact-relation"

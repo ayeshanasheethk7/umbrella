@@ -733,9 +733,84 @@ begin
   raise notice 'PASS [Check 14]: Concurrency and optimistic locking on clinical record updates verified';
 end $$;
 
+--------------------------------------------------------------------------------
+-- CHECK 15: get_emergency_triage_by_token rejects patient_id lookup (S1)
+--------------------------------------------------------------------------------
+do $$
+declare
+  v_triage jsonb;
+begin
+  set local role anon;
+  v_triage := public.get_emergency_triage_by_token('00000000-0000-0000-0000-0000000000a1'::uuid);
+  if v_triage is not null then
+    raise exception 'FAIL [Check 15]: get_emergency_triage_by_token accepted patient_id instead of qr_token';
+  end if;
+  reset role;
+  raise notice 'PASS [Check 15]: Emergency RPC rejects raw patient_id lookup';
+end $$;
+
+--------------------------------------------------------------------------------
+-- CHECK 16: Approved doctor cannot update another doctor's appointment (S2)
+--------------------------------------------------------------------------------
+do $$
+declare
+  v_other_doc uuid := '00000000-0000-0000-0000-0000000000d3';
+  v_appt_other uuid := '10000000-0000-0000-0000-000000000088';
+  v_rows integer;
+begin
+  insert into auth.users (id, aud, role, email, raw_user_meta_data)
+  values (v_other_doc, 'authenticated', 'authenticated', 'doc.other@example.test',
+    '{"role":"doctor","full_name":"Dr. Other","medical_license_number":"LIC-OTHER-03","specialization":"Surgery"}')
+  on conflict (id) do nothing;
+
+  update public.accounts set doctor_status = 'approved' where id = v_other_doc;
+
+  insert into public.appointments (id, patient_id, doctor_id, scheduled_at, status, reason)
+  values (v_appt_other, '00000000-0000-0000-0000-0000000000a1', v_other_doc, now() + interval '4 days', 'scheduled', 'Surgical Consult');
+
+  set local role authenticated;
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000d2","role":"authenticated"}', true);
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d2', true);
+
+  update public.appointments set status = 'cancelled' where id = v_appt_other;
+  get diagnostics v_rows = row_count;
+  if v_rows <> 0 then
+    raise exception 'FAIL [Check 16]: Approved doctor updated foreign doctor appointment';
+  end if;
+
+  reset role;
+  raise notice 'PASS [Check 16]: Appointment update ownership strictly enforced';
+end $$;
+
+--------------------------------------------------------------------------------
+-- CHECK 17: Patient can read verifying physician name without appointments (S3)
+--------------------------------------------------------------------------------
+do $$
+declare
+  v_doc_name text;
+begin
+  -- Patient A's record was verified by Doctor D2 in Check 9; delete any appointments to isolate check
+  delete from public.appointments where patient_id = '00000000-0000-0000-0000-0000000000a1';
+
+  set local role authenticated;
+  perform set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
+  perform set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', true);
+
+  select full_name into v_doc_name
+  from public.accounts
+  where id = '00000000-0000-0000-0000-0000000000d2';
+
+  if v_doc_name is null then
+    raise exception 'FAIL [Check 17]: Patient could not read verifying physician full_name';
+  end if;
+
+  reset role;
+  raise notice 'PASS [Check 17]: Patient can read verifying physician name (%)', v_doc_name;
+end $$;
+
 -- Summary Attestation
 raise notice '========================================================================';
-raise notice 'SUCCESS: All 13 RLS security checklist items + concurrency test passed!';
+raise notice 'SUCCESS: All 17 RLS security checklist items + concurrency test passed!';
 raise notice '========================================================================';
 
 -- Rollback entire test run so database remains completely clean

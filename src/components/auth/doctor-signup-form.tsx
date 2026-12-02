@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -15,6 +16,7 @@ export const DoctorSignupForm: React.FC<DoctorSignupFormProps> = ({
 }) => {
   const [doctorEmail, setDoctorEmail] = useState('');
   const [doctorPassword, setDoctorPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [doctorFullName, setDoctorFullName] = useState('');
   const [doctorPhone, setDoctorPhone] = useState('');
   const [doctorLicense, setDoctorLicense] = useState('');
@@ -48,7 +50,7 @@ export const DoctorSignupForm: React.FC<DoctorSignupFormProps> = ({
           value={doctorFullName}
           onChange={(e) => setDoctorFullName(e.target.value)}
           error={fieldErrors.fullName}
-          placeholder="Dr. Sarah Jenkins, MD"
+          placeholder="Dr. Sarah Jenkins"
         />
         <Input
           id="doctor-phone"
@@ -58,7 +60,7 @@ export const DoctorSignupForm: React.FC<DoctorSignupFormProps> = ({
           value={doctorPhone}
           onChange={(e) => setDoctorPhone(e.target.value)}
           error={fieldErrors.contactPhone}
-          placeholder="(555) 123-4567"
+          placeholder="+1-555-123-4567"
         />
       </div>
 
@@ -75,13 +77,23 @@ export const DoctorSignupForm: React.FC<DoctorSignupFormProps> = ({
         />
         <Input
           id="doctor-password"
-          type="password"
+          type={showPassword ? 'text' : 'password'}
           label="Password (min 8 chars)"
           required
           value={doctorPassword}
           onChange={(e) => setDoctorPassword(e.target.value)}
           error={fieldErrors.password}
           placeholder="Create secure password"
+          rightElement={
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-text-body-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          }
         />
       </div>
 
@@ -107,9 +119,8 @@ export const DoctorSignupForm: React.FC<DoctorSignupFormProps> = ({
       </div>
 
       <div className="rounded-xl bg-clinical-pending/10 border border-clinical-pending/30 p-3 text-xs text-clinical-pending-text leading-relaxed">
-        <strong>Provider Verification Notice:</strong> Doctor registrations are set to{' '}
-        <em>pending</em> verification. Full clinical record lookup and verification rights are
-        unlocked following institutional license confirmation.
+        <strong>Provider Verification Notice:</strong> Physician registrations begin with status{' '}
+        <em>pending</em>. Patient clinical records remain locked until license confirmation is approved.
       </div>
 
       <Button

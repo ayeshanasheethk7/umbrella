@@ -1,5 +1,5 @@
 /**
- * Utility functions for Umbrella platform
+ * Utility functions for MediQR platform
  */
 
 type ClassValue = string | number | boolean | undefined | null | { [key: string]: boolean | undefined | null } | ClassValue[];
@@ -98,5 +98,14 @@ export function buildEmergencyUrl(origin: string, qrToken: string): string {
   const cleanOrigin = (origin || '').replace(/\/+$/, '');
   const cleanToken = (qrToken || '').trim();
   return `${cleanOrigin}/emergency/${cleanToken}`;
+}
+
+/**
+ * Normalizes physician display names without duplicating "Dr." prefixes
+ */
+export function formatDoctorName(name: string | null | undefined): string {
+  const trimmed = (name || '').trim();
+  if (!trimmed) return 'Attending Physician';
+  return /^dr\.?\s/i.test(trimmed) ? trimmed : `Dr. ${trimmed}`;
 }
 

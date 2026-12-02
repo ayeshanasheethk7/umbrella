@@ -20,18 +20,18 @@ export const TriageEscalationFooter: React.FC<TriageEscalationFooterProps> = ({ 
           <span>Healthcare Provider Escalation</span>
         </div>
         <p className="text-xs text-text-body-secondary leading-relaxed">
-          Licensed physicians and emergency clinical personnel with active Umbrella credentials can access the complete clinical workspace.
+          Licensed physicians and emergency clinical personnel with active MediQR credentials can access the complete clinical workspace.
         </p>
         <Link
           href={`/portal/doctor?patient_token=${token}`}
-          className="flex items-center justify-center gap-2.5 w-full min-h-[48px] px-5 py-3 rounded-xl bg-white/75 backdrop-blur-md border border-black/10 hover:bg-white/90 active:scale-[0.98] text-sm font-bold text-text-primary shadow-[0_2px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action select-none"
+          className="flex items-center justify-center gap-2.5 w-full min-h-[48px] px-5 py-3 rounded-xl bg-surface border border-black/10 hover:bg-canvas active:scale-[0.98] text-sm font-bold text-text-primary transition-transform select-none"
         >
           <Stethoscope className="h-4 w-4 text-accent-action shrink-0" aria-hidden="true" />
           <span>Open in Doctor Portal</span>
         </Link>
       </div>
       <p className="text-[11px] text-text-body-secondary text-center mt-4">
-        Umbrella Emergency Medical ID • Public Triage Protocol
+        MediQR Emergency Medical ID &bull; Public Triage Protocol
       </p>
     </footer>
   );

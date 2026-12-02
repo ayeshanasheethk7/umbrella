@@ -1,7 +1,7 @@
 import type { BloodGroup } from '@/lib/supabase/types';
 
 export type SearchQueryType = 'patient_code' | 'qr_token' | 'phone' | 'name' | 'invalid';
-export const PATIENT_CODE_REGEX = /^UMB-[A-Za-z0-9]{6}$/i;
+export const PATIENT_CODE_REGEX = /^(?:UMB|MQR)-[A-Za-z0-9]{6}$/i;
 export const QR_TOKEN_UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function escapeSearchTerm(t: string): string {

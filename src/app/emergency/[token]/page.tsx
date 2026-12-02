@@ -9,7 +9,7 @@ export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 
 export const metadata: Metadata = {
-  title: 'Emergency Medical ID | Umbrella',
+  title: 'Emergency Medical ID | MediQR',
   description: 'Emergency roadside medical triage indicators',
   robots: {
     index: false,
@@ -47,8 +47,14 @@ export default async function EmergencyTriagePage({ params }: EmergencyPageProps
     notFound();
   }
 
-  // 1. Fast UUID format validation before issuing database query (clean spaces, wrappers, or URL encodings)
-  const cleanToken = decodeURIComponent(token).trim().replace(/^[\{\[\(\"\'\s]+|[\}\]\)\"\'\s]+$/g, '');
+  // 1. Fast UUID format validation before issuing database query
+  let decodedToken = token;
+  try {
+    decodedToken = decodeURIComponent(token);
+  } catch {
+    notFound();
+  }
+  const cleanToken = decodedToken.trim().replace(/^[\{\[\(\"\'\s]+|[\}\]\)\"\'\s]+$/g, '');
   const uuidMatch = cleanToken.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);
   let candidate = uuidMatch ? uuidMatch[0].toLowerCase() : cleanToken.toLowerCase();
   if (!uuidMatch) {

@@ -16,6 +16,35 @@ The agent updates this at the end of every phase.
 | 9 | Marketing landing page | done | Milestone M4, M5 |
 | 10 | QA, Audit and hardening | done | Milestone M9, M10 |
 | 11 | Deploy & Mock Launch | done | Milestone M11 (docs/DEPLOY.md) |
+| 12 | MediQR Hardening, Rebrand & UI Overhaul | done (local) / MCP sign-in pending | `phase/12-mediqr-overhaul` |
+
+## Phase 12 Deliverables (MediQR Complete Audit, Security Hardening, Rebrand & UI Overhaul)
+- **Root Cause Identified for `"Failed to fetch"` Auth Error**:
+  - `.env.local` targets `https://cuvtgjkomkwtbpabmbmu.supabase.co`, which currently fails DNS (`NXDOMAIN`) because the Supabase project is paused/deleted. Added `src/lib/errors.ts` (`mapAuthError`, `mapDbError`) so network/auth errors show calm, actionable messages rather than raw `Failed to fetch`.
+- **Database & RLS Hardening (`supabase/migrations/0002_mediqr_hardening.sql`, `seed.sql`, `rls_smoke.sql`)**:
+  - Closed QR revocation bypass in `get_emergency_triage_by_token` (strictly matches `p.qr_token = lookup_token`).
+  - Enforced `doctor_id = (select auth.uid())` on `ap_update_doctor` policy.
+  - Extended `accounts_select_my_doctors` so patients can read their verifying physician's name even without prior appointments.
+  - Hardened `handle_new_user()` safe age parsing, added `patient_profiles_age_chk` (`0..130`), updated default patient code prefix to `MQR-` (retaining `UMB-` compatibility), and added `search_patients_by_phone_digits(text)` RPC for formatted phone search.
+  - Updated `supabase/seed.sql` with `auth.identities` and empty-string GoTrue token columns; added Checks 15–17 in `supabase/tests/rls_smoke.sql`.
+- **Architecture & Performance Isolation (D13)**:
+  - Extracted `src/components/layout/{app-shell,brand-logo,motion-provider}.tsx`, route-group layouts (`(marketing)`, `(auth)`, `portal`), and `src/app/emergency/layout.tsx` so `/emergency/[token]` ships **96.6 kB** First Load JS (`178 B` route JS) with **0 kB** `framer-motion`, `qrcode.react`, or `jspdf`.
+  - Excluded `/emergency` from `src/middleware.ts` matcher, added `try/catch` around `decodeURIComponent` in `/emergency/[token]/page.tsx`, added `112` fallback in `StickyEmergencyCallBar`, and added `error.tsx` boundaries.
+- **MediQR Rebrand, Design System & Feature Overhaul**:
+  - Rebalanced `src/app/globals.css` to luminous Apple Medical light tokens (`#f5f5f7` / `#ffffff`) with `[data-theme="dark"]` reserved for the Security Showcase, fixed WCAG AA red text contrast (`#d70015`) in `badge.tsx`, `Escape` closing in `modal.tsx`, and 16px (`text-base`) inputs across portals.
+  - Built editorial landing page (`src/app/(marketing)/page.tsx`, `interactive-id-showcase.tsx`, `how-it-works.tsx`, `safety-highlights.tsx`) with interactive 3D-tilting MediQR pass.
+  - Fixed `/signup?role=doctor` pre-selection, added password visibility toggles, and wired `emailRedirectTo` + `/login` callback error handling.
+  - Redesigned Patient Portal into a balanced 2-column asymmetric bento grid (`patient/page.tsx`, `patient-appointments-card.tsx`, `hero-profile-card.tsx`), fixed QR Studio tab wrapping & production URL detection, and rebranded CR80 PDF/PNG exports to MediQR.
+  - Upgraded Doctor Portal (`doctor/page.tsx` D15 "Doctor Account Required" screen, `doctor-workspace.tsx` with lifted appointments state & unsaved-edit modal guard, `Open Chart` actions, `formatDoctorName`, and digit-normalized phone search).
+- **Verification Results (Local)**:
+  - `npm run typecheck`: 0 errors.
+  - `npm run lint`: 0 errors/warnings.
+  - `npm run test`: 172/172 unit tests passed across 7 files.
+  - `npm run build`: exit 0 (`/emergency/[token]` `178 B` / `96.6 kB` First Load JS; 0 `framer-motion`/`qrcode.react`/`jspdf` in manifest).
+  - All `src/` files strictly < 12,000 characters; 0 `service_role` occurrences.
+  - Headless browser audit at `1280×800` and `375×667`: verified MediQR branding, 3D card flip, `?role=doctor` pre-selection, friendly auth error banner, emergency 404 isolation, all 4 Security Showcase cards revealed on desktop, and single-line header CTAs on mobile.
+- **Open Live Infra Step**:
+  - Sign into Supabase & Vercel MCP plugins to restore/link live Supabase (apply `0001`, `0002`, `seed.sql`, `rls_smoke.sql`, update `.env.local` & Vercel env vars) and rename the Vercel deployment project to `mediqr` (`mediqr.vercel.app`).
 
 ## Milestone M11 Deliverables (Mock Launch, Visual Aesthetics, Supabase Integration & Production Verification)
 - **Host Toolchain & Build Verification**:
@@ -77,7 +106,7 @@ The agent updates this at the end of every phase.
 (none)
 
 ## Open questions for the human
-(none)
+- Sign in to the Supabase and Vercel plugins so the live Supabase project can be restored/linked (resolving the `NXDOMAIN` `"Failed to fetch"` auth error) and the Vercel deployment renamed to `mediqr` (`mediqr.vercel.app`).
 
 ## Human verification log
 - `python scripts/verify_m9.py`: 52/52 tests passed (100%).

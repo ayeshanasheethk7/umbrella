@@ -9,7 +9,7 @@ import { safeNext } from '@/lib/utils';
  * - N3: Server code identifies user strictly via supabase.auth.getUser()
  * - N3: Role & status verified from public.accounts, never user_metadata
  * - D1: Doctor access gated by accounts.doctor_status
- * - D15: Redirect destination sanitized against open redirects
+ * - D15: Redirect destination sanitized against open redirects; logged-in non-doctors see Doctor Account Required screen
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -18,6 +18,10 @@ export async function updateSession(request: NextRequest) {
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return supabaseResponse;
+  }
 
   const supabase = createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
     cookies: {
@@ -38,10 +42,16 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // IMPORTANT: N3 - Caller is strictly identified with auth.getUser()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user = null;
+  try {
+    // IMPORTANT: N3 - Caller is strictly identified with auth.getUser()
+    const {
+      data: { user: currentUser },
+    } = await supabase.auth.getUser();
+    user = currentUser;
+  } catch {
+    user = null;
+  }
 
   const pathname = request.nextUrl.pathname;
 
@@ -55,7 +65,6 @@ export async function updateSession(request: NextRequest) {
       return NextResponse.redirect(redirectUrl);
     }
 
-    // Role-specific verification
     if (pathname.startsWith('/portal/doctor')) {
       const { data: account } = await supabase
         .from('accounts')
@@ -63,14 +72,14 @@ export async function updateSession(request: NextRequest) {
         .eq('id', user.id)
         .single();
 
-      // DECISIONS D1: Doctor access requires role === 'doctor' AND doctor_status === 'approved'
-      const isApprovedDoctor = account?.role === 'doctor' && account?.doctor_status === 'approved';
-
+      // DECISIONS D15: Logged-in non-doctor sees "Doctor account required" screen in doctor/page.tsx
       if (!account || account.role !== 'doctor') {
-        // Patient attempting to access doctor portal -> redirect to patient portal
-        const redirectUrl = request.nextUrl.clone();
-        redirectUrl.pathname = '/portal/patient';
-        return NextResponse.redirect(redirectUrl);
+        if (pathname === '/portal/doctor/pending') {
+          const redirectUrl = request.nextUrl.clone();
+          redirectUrl.pathname = '/portal/patient';
+          return NextResponse.redirect(redirectUrl);
+        }
+        return supabaseResponse;
       }
 
       if (account.doctor_status !== 'approved') {
@@ -98,7 +107,6 @@ export async function updateSession(request: NextRequest) {
         }
       }
 
-      // Query account role to land user on appropriate portal
       const { data: account } = await supabase
         .from('accounts')
         .select('role, doctor_status')
@@ -107,7 +115,9 @@ export async function updateSession(request: NextRequest) {
 
       const targetPath =
         account?.role === 'doctor'
-          ? (account.doctor_status === 'approved' ? '/portal/doctor' : '/portal/doctor/pending')
+          ? account.doctor_status === 'approved'
+            ? '/portal/doctor'
+            : '/portal/doctor/pending'
           : '/portal/patient';
       return NextResponse.redirect(new URL(targetPath, request.url));
     }

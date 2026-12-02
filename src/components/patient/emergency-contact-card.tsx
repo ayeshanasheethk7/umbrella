@@ -20,7 +20,7 @@ export const EmergencyContactCard: React.FC<EmergencyContactCardProps> = ({
   const formatted = formatPhone(contactPhone);
 
   return (
-    <Card className="p-6 h-full flex flex-col justify-between">
+    <Card className="p-6 flex flex-col justify-between space-y-5">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-black/5">
           <div className="flex items-center gap-2">

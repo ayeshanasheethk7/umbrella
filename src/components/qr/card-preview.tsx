@@ -88,7 +88,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
                 EMERGENCY MEDICAL ID
               </span>
               <span className="font-semibold text-[9px] sm:text-[10px] tracking-wider opacity-90">
-                UMBRELLA TRIAGE PASS
+                MEDIQR TRIAGE PASS
               </span>
             </div>
 
@@ -124,7 +124,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
               <div className="flex flex-col items-center shrink-0">
                 <div className="p-1.5 bg-surface border border-black/10 rounded-lg shadow-xs">
                   <QRCodeSVG
-                    value={emergencyUrl || 'https://umbrella.health'}
+                    value={emergencyUrl || 'https://mediqr.vercel.app'}
                     size={96}
                     level="Q"
                     fgColor="rgb(0, 0, 0)"
@@ -193,14 +193,14 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
                   Direct Triage Web Address
                 </p>
                 <p className="text-[9px] sm:text-[10px] font-mono text-text-primary break-all select-all mt-0.5">
-                  {emergencyUrl || 'https://umbrella.health/emergency/...'}
+                  {emergencyUrl || 'https://mediqr.vercel.app/emergency/...'}
                 </p>
               </div>
             </div>
 
             {/* Back Card Footer Privacy Certification */}
             <div className="bg-canvas px-4 py-1.5 text-[8px] sm:text-[9px] text-text-body-secondary italic border-t border-black/5 flex items-center justify-between">
-              <span>Certified Umbrella Emergency Triage Pass. Privacy Protected (N1).</span>
+              <span>Certified MediQR Emergency Triage Pass. Privacy Protected (N1).</span>
             </div>
           </>
         )}

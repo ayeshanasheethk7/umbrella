@@ -1,5 +1,5 @@
 /**
- * Umbrella Database TypeScript Definitions
+ * MediQR Database TypeScript Definitions
  * Interface contracts conforming to Supabase SSR (@supabase/supabase-js, @supabase/ssr)
  * Database schema: public.accounts, public.patient_profiles, public.clinical_records, public.appointments
  * Strictly typed per AGENTS.md N10 (strict typing, strict nullability).
@@ -300,6 +300,14 @@ export interface Database {
       regenerate_qr_token: {
         Args: Record<PropertyKey, never>;
         Returns: string;
+      };
+      search_patients_by_phone_digits: {
+        Args: {
+          p_digits: string;
+        };
+        Returns: {
+          patient_id: string;
+        }[];
       };
       submit_self_reported_baseline: {
         Args: {

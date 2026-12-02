@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
 import { Lock, CheckCircle2, AlertCircle, Save } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
   initialResidentialAddress,
   initialSpouseDependents,
 }) => {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -55,11 +57,14 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
     setErrorMessage(null);
     setFieldErrors({});
 
+    const trimmedAge = age.trim();
+    const parsedAge = trimmedAge === '' ? NaN : Number(trimmedAge);
+
     startTransition(async () => {
       const payload = {
         fullName,
         contactPhone,
-        age: parseInt(age, 10) || 0,
+        age: parsedAge,
         bloodGroup,
         emergencyContactName,
         emergencyContactPhone,
@@ -71,6 +76,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
       const res = await updateDemographicsAction(payload);
       if (res.ok) {
         setSuccessMessage(res.data.message || 'Profile saved successfully.');
+        router.refresh();
       } else {
         setErrorMessage(res.error || 'Failed to update demographics.');
         if (res.fieldErrors) {
@@ -98,7 +104,7 @@ export const DemographicsCard: React.FC<DemographicsCardProps> = ({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-6" noValidate>
         {successMessage && (
           <div
             className="p-3.5 rounded-2xl ios-glass-card-verified text-sm text-clinical-verified-text flex items-center gap-2"

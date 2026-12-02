@@ -231,4 +231,16 @@ describe('Tier 2: Zod Runtime Schemas — Boundaries & Corner Cases', () => {
       spouseDependents: elevenDeps,
     })).toThrow();
   });
+
+  it('T2-EPHONE-01: rejects malformed non-empty emergencyContactPhone in updateDemographicsSchema', () => {
+    expect(() =>
+      updateDemographicsSchema.parse({
+        fullName: 'Alex Morgan',
+        contactPhone: '+1-555-0101',
+        age: 34,
+        bloodGroup: 'O+',
+        emergencyContactPhone: 'not-a-phone',
+      })
+    ).toThrow();
+  });
 });

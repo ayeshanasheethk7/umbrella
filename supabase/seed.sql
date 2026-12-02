@@ -1,4 +1,4 @@
--- Umbrella Seed Data: seed.sql
+-- MediQR Seed Data: seed.sql
 -- Strictly synthetic medical and personal data per AGENTS.md (N9).
 -- Provides:
 -- 1 Approved Doctor (Dr. Sarah Jenkins) per DECISIONS D1
@@ -9,7 +9,6 @@
 --   - David Kim: Verified complex cardiac/renal history
 -- Realistic Appointments: Completed past reviews and scheduled upcoming visits
 
--- Ensure pgcrypto is present for password hashing
 create extension if not exists "pgcrypto";
 
 -- Clean existing seed data if re-running
@@ -23,6 +22,7 @@ delete from auth.users where email in (
 
 --------------------------------------------------------------------------------
 -- 1. Insert Synthetic Users into auth.users (triggers handle_new_user)
+-- Explicit empty strings for GoTrue token columns prevent NULL scan errors.
 --------------------------------------------------------------------------------
 insert into auth.users (
   id,
@@ -32,6 +32,10 @@ insert into auth.users (
   email,
   encrypted_password,
   email_confirmed_at,
+  confirmation_token,
+  recovery_token,
+  email_change_token_new,
+  email_change,
   raw_app_meta_data,
   raw_user_meta_data,
   created_at,
@@ -46,6 +50,10 @@ insert into auth.users (
     'doctor.approved@example.test',
     crypt('Password123!', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
     '{"provider":"email","providers":["email"]}',
     '{"role":"doctor","full_name":"Dr. Sarah Jenkins","contact_phone":"+1-555-0199","medical_license_number":"MD-98234-X","specialization":"Emergency Medicine & Cardiology"}',
     now(),
@@ -60,6 +68,10 @@ insert into auth.users (
     'doctor.pending@example.test',
     crypt('Password123!', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
     '{"provider":"email","providers":["email"]}',
     '{"role":"doctor","full_name":"Dr. Marcus Vance","contact_phone":"+1-555-0198","medical_license_number":"MD-44120-P","specialization":"Neurology"}',
     now(),
@@ -74,6 +86,10 @@ insert into auth.users (
     'alex.morgan@example.test',
     crypt('Password123!', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
     '{"provider":"email","providers":["email"]}',
     '{"role":"patient","full_name":"Alex Morgan","contact_phone":"+1-555-0101","age":34,"blood_group":"O+","emergency_contact_name":"Taylor Morgan","emergency_contact_phone":"+1-555-0102","emergency_contact_relation":"Sibling"}',
     now(),
@@ -88,6 +104,10 @@ insert into auth.users (
     'priya.sharma@example.test',
     crypt('Password123!', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
     '{"provider":"email","providers":["email"]}',
     '{"role":"patient","full_name":"Priya Sharma","contact_phone":"+1-555-0201","age":28,"blood_group":"B+","emergency_contact_name":"Rohit Sharma","emergency_contact_phone":"+1-555-0202","emergency_contact_relation":"Spouse"}',
     now(),
@@ -102,11 +122,47 @@ insert into auth.users (
     'david.kim@example.test',
     crypt('Password123!', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
     '{"provider":"email","providers":["email"]}',
     '{"role":"patient","full_name":"David Kim","contact_phone":"+1-555-0301","age":62,"blood_group":"AB-","emergency_contact_name":"Sun-Hee Kim","emergency_contact_phone":"+1-555-0302","emergency_contact_relation":"Daughter"}',
     now(),
     now()
   );
+
+--------------------------------------------------------------------------------
+-- 1b. Insert auth.identities so GoTrue email/password sign-in succeeds cleanly
+--------------------------------------------------------------------------------
+insert into auth.identities (
+  id,
+  user_id,
+  provider_id,
+  identity_data,
+  provider,
+  last_sign_in_at,
+  created_at,
+  updated_at
+)
+select
+  u.id,
+  u.id,
+  u.id::text,
+  jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true, 'phone_verified', false),
+  'email',
+  now(),
+  now(),
+  now()
+from auth.users u
+where u.email in (
+  'doctor.approved@example.test',
+  'doctor.pending@example.test',
+  'alex.morgan@example.test',
+  'priya.sharma@example.test',
+  'david.kim@example.test'
+)
+on conflict (provider_id, provider) do nothing;
 
 --------------------------------------------------------------------------------
 -- 2. Approve Doctor Sarah Jenkins (DECISIONS D1)
@@ -120,7 +176,7 @@ where id = 'd0000000-0000-0000-0000-000000000001';
 --------------------------------------------------------------------------------
 -- Alex Morgan
 update public.patient_profiles
-set patient_code = 'UMB-ALX001',
+set patient_code = 'MQR-ALX001',
     qr_token = '11111111-1111-1111-1111-111111111111',
     residential_address = '742 Evergreen Terrace, Springfield',
     spouse_dependents = '[{"name":"Jamie Morgan","relation":"Spouse","age":33,"phone":"+1-555-0103"}]'::jsonb
@@ -128,7 +184,7 @@ where patient_id = 'a0000000-0000-0000-0000-000000000001';
 
 -- Priya Sharma
 update public.patient_profiles
-set patient_code = 'UMB-PRY002',
+set patient_code = 'MQR-PRY002',
     qr_token = '22222222-2222-2222-2222-222222222222',
     residential_address = '1204 Elmhurst Lane, Metroville',
     spouse_dependents = '[]'::jsonb
@@ -136,7 +192,7 @@ where patient_id = 'a0000000-0000-0000-0000-000000000002';
 
 -- David Kim
 update public.patient_profiles
-set patient_code = 'UMB-DVK003',
+set patient_code = 'MQR-DVK003',
     qr_token = '33333333-3333-3333-3333-333333333333',
     residential_address = '88 Pinecrest Boulevard, Riverdale',
     spouse_dependents = '[{"name":"Sun-Hee Kim","relation":"Daughter","age":32,"phone":"+1-555-0302"}]'::jsonb
@@ -231,7 +287,6 @@ insert into public.appointments (
   reason,
   clinical_notes
 ) values
-  -- Alex Morgan past completed appointment
   (
     'b0000000-0000-0000-0000-000000000001',
     'a0000000-0000-0000-0000-000000000001',
@@ -241,17 +296,15 @@ insert into public.appointments (
     'Annual endocrine and pulmonary evaluation',
     'Annual endocrine and pulmonary evaluation. Blood glucose stable on current regimen.'
   ),
-  -- Alex Morgan upcoming scheduled appointment
   (
     'b0000000-0000-0000-0000-000000000002',
     'a0000000-0000-0000-0000-000000000001',
     'd0000000-0000-0000-0000-000000000001',
-    '2026-11-15T09:00:00Z',
+    '2026-12-20T09:00:00Z',
     'scheduled',
     'Quarterly HbA1c review and inhaler technique check',
     null
   ),
-  -- David Kim past completed appointment
   (
     'b0000000-0000-0000-0000-000000000003',
     'a0000000-0000-0000-0000-000000000003',
@@ -261,12 +314,11 @@ insert into public.appointments (
     'Post-stent 12-month follow-up',
     'Post-stent cardiology review. Normal rhythm maintained with current antiarrhythmic and anticoagulant therapy.'
   ),
-  -- David Kim upcoming scheduled appointment
   (
     'b0000000-0000-0000-0000-000000000004',
     'a0000000-0000-0000-0000-000000000003',
     'd0000000-0000-0000-0000-000000000001',
-    '2026-12-01T11:00:00Z',
+    '2026-12-28T11:00:00Z',
     'scheduled',
     'Routine ECG and renal panel follow-up',
     null

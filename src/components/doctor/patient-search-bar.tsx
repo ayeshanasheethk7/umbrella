@@ -26,7 +26,6 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Debounce search by 300ms per D14
   useEffect(() => {
     const trimmed = query.trim();
     if (trimmed.length < 2) {
@@ -55,7 +54,6 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Click outside listener
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
@@ -94,8 +92,8 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
 
   const getSearchHint = () => {
     const t = query.trim();
-    if (/^UMB-[A-Za-z0-9]{0,6}$/i.test(t)) return 'Searching by Patient Code';
-    if (/^[0-9a-f-]{10,}$/i.test(t)) return 'Searching by Patient UUID / QR Token';
+    if (/^(?:UMB|MQR)-[A-Za-z0-9]{0,6}$/i.test(t)) return 'Searching by Patient Code';
+    if (/^[0-9a-f-]{10,}$/i.test(t)) return 'Searching by QR Token UUID';
     if (t.replace(/\D/g, '').length >= 7) return 'Searching by Phone Number';
     if (t.length >= 2) return 'Searching by Patient Name';
     return null;
@@ -132,8 +130,8 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
             if (results.length > 0) setIsOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Lookup patient by UMB-XXXXXX, full name, phone, or UUID..."
-          className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input pl-10 pr-12 text-sm text-text-primary placeholder:text-text-secondary shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action transition-all"
+          placeholder="Search MQR/UMB code, name, phone, or UUID..."
+          className="h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input pl-10 pr-12 text-base text-text-primary placeholder:text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action transition-colors"
         />
         {query && (
           <button
@@ -159,12 +157,11 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
         </div>
       )}
 
-      {/* Results Drawer */}
       {isOpen && (
         <div
           id="patient-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-[22px] border border-black/10 bg-white/85 backdrop-blur-2xl p-2 shadow-[0_16px_40px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]"
+          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-80 overflow-y-auto rounded-[20px] border border-black/10 bg-surface p-2 shadow-ceiling"
         >
           {error && (
             <div className="p-3 text-xs text-clinical-critical-text font-medium text-center">
@@ -175,7 +172,7 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
           {!error && results.length === 0 && !isPending && (
             <div className="p-4 text-center text-xs text-text-body-secondary space-y-1">
               <p className="font-semibold text-text-primary">No matching patients found</p>
-              <p>Verify the patient code (UMB-XXXXXX) or check spelling.</p>
+              <p>Verify the patient code (MQR-XXXXXX / UMB-XXXXXX) or check spelling.</p>
             </div>
           )}
 
@@ -194,13 +191,13 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
                   isSelected ? 'bg-black/5' : 'hover:bg-black/5'
                 )}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-black/5 text-text-primary">
                     <User className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-text-primary">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-sm font-bold text-text-primary truncate">
                         {patient.full_name}
                       </span>
                       <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-black/5 text-text-body-secondary font-semibold">
@@ -209,13 +206,13 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
                     </div>
                     <div className="flex items-center gap-2 text-xs text-text-body-secondary mt-0.5">
                       <span>Age: {patient.age} yrs</span>
-                      <span>•</span>
-                      <span>ICE: {patient.emergency_contact_name}</span>
+                      <span>&bull;</span>
+                      <span className="truncate">ICE: {patient.emergency_contact_name || 'N/A'}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 shrink-0 ml-2">
                   <BloodGroupPill bloodGroup={patient.blood_group} size="default" />
                   {patient.is_doctor_verified ? (
                     <Badge variant="verified" icon={<ShieldCheck className="h-3 w-3" />}>
