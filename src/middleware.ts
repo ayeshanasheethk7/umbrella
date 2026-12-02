@@ -20,6 +20,6 @@ export const config = {
      * - emergency/* (zero-login roadside triage route)
      * - public assets (*.svg, *.png, *.jpg, *.jpeg, *.gif, *.webp)
      */
-    '/((?!_next/static|_next/image|favicon.ico|emergency(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|supabase-proxy(?:/|$)|emergency(?:/|$)|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

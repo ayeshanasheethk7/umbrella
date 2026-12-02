@@ -19,8 +19,12 @@ The agent updates this at the end of every phase.
 | 12 | MediQR Hardening, Rebrand & UI Overhaul | done (local) / MCP sign-in pending | `phase/12-mediqr-overhaul` |
 
 ## Phase 12 Deliverables (MediQR Complete Audit, Security Hardening, Rebrand & UI Overhaul)
-- **Root Cause Identified for `"Failed to fetch"` Auth Error**:
-  - `.env.local` targets `https://cuvtgjkomkwtbpabmbmu.supabase.co`, which currently fails DNS (`NXDOMAIN`) because the Supabase project is paused/deleted. Added `src/lib/errors.ts` (`mapAuthError`, `mapDbError`) so network/auth errors show calm, actionable messages rather than raw `Failed to fetch`.
+- **Root Cause & Permanent Fix for `"Failed to fetch"` Auth Error**:
+  - Live Supabase project `cuvtgjkomkwtbpabmbmu` is online (`200 OK` GoTrue v2.199.0 via Cloudflare), while Indian ISP DNS resolvers currently block `*.supabase.co` with `NXDOMAIN`.
+  - Added same-origin Next.js rewrite `/supabase-proxy/:path*` (`next.config.js`, `src/lib/supabase/{config,client,server,middleware}.ts`, `src/middleware.ts`) sharing `sb-mediqr-auth-token` across browser, SSR, and middleware so browser auth and PostgREST calls succeed without direct `*.supabase.co` DNS lookups.
+- **MCP & Vercel Production Domain Migration**:
+  - Updated `.gemini/mcp_config.json` to remote Streamable HTTP MCP endpoints for Supabase (`cuvtgjkomkwtbpabmbmu`) and Vercel.
+  - Renamed Vercel project `umbrella-emergency-id` (`prj_ro90w0MXTpjYgrJXuQVhChVuhOQC`) to `mediqr` (region `bom1`, Node `22.x`) and claimed verified production domain `https://mediqr-id.vercel.app`.
 - **Database & RLS Hardening (`supabase/migrations/0002_mediqr_hardening.sql`, `seed.sql`, `rls_smoke.sql`)**:
   - Closed QR revocation bypass in `get_emergency_triage_by_token` (strictly matches `p.qr_token = lookup_token`).
   - Enforced `doctor_id = (select auth.uid())` on `ap_update_doctor` policy.
@@ -106,7 +110,7 @@ The agent updates this at the end of every phase.
 (none)
 
 ## Open questions for the human
-- Sign in to the Supabase and Vercel plugins so the live Supabase project can be restored/linked (resolving the `NXDOMAIN` `"Failed to fetch"` auth error) and the Vercel deployment renamed to `mediqr` (`mediqr.vercel.app`).
+- Confirm permission to merge `phase/12-mediqr-overhaul` into `main` and push to GitHub so Vercel builds and deploys the new MediQR UI and `/supabase-proxy` auth fix to `https://mediqr-id.vercel.app` (also apply `supabase/migrations/0002_mediqr_hardening.sql` in Supabase SQL Editor and add `https://mediqr-id.vercel.app/**` to Supabase Auth Redirect URLs).
 
 ## Human verification log
 - `python scripts/verify_m9.py`: 52/52 tests passed (100%).

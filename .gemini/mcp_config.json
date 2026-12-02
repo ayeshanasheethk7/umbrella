@@ -9,30 +9,12 @@
       "description": "Persistent memory graph for tracking entities, relations, and architectural state across sessions"
     },
     "supabase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@supabase/mcp-server"
-      ],
-      "env": {
-        "SUPABASE_URL": "https://YOUR_PROJECT_ID.supabase.co",
-        "SUPABASE_ANON_KEY": "YOUR_SUPABASE_ANON_KEY",
-        "SUPABASE_ACCESS_TOKEN": "OPTIONAL_PERSONAL_ACCESS_TOKEN_FOR_MANAGEMENT_API"
-      },
-      "description": "Supabase Postgres management, schema inspection, and RLS policy verification"
+      "url": "https://mcp.supabase.com/mcp?project_ref=cuvtgjkomkwtbpabmbmu&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks",
+      "description": "Supabase remote Streamable HTTP MCP for MediQR project cuvtgjkomkwtbpabmbmu"
     },
     "vercel": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@vercel/mcp"
-      ],
-      "env": {
-        "VERCEL_TOKEN": "PLACEHOLDER_FOR_DEPLOYMENT_STAGES",
-        "VERCEL_PROJECT_ID": "PLACEHOLDER_PROJECT_ID",
-        "VERCEL_TEAM_ID": "PLACEHOLDER_TEAM_ID"
-      },
-      "description": "Vercel integration for deployment stages, environment variables, and build inspections"
+      "url": "https://mcp.vercel.com",
+      "description": "Vercel remote Streamable HTTP MCP for deployments, domains, and environment inspection"
     }
   }
 }

@@ -124,7 +124,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
               <div className="flex flex-col items-center shrink-0">
                 <div className="p-1.5 bg-surface border border-black/10 rounded-lg shadow-xs">
                   <QRCodeSVG
-                    value={emergencyUrl || 'https://mediqr.vercel.app'}
+                    value={emergencyUrl || 'https://mediqr-id.vercel.app'}
                     size={96}
                     level="Q"
                     fgColor="rgb(0, 0, 0)"
@@ -193,7 +193,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
                   Direct Triage Web Address
                 </p>
                 <p className="text-[9px] sm:text-[10px] font-mono text-text-primary break-all select-all mt-0.5">
-                  {emergencyUrl || 'https://mediqr.vercel.app/emergency/...'}
+                  {emergencyUrl || 'https://mediqr-id.vercel.app/emergency/...'}
                 </p>
               </div>
             </div>

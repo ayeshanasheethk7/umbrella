@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { Database } from './types';
 import { safeNext } from '@/lib/utils';
+import { SUPABASE_AUTH_COOKIE_NAME } from './config';
 
 /**
  * Middleware session updater and route guard
@@ -24,6 +25,9 @@ export async function updateSession(request: NextRequest) {
   }
 
   const supabase = createServerClient<Database>(supabaseUrl, supabaseAnonKey, {
+    cookieOptions: {
+      name: SUPABASE_AUTH_COOKIE_NAME,
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();

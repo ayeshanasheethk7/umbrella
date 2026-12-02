@@ -2,6 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async rewrites() {
+    const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    if (!supabaseUrl) return [];
+    return [
+      {
+        source: '/supabase-proxy/:path*',
+        destination: `${supabaseUrl}/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
