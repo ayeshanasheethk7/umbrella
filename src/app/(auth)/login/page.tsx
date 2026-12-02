@@ -2,7 +2,7 @@
 
 import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Shield, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { loginSchema } from '@/lib/schemas';
@@ -13,7 +13,6 @@ import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextUrl = searchParams.get('next');
   const callbackError = searchParams.get('error');
@@ -78,8 +77,7 @@ function LoginForm() {
 
         const destination = nextUrl ? safeNext(nextUrl, defaultTarget) : defaultTarget;
 
-        router.push(destination);
-        router.refresh();
+        window.location.assign(destination);
       }
     } catch (err) {
       setAuthError(mapAuthError(err));

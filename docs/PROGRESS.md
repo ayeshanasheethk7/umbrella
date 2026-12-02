@@ -16,7 +16,7 @@ The agent updates this at the end of every phase.
 | 9 | Marketing landing page | done | Milestone M4, M5 |
 | 10 | QA, Audit and hardening | done | Milestone M9, M10 |
 | 11 | Deploy & Mock Launch | done | Milestone M11 (docs/DEPLOY.md) |
-| 12 | MediQR Hardening, Rebrand & UI Overhaul | done (local) / MCP sign-in pending | `phase/12-mediqr-overhaul` |
+| 12 | MediQR Hardening, Rebrand & UI Overhaul | done (live at mediqr-id.vercel.app) | `main` |
 
 ## Phase 12 Deliverables (MediQR Complete Audit, Security Hardening, Rebrand & UI Overhaul)
 - **Root Cause & Permanent Fix for `"Failed to fetch"` Auth Error**:
@@ -47,8 +47,11 @@ The agent updates this at the end of every phase.
   - `npm run build`: exit 0 (`/emergency/[token]` `178 B` / `96.6 kB` First Load JS; 0 `framer-motion`/`qrcode.react`/`jspdf` in manifest).
   - All `src/` files strictly < 12,000 characters; 0 `service_role` occurrences.
   - Headless browser audit at `1280×800` and `375×667`: verified MediQR branding, 3D card flip, `?role=doctor` pre-selection, friendly auth error banner, emergency 404 isolation, all 4 Security Showcase cards revealed on desktop, and single-line header CTAs on mobile.
-- **Open Live Infra Step**:
-  - Sign into Supabase & Vercel MCP plugins to restore/link live Supabase (apply `0001`, `0002`, `seed.sql`, `rls_smoke.sql`, update `.env.local` & Vercel env vars) and rename the Vercel deployment project to `mediqr` (`mediqr.vercel.app`).
+- **Live Production Verification (`https://mediqr-id.vercel.app`, deployment `dpl_86m5ycgQaqgregGj3ztpgFULYSgk`, commit `a22710d`)**:
+  - Verified `/supabase-proxy` auth + `accounts` queries return `200 OK` with zero `"Failed to fetch"` errors, landing page 3D flip + Security Showcase pass on desktop (`1280×800`) and mobile (`375×667`), zero-login `/emergency/11111111-1111-1111-1111-111111111111` loads `200 OK` with `56px` call bar and zero N1 leakage, and Patient/Doctor portals work cleanly (`Dr. Sarah Jenkins`, Bento layout, QR Studio URL, Open Chart + sticky safety banner).
+  - Replaced `router.push` + `router.refresh()` in `src/app/(auth)/login/page.tsx` and `src/app/(auth)/signup/page.tsx` with `window.location.assign(...)` after live browser verification caught a Next.js App Router soft-navigation race keeping the browser URL at `/login?next=...`.
+- **Remaining Manual Supabase SQL Step**:
+  - Apply `supabase/migrations/0002_mediqr_hardening.sql` in the Supabase SQL Editor (and add `https://mediqr-id.vercel.app/**` to Auth Redirect URLs) if not yet run.
 
 ## Milestone M11 Deliverables (Mock Launch, Visual Aesthetics, Supabase Integration & Production Verification)
 - **Host Toolchain & Build Verification**:

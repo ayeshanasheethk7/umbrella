@@ -87,8 +87,7 @@ function SignupContent() {
         return;
       }
 
-      router.push('/portal/patient');
-      router.refresh();
+      window.location.assign('/portal/patient');
     } catch (err) {
       setAuthError(mapAuthError(err));
       setIsLoading(false);
