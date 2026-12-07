@@ -27,16 +27,17 @@ The agent updates this at the end of every phase.
   - Restyled `BrandLogo` and `AppShell` with the floating frosted-white pill navbar (`bg-white/90`) and midnight-navy `Get MediQR ID` CTA, keeping all navigation links, auth flows, Patient ↔ Doctor portal bridge, and RLS intact.
 - **Interactive Two-Sided CR80 MediQR Card (`src/components/qr/{mediqr-card-artwork,mediqr-card-faces,mediqr-id-card}.tsx`, `src/components/home/interactive-id-showcase.tsx`, `src/components/qr/card-preview.tsx`)**:
   - Built CR80-proportioned (`85.60 × 53.98 mm`) two-sided card with decoupled pointer-tilt (`<= 6°` front-only with pointer-reactive rim/groove highlight) and central-axis 180° damped spring flip (`cardFlipSpring`), flat/still back face for phone QR scanning, right-edge nested concentric arc engraving (`MediQrArcEngraving`), silver-cobalt QR-cross emblem (`MediQrCrossEmblem`), brushed pearl-blue back with 4-module quiet-zone black `QRCodeSVG`, and optional emergency contact block.
-  - Connected to landing-page hero customiser (`Aarav Sharma` / `MQR-204-BLR` / `O+`, live name/blood-group/contact toggles) and Patient Portal `CardPreview` (`QrStudio` ID Card tab) bound to live patient credentials and revocable emergency URLs.
-  - Split `PortalSurfaces` (`src/components/home/portal-surfaces.tsx`) from `src/app/(marketing)/page.tsx` and updated `how-it-works.tsx` & `safety-highlights.tsx`. All new/edited `src/` files remain `< 12,000` characters.
+  - Connected to Patient Portal `CardPreview` (`QrStudio` defaults to `ID Card` tab in widened `lg:col-span-5` sticky panel) bound to each authenticated patient's live credentials, emergency contact, and revocable emergency URL; removed the single-patient sample card from the public landing hero (`src/app/(marketing)/page.tsx`), placing the `Responder Direct Token Lookup` card in the right hero column.
+  - Added resting 7° angled 3D front tilt (`rotateZ(-7deg) rotateX(3deg) rotateY(-5deg)`) in `MediQrIdCard` that turns 180° around its centre and settles completely flat (`0°` tilt) on the pearl-blue back for easy QR scanning.
+  - Split `PortalSurfaces` (`src/components/home/portal-surfaces.tsx`) from `src/app/(marketing)/page.tsx` and updated `how-it-works.tsx` & `safety-highlights.tsx`.
 - **Verification Results**:
   - `npm run typecheck`: 0 errors.
   - `npm run lint`: 0 errors/warnings.
   - `npm run test`: 172/172 unit tests passed across 7 files.
   - `npm run build`: exit 0 (`/emergency/[token]` `178 B` / `96.6 kB` First Load JS).
-  - Live browser verification (`http://localhost:3000`, `/emergency/11111111-1111-1111-1111-111111111111`, `/login`) at `1280×800` and `375×667`: verified grid UI, Patient/Doctor bridge cards, frosted navbar over dark section, live name & blood-group edits, desktop & mobile 3D card flip with zero mirrored text, emergency contact toggle, zero horizontal overflow, and zero-login triage route.
+  - Live browser verification (`http://localhost:3000`, `/login`, `/portal/patient` with synthetic `alex.morgan@example.test`) at `1280×800` and `375×667`: verified zero sample patient details on `/`, angled `-7°` front card bound to `Alex Morgan` / `UMB-ALX001` / `O+` in Patient Portal `ID Card` tab, smooth 180° flip settling to flat `0°` pearl-blue back with unmirrored text and QR code, and zero horizontal overflow on desktop & mobile.
 - **How the Human Can Verify**:
-  - Run `npm run dev`, open `http://localhost:3000` on desktop and mobile (`375×667`), edit the sample name in the Live Pass Customiser, hover to test front tilt, tap/click `"Flip card"` to inspect the brushed pearl-blue back, and scan the back QR with a phone camera (when hosted/LAN-accessible) to open `/emergency/11111111-1111-1111-1111-111111111111`. Sign in to `/portal/patient` → `Emergency QR Studio` → `ID Card` to verify live profile binding.
+  - Run `npm run dev`, verify `http://localhost:3000` shows the clean hero + Responder Direct Token Lookup + Patient/Doctor portal bridge with no single-patient card, then sign in to `/portal/patient` to view your own angled two-sided CR80 MediQR ID card, tap/click to flip it flat, and scan the back QR with a phone camera.
 
 ## Phase 12 Deliverables (MediQR Complete Audit, Security Hardening, Rebrand & UI Overhaul)
 - **Root Cause & Permanent Fix for `"Failed to fetch"` Auth Error**:

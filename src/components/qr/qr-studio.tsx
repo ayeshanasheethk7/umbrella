@@ -57,7 +57,7 @@ export const QrStudio: React.FC<QrStudioProps> = ({
   const [qrToken, setQrToken] = useState(initialQrToken);
   const [origin, setOrigin] = useState('');
   const [mounted, setMounted] = useState(false);
-  const [activeTab, setActiveTab] = useState<'qr' | 'card'>('qr');
+  const [activeTab, setActiveTab] = useState<'qr' | 'card'>('card');
   const [isRotateModalOpen, setIsRotateModalOpen] = useState(false);
   const [isRotating, setIsRotating] = useState(false);
   const [rotateSuccess, setRotateSuccess] = useState<string | null>(null);
@@ -162,8 +162,8 @@ export const QrStudio: React.FC<QrStudioProps> = ({
 
         <div className="grid grid-cols-2 rounded-full bg-canvas border border-black/10 p-1" role="tablist">
           {([
-            { id: 'qr' as const, label: 'QR Code', icon: <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
             { id: 'card' as const, label: 'ID Card', icon: <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
+            { id: 'qr' as const, label: 'QR Code', icon: <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
           ]).map((tab) => (
             <button
               key={tab.id}

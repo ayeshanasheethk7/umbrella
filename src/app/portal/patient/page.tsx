@@ -189,7 +189,7 @@ export default async function PatientPortalPage() {
     <main className="min-h-screen bg-transparent p-6 max-w-7xl mx-auto">
       {/* Balanced 2-Column Asymmetric Bento Grid (16px gap, zero empty voids) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-8 space-y-4">
+        <div className="lg:col-span-7 space-y-4">
           <HeroProfileCard
             fullName={account.full_name}
             email={account.email}
@@ -237,7 +237,7 @@ export default async function PatientPortalPage() {
           />
         </div>
 
-        <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+        <aside className="lg:col-span-5 space-y-4 lg:sticky lg:top-20">
           <QrStudio
             initialQrToken={profile.qr_token}
             patientCode={profile.patient_code}

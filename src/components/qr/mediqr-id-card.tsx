@@ -120,66 +120,78 @@ export function MediQrIdCard({
 
   return (
     <div className={cn('w-full max-w-[440px] mx-auto space-y-3', className)}>
-      {/* Perspective Stage */}
+      {/* Perspective Stage (generous padding prevents 7deg angled corners from clipping) */}
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={resetTilt}
         style={{ perspective: 1200 }}
-        className="w-full"
+        className="w-full py-7 sm:py-8 px-3"
       >
-        {/* Tilt Layer (front only; resets flat when flipped so back QR scans cleanly) */}
+        {/* Resting Pose Layer: 7deg angled tilt on navy front, levels flat (0deg) on pearl-blue back */}
         <motion.div
-          style={
-            prefersReducedMotion || flipped
-              ? { transformStyle: 'preserve-3d' }
-              : { rotateX, rotateY, transformStyle: 'preserve-3d' }
-          }
+          animate={{
+            rotateZ: flipped ? 0 : -7,
+            rotateX: flipped || prefersReducedMotion ? 0 : 3,
+            rotateY: flipped || prefersReducedMotion ? 0 : -5,
+          }}
+          transition={prefersReducedMotion ? { duration: 0 } : cardFlipSpring}
+          style={{ transformStyle: 'preserve-3d' }}
           className="w-full"
         >
-          {/* Flip Layer (isolated 180deg central vertical axis turn) */}
+          {/* Pointer Tilt Layer (front only; resets flat when flipped so back QR scans cleanly) */}
           <motion.div
-            role="button"
-            tabIndex={0}
-            aria-pressed={flipped}
-            aria-label={
-              flipped
-                ? `MediQR card back for ${cleanName}. Activate to flip to front.`
-                : `MediQR card front for ${cleanName}. Activate to flip to QR back.`
+            style={
+              prefersReducedMotion || flipped
+                ? { transformStyle: 'preserve-3d' }
+                : { rotateX, rotateY, transformStyle: 'preserve-3d' }
             }
-            onClick={handleToggleFlip}
-            onKeyDown={handleKeyDown}
-            animate={{ rotateY: flipped ? 180 : 0 }}
-            transition={prefersReducedMotion ? { duration: 0 } : cardFlipSpring}
-            style={{
-              transformStyle: 'preserve-3d',
-              transformOrigin: '50% 50%',
-            }}
-            className={cn(
-              'relative w-full aspect-[85.6/53.98] cursor-pointer select-none rounded-[14px] sm:rounded-[16px]',
-              'shadow-[0_14px_34px_rgba(16,31,63,0.18),0_4px_12px_rgba(8,85,186,0.1)]',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:ring-offset-2'
-            )}
+            className="w-full"
           >
-            <MediQrFrontFace
-              arcPrefix={arcPrefix}
-              cleanName={cleanName}
-              cleanPassId={cleanPassId}
-              cleanBlood={cleanBlood}
-              nameFontSize={nameFontSize}
-              prefersReducedMotion={prefersReducedMotion}
-              flipped={flipped}
-              isHovered={isHovered}
-              highlightBg={highlightBg}
-            />
+            {/* Flip Layer (isolated 180deg central vertical axis turn) */}
+            <motion.div
+              role="button"
+              tabIndex={0}
+              aria-pressed={flipped}
+              aria-label={
+                flipped
+                  ? `MediQR card back for ${cleanName}. Activate to flip to front.`
+                  : `MediQR card front for ${cleanName}. Activate to flip to QR back.`
+              }
+              onClick={handleToggleFlip}
+              onKeyDown={handleKeyDown}
+              animate={{ rotateY: flipped ? 180 : 0 }}
+              transition={prefersReducedMotion ? { duration: 0 } : cardFlipSpring}
+              style={{
+                transformStyle: 'preserve-3d',
+                transformOrigin: '50% 50%',
+              }}
+              className={cn(
+                'relative w-full aspect-[85.6/53.98] cursor-pointer select-none rounded-[14px] sm:rounded-[16px]',
+                'shadow-[0_14px_34px_rgba(16,31,63,0.18),0_4px_12px_rgba(8,85,186,0.1)]',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:ring-offset-2'
+              )}
+            >
+              <MediQrFrontFace
+                arcPrefix={arcPrefix}
+                cleanName={cleanName}
+                cleanPassId={cleanPassId}
+                cleanBlood={cleanBlood}
+                nameFontSize={nameFontSize}
+                prefersReducedMotion={prefersReducedMotion}
+                flipped={flipped}
+                isHovered={isHovered}
+                highlightBg={highlightBg}
+              />
 
-            <MediQrBackFace
-              cleanPassId={cleanPassId}
-              emergencyUrl={emergencyUrl}
-              hasContact={hasContact}
-              emergencyContactName={emergencyContactName}
-              emergencyContactRelation={emergencyContactRelation}
-              emergencyContactPhone={emergencyContactPhone}
-            />
+              <MediQrBackFace
+                cleanPassId={cleanPassId}
+                emergencyUrl={emergencyUrl}
+                hasContact={hasContact}
+                emergencyContactName={emergencyContactName}
+                emergencyContactRelation={emergencyContactRelation}
+                emergencyContactPhone={emergencyContactPhone}
+              />
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>
