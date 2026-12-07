@@ -17,6 +17,26 @@ The agent updates this at the end of every phase.
 | 10 | QA, Audit and hardening | done | Milestone M9, M10 |
 | 11 | Deploy & Mock Launch | done | Milestone M11 (docs/DEPLOY.md) |
 | 12 | MediQR Hardening, Rebrand & UI Overhaul | done (live at mediqr-id.vercel.app) | `main` |
+| 13 | Ice-Blue Grid UI & Two-Sided CR80 MediQR Card | done (ready for merge) | `phase/13-mediqr-ui-card` |
+
+## Phase 13 Deliverables (Ice-Blue Grid UI & Interactive Two-Sided CR80 MediQR Card)
+- **Design Tokens, Architectural Grid & Typography (`src/lib/fonts.ts`, `src/app/globals.css`, `tailwind.config.ts`, `src/lib/motion.ts`)**:
+  - Updated theme palette strictly to ice-blue grid (`#E5F3FC`), satin midnight-navy (`#101F3F`), cobalt blue (`#0855BA`), and crisp white/pearl-blue surfaces while keeping `[data-theme="dark"]` harmonized in midnight-navy (`#0C1730`/`#101F3F`) and preserving all existing `appleSpring` / `segmentedPillTransition` physics.
+  - Added `.mediqr-grid-bg` architectural grid background and loaded `Inter` + `IBM Plex Mono` inside `AppShell` only (`src/lib/fonts.ts`), keeping `/emergency/[token]` isolated (`178 B` / `96.6 kB` First Load JS, zero `framer-motion`/`qrcode.react`/`jspdf`).
+- **Floating Pill Navbar & Portal Framing (`src/components/layout/{app-shell,brand-logo}.tsx`, `src/components/ui/button.tsx`, `src/app/portal/patient/page.tsx`, `src/components/doctor/doctor-workspace.tsx`)**:
+  - Restyled `BrandLogo` and `AppShell` with the floating frosted-white pill navbar (`bg-white/90`) and midnight-navy `Get MediQR ID` CTA, keeping all navigation links, auth flows, Patient ↔ Doctor portal bridge, and RLS intact.
+- **Interactive Two-Sided CR80 MediQR Card (`src/components/qr/{mediqr-card-artwork,mediqr-card-faces,mediqr-id-card}.tsx`, `src/components/home/interactive-id-showcase.tsx`, `src/components/qr/card-preview.tsx`)**:
+  - Built CR80-proportioned (`85.60 × 53.98 mm`) two-sided card with decoupled pointer-tilt (`<= 6°` front-only with pointer-reactive rim/groove highlight) and central-axis 180° damped spring flip (`cardFlipSpring`), flat/still back face for phone QR scanning, right-edge nested concentric arc engraving (`MediQrArcEngraving`), silver-cobalt QR-cross emblem (`MediQrCrossEmblem`), brushed pearl-blue back with 4-module quiet-zone black `QRCodeSVG`, and optional emergency contact block.
+  - Connected to landing-page hero customiser (`Aarav Sharma` / `MQR-204-BLR` / `O+`, live name/blood-group/contact toggles) and Patient Portal `CardPreview` (`QrStudio` ID Card tab) bound to live patient credentials and revocable emergency URLs.
+  - Split `PortalSurfaces` (`src/components/home/portal-surfaces.tsx`) from `src/app/(marketing)/page.tsx` and updated `how-it-works.tsx` & `safety-highlights.tsx`. All new/edited `src/` files remain `< 12,000` characters.
+- **Verification Results**:
+  - `npm run typecheck`: 0 errors.
+  - `npm run lint`: 0 errors/warnings.
+  - `npm run test`: 172/172 unit tests passed across 7 files.
+  - `npm run build`: exit 0 (`/emergency/[token]` `178 B` / `96.6 kB` First Load JS).
+  - Live browser verification (`http://localhost:3000`, `/emergency/11111111-1111-1111-1111-111111111111`, `/login`) at `1280×800` and `375×667`: verified grid UI, Patient/Doctor bridge cards, frosted navbar over dark section, live name & blood-group edits, desktop & mobile 3D card flip with zero mirrored text, emergency contact toggle, zero horizontal overflow, and zero-login triage route.
+- **How the Human Can Verify**:
+  - Run `npm run dev`, open `http://localhost:3000` on desktop and mobile (`375×667`), edit the sample name in the Live Pass Customiser, hover to test front tilt, tap/click `"Flip card"` to inspect the brushed pearl-blue back, and scan the back QR with a phone camera (when hosted/LAN-accessible) to open `/emergency/11111111-1111-1111-1111-111111111111`. Sign in to `/portal/patient` → `Emergency QR Studio` → `ID Card` to verify live profile binding.
 
 ## Phase 12 Deliverables (MediQR Complete Audit, Security Hardening, Rebrand & UI Overhaul)
 - **Root Cause & Permanent Fix for `"Failed to fetch"` Auth Error**:

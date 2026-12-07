@@ -96,7 +96,7 @@ export const DoctorWorkspace: React.FC<DoctorWorkspaceProps> = ({
   const completedCount = appointments.filter((a) => a.status === 'completed').length;
 
   return (
-    <div className="min-h-screen bg-canvas pb-16">
+    <div className="min-h-screen bg-transparent pb-16">
       {activePatient && (
         <PatientSafetyBanner
           fullName={activePatient.profile.full_name}

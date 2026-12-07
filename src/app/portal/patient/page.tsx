@@ -186,7 +186,7 @@ export default async function PatientPortalPage() {
   const allergies = clinical.allergies || [];
 
   return (
-    <main className="min-h-screen bg-canvas p-6 max-w-7xl mx-auto">
+    <main className="min-h-screen bg-transparent p-6 max-w-7xl mx-auto">
       {/* Balanced 2-Column Asymmetric Bento Grid (16px gap, zero empty voids) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div className="lg:col-span-8 space-y-4">

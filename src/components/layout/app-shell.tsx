@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { LogOut, User, Stethoscope } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { formatDoctorName } from '@/lib/utils';
+import { inter, ibmPlexMono } from '@/lib/fonts';
 import { BrandLogo } from './brand-logo';
 import { MotionProvider } from './motion-provider';
 
@@ -49,116 +50,118 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       : account?.full_name || user?.email || 'User';
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full glass-header">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link
-            href="/"
-            className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-            aria-label="MediQR Emergency Medical ID - Home"
-          >
-            <BrandLogo />
-          </Link>
+    <div className={`${inter.variable} ${ibmPlexMono.variable} mediqr-grid-bg min-h-screen flex flex-col font-sans text-text-primary`}>
+      <header className="sticky top-0 z-40 w-full px-3 sm:px-5 pt-3">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#101F3F]/15 bg-white/90 backdrop-blur-xl shadow-[0_4px_20px_rgba(16,31,63,0.08)] overflow-hidden">
+          <div className="flex h-16 items-center justify-between px-4 sm:px-5">
+            <Link
+              href="/"
+              className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+              aria-label="MediQR Emergency Medical ID - Home"
+            >
+              <BrandLogo />
+            </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium">
+            <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium">
+              <Link
+                href="/#emergency-lookup"
+                className="text-text-body-secondary hover:text-text-primary transition-colors"
+              >
+                Emergency Lookup
+              </Link>
+              <Link
+                href="/portal/patient"
+                className="text-text-body-secondary hover:text-text-primary transition-colors"
+              >
+                Patient Portal
+              </Link>
+              <Link
+                href="/portal/doctor"
+                className="text-text-body-secondary hover:text-text-primary transition-colors"
+              >
+                Doctor Portal
+              </Link>
+            </nav>
+
+            <div className="flex items-center gap-3">
+              {user && account ? (
+                <div className="flex items-center gap-3">
+                  <div className="hidden sm:flex flex-col items-end text-right">
+                    <span className="text-sm font-semibold text-text-primary leading-tight">
+                      {displayName}
+                    </span>
+                    <span className="text-[11px] font-medium text-text-body-secondary flex items-center gap-1">
+                      {account.role === 'doctor' ? (
+                        <>
+                          <Stethoscope className="h-3 w-3 text-accent-action" aria-hidden="true" />
+                          <span>
+                            Physician {account.doctor_status === 'approved' ? '(Verified)' : '(Pending)'}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <User className="h-3 w-3 text-text-body-secondary" aria-hidden="true" />
+                          <span>Patient</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+
+                  <form action={handleLogout}>
+                    <button
+                      type="submit"
+                      className="inline-flex h-[44px] min-h-[44px] items-center gap-1.5 rounded-full ios-glass-pill px-4 text-xs font-semibold text-text-primary hover:bg-white active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                      aria-label="Sign out of MediQR"
+                    >
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Sign Out</span>
+                    </button>
+                  </form>
+                </div>
+              ) : (
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    href="/login"
+                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full ios-glass-pill px-3.5 sm:px-4 text-xs font-semibold text-text-primary hover:bg-white active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full bg-navy px-3.5 sm:px-5 text-xs font-semibold text-white hover:bg-[#182E5C] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-[0_2px_10px_rgba(16,31,63,0.22)]"
+                  >
+                    <span className="sm:hidden">Get ID</span>
+                    <span className="hidden sm:inline">Get MediQR ID</span>
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <nav
+            aria-label="Mobile navigation"
+            className="flex md:hidden items-center justify-around border-t border-[#101F3F]/10 bg-white/70 px-4 py-1 text-xs font-medium text-text-body-secondary"
+          >
             <Link
               href="/#emergency-lookup"
-              className="text-text-body-secondary hover:text-text-primary transition-colors"
+              className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
             >
-              Emergency Lookup
+              Emergency
             </Link>
             <Link
               href="/portal/patient"
-              className="text-text-body-secondary hover:text-text-primary transition-colors"
+              className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
             >
               Patient Portal
             </Link>
             <Link
               href="/portal/doctor"
-              className="text-text-body-secondary hover:text-text-primary transition-colors"
+              className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
             >
               Doctor Portal
             </Link>
           </nav>
-
-          <div className="flex items-center gap-3">
-            {user && account ? (
-              <div className="flex items-center gap-3">
-                <div className="hidden sm:flex flex-col items-end text-right">
-                  <span className="text-sm font-semibold text-text-primary leading-tight">
-                    {displayName}
-                  </span>
-                  <span className="text-[11px] font-medium text-text-body-secondary flex items-center gap-1">
-                    {account.role === 'doctor' ? (
-                      <>
-                        <Stethoscope className="h-3 w-3 text-accent-action" aria-hidden="true" />
-                        <span>
-                          Physician {account.doctor_status === 'approved' ? '(Verified)' : '(Pending)'}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <User className="h-3 w-3 text-text-body-secondary" aria-hidden="true" />
-                        <span>Patient</span>
-                      </>
-                    )}
-                  </span>
-                </div>
-
-                <form action={handleLogout}>
-                  <button
-                    type="submit"
-                    className="inline-flex h-[44px] min-h-[44px] items-center gap-1.5 rounded-full ios-glass-pill px-4 text-xs font-semibold text-text-primary hover:bg-white active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-                    aria-label="Sign out of MediQR"
-                  >
-                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Sign Out</span>
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 shrink-0">
-                <Link
-                  href="/login"
-                  className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full ios-glass-pill px-3.5 sm:px-4 text-xs font-semibold text-text-primary hover:bg-white active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  href="/signup"
-                  className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-full bg-accent-action px-3.5 sm:px-5 text-xs font-semibold text-white hover:bg-accent-action-hover active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action shadow-[0_2px_10px_rgba(0,113,227,0.28)]"
-                >
-                  <span className="sm:hidden">Get ID</span>
-                  <span className="hidden sm:inline">Get MediQR ID</span>
-                </Link>
-              </div>
-            )}
-          </div>
         </div>
-
-        <nav
-          aria-label="Mobile navigation"
-          className="flex md:hidden items-center justify-around border-t border-black/5 bg-white/80 backdrop-blur-xl px-4 py-1 text-xs font-medium text-text-body-secondary"
-        >
-          <Link
-            href="/#emergency-lookup"
-            className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-          >
-            Emergency
-          </Link>
-          <Link
-            href="/portal/patient"
-            className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-          >
-            Patient Portal
-          </Link>
-          <Link
-            href="/portal/doctor"
-            className="inline-flex h-[44px] min-h-[44px] items-center px-2 hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action"
-          >
-            Doctor Portal
-          </Link>
-        </nav>
       </header>
 
       <MotionProvider>
@@ -167,7 +170,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </MotionProvider>
 
-      <footer className="w-full border-t border-black/10 bg-surface py-8 text-center text-xs text-text-body-secondary">
+      <footer className="w-full border-t border-[#101F3F]/10 bg-white/85 backdrop-blur-md py-8 text-center text-xs text-text-body-secondary">
         <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-text-primary font-semibold">
             <BrandLogo size="sm" showSubtitle={false} />
@@ -185,6 +188,6 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

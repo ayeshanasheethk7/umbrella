@@ -60,3 +60,22 @@ export const segmentedPillTransition: Transition = {
   damping: 24,
   mass: 1,
 };
+
+/**
+ * Interactive CR80 card pointer-tilt spring (desktop hover, <= 6deg)
+ */
+export const cardTiltSpring = {
+  stiffness: 150,
+  damping: 22,
+  mass: 1,
+};
+
+/**
+ * Interactive CR80 card 180deg flip spring (~700ms settle)
+ */
+export const cardFlipSpring: Transition = {
+  type: 'spring',
+  stiffness: 90,
+  damping: 18,
+  mass: 1,
+};

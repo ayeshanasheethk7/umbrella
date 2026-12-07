@@ -11,43 +11,43 @@ const HIGHLIGHTS = [
     title: 'Zero Address Leaks',
     description:
       'Residential addresses and family dependents are strictly excluded from the public triage RPC, HTML, and JSON.',
-    accent: 'text-accent-action',
+    accent: 'text-ice-accent',
   },
   {
     icon: PhoneCall,
     title: '56px One-Tap Roadside Dial',
     description:
       'High-contrast call action pinned to the bottom of every triage scan for instant emergency contact dialing.',
-    accent: 'text-clinical-critical',
+    accent: 'text-ice-accent',
   },
   {
     icon: ShieldCheck,
     title: 'Postgres RLS & Physician Gate',
     description:
       'Doctor accounts start pending until licensed review. All clinical mutations are verified by server-side triggers.',
-    accent: 'text-clinical-verified',
+    accent: 'text-ice-accent',
   },
   {
     icon: RefreshCw,
     title: 'Instant QR Revocation',
     description:
       'Rotate your emergency token in one tap if a physical wallet card is lost — previous QR codes return 404 immediately.',
-    accent: 'text-clinical-pending',
+    accent: 'text-ice-accent',
   },
 ] as const;
 
 /**
- * Authoritative dark obsidian showcase band (Rule 01: [data-theme="dark"] showcase only).
+ * Authoritative dark midnight-navy showcase band (Rule 01: [data-theme="dark"] showcase only).
  */
 export function SafetyHighlights() {
   return (
     <section
       data-theme="dark"
-      className="w-full bg-canvas text-text-primary py-24 md:py-32 border-t border-white/10"
+      className="w-full bg-canvas text-text-primary py-24 md:py-32 border-t border-ice-accent/20"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mb-14">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-clinical-verified">
+          <p className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-ice-accent">
             Privacy & Security Architecture
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-text-primary">
@@ -74,9 +74,9 @@ export function SafetyHighlights() {
               <motion.div
                 key={item.title}
                 variants={scrollRevealVariants}
-                className="rounded-[20px] bg-surface border border-white/10 p-6 sm:p-7"
+                className="rounded-[20px] bg-surface border border-ice-accent/20 p-6 sm:p-7"
               >
-                <div className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 border border-white/10 ${item.accent}`}>
+                <div className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-action/20 border border-ice-accent/25 ${item.accent}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-semibold tracking-tight text-text-primary">

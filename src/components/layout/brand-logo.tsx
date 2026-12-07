@@ -15,7 +15,7 @@ export function BrandLogo({ size = 'md', showSubtitle = true }: BrandLogoProps) 
   return (
     <div className="flex items-center gap-2.5">
       <div
-        className={`flex ${iconBox} items-center justify-center bg-clinical-critical text-white shadow-[0_4px_12px_rgba(255,59,48,0.28),inset_0_1px_0_rgba(255,255,255,0.35)] shrink-0`}
+        className={`flex ${iconBox} items-center justify-center bg-navy text-white border border-accent-action/40 shadow-[0_4px_12px_rgba(16,31,63,0.22),inset_0_1px_0_rgba(255,255,255,0.2)] shrink-0`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -31,7 +31,7 @@ export function BrandLogo({ size = 'md', showSubtitle = true }: BrandLogoProps) 
           />
           <path
             d="M12 8.2v7.6M8.2 12h7.6"
-            stroke="currentColor"
+            stroke="#a6cbeb"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
@@ -43,7 +43,7 @@ export function BrandLogo({ size = 'md', showSubtitle = true }: BrandLogoProps) 
         </span>
         {showSubtitle && (
           <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-text-body-secondary leading-none">
-            Emergency ID
+            Clinical Emergency ID
           </span>
         )}
       </div>

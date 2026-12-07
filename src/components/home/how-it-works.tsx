@@ -20,7 +20,7 @@ const STEPS = [
     description:
       'Approved doctors verify allergies, active prescriptions, and surgeries with trigger-stamped clinical authority and optimistic locking.',
     icon: Stethoscope,
-    tone: 'text-clinical-verified-text bg-clinical-verified/12',
+    tone: 'text-navy bg-navy/10',
   },
   {
     step: '03',
@@ -28,7 +28,7 @@ const STEPS = [
     description:
       'First responders scan your QR to view critical allergies, blood type, and a 56px one-tap emergency call bar with zero login friction.',
     icon: Ambulance,
-    tone: 'text-clinical-critical-text bg-clinical-critical/10',
+    tone: 'text-accent-action bg-ice-accent/40',
   },
 ] as const;
 
@@ -61,7 +61,7 @@ export function HowItWorks() {
               <motion.div
                 key={item.step}
                 variants={scrollRevealVariants}
-                className="rounded-[20px] bg-surface border border-black/10 p-6 shadow-ceiling flex flex-col justify-between"
+                className="rounded-[20px] bg-white/95 backdrop-blur-sm border border-[#101F3F]/15 p-6 shadow-ceiling flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
