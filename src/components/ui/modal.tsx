@@ -113,7 +113,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 bg-black/35 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#101E3C]/45 backdrop-blur-sm"
             onClick={() => {
               if (!isDestructive) onClose();
             }}
@@ -127,7 +127,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate="visible"
             exit="exit"
             className={cn(
-              'relative z-10 w-full max-w-lg rounded-[20px] bg-surface p-6 sm:p-7 shadow-ceiling border border-black/10 focus:outline-none'
+              'relative z-10 w-full max-w-lg rounded-[20px] bg-white/95 backdrop-blur-xl p-6 sm:p-7 shadow-ceiling border border-[#101E3C]/10 focus:outline-none'
             )}
           >
             <div className="flex items-start justify-between pb-4">

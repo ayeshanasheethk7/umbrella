@@ -225,11 +225,15 @@ function SignupContent() {
     <div className="flex min-h-[calc(100vh-140px)] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-xl shadow-ceiling">
         <CardHeader className="text-center pb-4">
-          <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
-            Create a MediQR Account
+          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-royal-600 mb-1">
+            MediQR Onboarding
+          </p>
+          <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy">
+            Create your{' '}
+            <span className="h1-accent text-[1.12em]">MediQR ID</span>
           </CardTitle>
-          <CardDescription className="text-sm text-text-body-secondary mt-1">
-            Choose your account type to create emergency credentials or physician access.
+          <CardDescription className="text-sm text-text-body-secondary mt-1.5">
+            Choose your account type to issue emergency credentials or request physician access.
           </CardDescription>
 
           <div className="flex justify-center pt-4">

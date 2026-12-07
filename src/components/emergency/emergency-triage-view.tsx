@@ -31,7 +31,7 @@ export const EmergencyTriageView: React.FC<EmergencyTriageViewProps> = ({ triage
               MediQR &bull; Emergency Medical ID
             </h1>
           </div>
-          <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-black/5 text-text-body-secondary">
+          <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-ice text-navy border border-[#101E3C]/10">
             {triage.patient_code}
           </span>
         </div>

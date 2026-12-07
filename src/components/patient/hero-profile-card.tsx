@@ -62,14 +62,15 @@ export const HeroProfileCard: React.FC<HeroProfileCardProps> = ({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div
-            className="h-14 w-14 rounded-2xl bg-accent-action/10 border border-accent-action/20 flex items-center justify-center text-accent-action font-bold text-xl select-none shrink-0"
+            style={{ background: 'linear-gradient(135deg, #101E3C, #1D4ED8)' }}
+            className="h-14 w-14 rounded-2xl flex items-center justify-center text-white font-display font-bold text-xl select-none shrink-0 shadow-[0_6px_16px_rgba(29,78,216,0.24)]"
             aria-hidden="true"
           >
             {initials}
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-2xl font-bold tracking-tight text-text-primary leading-tight">
+              <h1 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-navy leading-tight">
                 {fullName}
               </h1>
               {isDoctorVerified ? (
@@ -88,28 +89,28 @@ export const HeroProfileCard: React.FC<HeroProfileCardProps> = ({
       </div>
 
       {/* Compact Readiness Summary Strip */}
-      <div className="grid grid-cols-3 gap-3 pt-4 border-t border-black/5">
-        <div className="rounded-xl bg-canvas border border-black/5 px-3.5 py-2.5">
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-text-body-secondary">
+      <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#101E3C]/[0.07]">
+        <div className="rounded-xl bg-ice/55 border border-[#101E3C]/[0.06] px-3.5 py-2.5">
+          <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-text-body-secondary">
             Allergies
           </span>
-          <span className="text-lg font-bold text-clinical-critical-text">
+          <span className="font-display text-lg font-bold text-clinical-critical-text">
             {allergiesCount}
           </span>
         </div>
-        <div className="rounded-xl bg-canvas border border-black/5 px-3.5 py-2.5">
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-text-body-secondary">
+        <div className="rounded-xl bg-ice/55 border border-[#101E3C]/[0.06] px-3.5 py-2.5">
+          <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-text-body-secondary">
             Medications
           </span>
-          <span className="text-lg font-bold text-text-primary">
+          <span className="font-display text-lg font-bold text-navy">
             {medicationsCount}
           </span>
         </div>
-        <div className="rounded-xl bg-canvas border border-black/5 px-3.5 py-2.5">
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-text-body-secondary">
+        <div className="rounded-xl bg-ice/55 border border-[#101E3C]/[0.06] px-3.5 py-2.5">
+          <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-text-body-secondary">
             Conditions
           </span>
-          <span className="text-lg font-bold text-text-primary">
+          <span className="font-display text-lg font-bold text-navy">
             {conditionsCount}
           </span>
         </div>

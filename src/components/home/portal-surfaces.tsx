@@ -1,157 +1,181 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
+import { Check, RefreshCw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { MagneticLink } from '@/components/ui/magnetic-cta';
 
 /**
- * Section 3: Two Dedicated Clinical Surfaces (Patient vs. Physician Bento).
- * Keeps the Patient <-> Physician portal bridge prominent with jargon-free copy and text-balance headings.
+ * Section 3: Dedicated Surfaces (Patient Portal vs. Doctor Clinical Portal)
+ * Matches mediqr.html's Ice-to-Pearl gradient band, cursor-tracking frosted cards,
+ * Ice/Royal check dots, and magnetic working portal CTAs.
  */
 export function PortalSurfaces() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
+  const handleCardMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--cx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--cy', `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <section className="w-full py-20 lg:py-28 border-t border-slate-900/[0.07]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 lg:mb-14">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#0D9488]">
+    <section
+      id="portals"
+      style={{
+        background: 'linear-gradient(180deg, #F8FBFF 0%, #E3F1FC 18%, #ECF5FD 78%, #F8FBFF 100%)',
+      }}
+      className="relative z-10 w-full py-24 lg:py-[104px] border-t border-[#101E3C]/[0.07] scroll-mt-16"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+        <div className="text-center max-w-[680px] mx-auto mb-14">
+          <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-royal-600 mb-3.5">
             Dedicated Surfaces
           </p>
           <h2
-            style={{ fontSize: 'clamp(1.875rem, 3vw, 2.5rem)' }}
-            className="mt-2.5 font-display font-bold tracking-[-0.025em] leading-[1.14] text-[#0F172A] text-balance max-w-[22ch] mx-auto"
+            style={{ fontSize: 'clamp(2rem, 3.3vw, 2.75rem)' }}
+            className="font-display font-extrabold tracking-[-0.035em] leading-[1.1] text-navy mb-3.5 text-balance"
           >
-            Built for patients in daily life and clinicians under pressure.
+            Built for patients and clinicians.
           </h2>
-          <p className="mt-3.5 text-[15px] leading-[1.6] text-[#475569] text-balance">
-            Separate, purpose-built portals keep patient records effortless to maintain and clinically reliable at the point of care.
+          <p className="text-[1.02rem] leading-[1.6] text-text-body-secondary text-balance">
+            Separate portals keep personal medical IDs effortless to manage and clinical records reliable under pressure.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Card 1: Patient Portal */}
-          <article className="h-full flex flex-col justify-between rounded-[20px] bg-white border border-slate-900/[0.08] shadow-ceiling p-6 sm:p-8">
-            <div>
-              {/* Top Inset Studio Preview */}
-              <div className="rounded-xl bg-[#F8FAFC] border border-slate-200/70 p-4 mb-6 space-y-3">
+          <article
+            onPointerMove={handleCardMove}
+            className="aura-reveal-card h-full flex flex-col justify-between p-7 sm:p-8"
+          >
+            <div className="relative z-10">
+              {/* Inset QR Studio Preview */}
+              <div className="rounded-xl bg-pearl/90 border border-[#101E3C]/[0.07] p-4 mb-6 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F172A]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-navy">
                     Emergency QR Studio
                   </span>
-                  <span className="rounded-md bg-[#F0FDFA] border border-[#0D9488]/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0F766E]">
+                  <span className="rounded-md bg-ice border border-royal-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-royal-600">
                     Error Correction Q
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A]">
+                  <span className="rounded-lg bg-white border border-[#101E3C]/[0.08] px-2.5 py-1 font-mono text-[11px] font-medium text-navy">
                     300 DPI CR80
                   </span>
-                  <span className="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A]">
+                  <span className="rounded-lg bg-white border border-[#101E3C]/[0.08] px-2.5 py-1 font-mono text-[11px] font-medium text-navy">
                     1080px Lock Screen
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF1F2] border border-[#F43F5E]/30 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#BE123C]">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#FFF1F4] border border-clinical-critical/30 px-2.5 py-1 font-mono text-[11px] font-semibold text-clinical-critical-text">
                     <RefreshCw className="h-3 w-3" aria-hidden="true" />
                     Revoke &amp; Rotate QR
                   </span>
                 </div>
               </div>
 
-              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">
+                For Individuals
+              </p>
+              <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.02em] text-navy mb-2.5">
                 Patient Portal
               </h3>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#475569] text-pretty">
-                Generate your official MediQR pass, keep emergency contacts current, and manage your self-reported health baseline.
+              <p className="text-[0.94rem] leading-[1.6] text-text-body-secondary text-pretty">
+                Generate high-resilience QR passes, export print-ready CR80 cards, and revoke lost tokens instantly.
               </p>
 
-              <ul className="mt-5 space-y-2.5 text-sm text-[#475569]">
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>High-resilience QR pass engineered to scan even when scratched or wet</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>Print-ready CR80 wallet card and mobile lock-screen exports</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>One-tap QR kill-switch to instantly revoke a lost or stolen card</span>
-                </li>
+              <ul className="mt-5 mb-7 grid gap-2.5">
+                {[
+                  'High-resilience Level Q QR codes built to scan when scratched or wet',
+                  '300 DPI CR80 wallet card & 1080px lock-screen exports',
+                  'One-tap QR kill-switch for lost or stolen cards',
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-[0.92rem] text-text-body-secondary">
+                    <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ice text-royal-600">
+                      <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="pt-7 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/portal/patient"
-                className="flex-1 inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
-              >
-                <span>Open Patient Portal</span>
-                <ArrowRight className="h-4 w-4 text-[#14B8A6]" aria-hidden="true" />
-              </Link>
+            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <MagneticLink href="/portal/patient" variant="primary" className="w-full sm:w-auto">
+                Open Patient Portal &rarr;
+              </MagneticLink>
               <Link
                 href="/signup?role=patient"
-                className="flex-1 inline-flex h-11 min-h-[44px] items-center justify-center rounded-xl bg-white border border-slate-200 px-5 text-sm font-semibold text-[#0F172A] hover:border-[#0D9488]/40 hover:text-[#0F766E] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
+                className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-[11px] bg-white/90 border border-[#101E3C]/12 px-5 text-sm font-semibold text-navy hover:border-royal-500/35 hover:text-royal-600 active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500"
               >
                 Create MediQR ID
               </Link>
             </div>
           </article>
 
-          {/* Card 2: Physician Clinical Portal */}
-          <article className="h-full flex flex-col justify-between rounded-[20px] bg-white border border-slate-900/[0.08] shadow-ceiling p-6 sm:p-8">
-            <div>
-              {/* Top Inset Clinical Safety Banner Preview */}
-              <div className="rounded-xl bg-[#F0FDFA]/60 border border-[#0D9488]/20 p-4 mb-6 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#BE123C]">
-                    <ShieldAlert className="h-3.5 w-3.5 text-[#F43F5E]" aria-hidden="true" />
+          {/* Card 2: Doctor Clinical Portal */}
+          <article
+            onPointerMove={handleCardMove}
+            className="aura-reveal-card h-full flex flex-col justify-between p-7 sm:p-8"
+          >
+            <div className="relative z-10">
+              {/* Inset Clinical Safety Preview */}
+              <div className="rounded-xl bg-ice/55 border border-royal-500/15 p-4 mb-6 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-clinical-critical-text">
+                    <ShieldAlert className="h-3.5 w-3.5 text-clinical-critical" aria-hidden="true" />
                     Persistent Allergy Alert: Penicillin
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#0F766E]">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
-                    Audit Trail Active
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-royal-600">
+                    <ShieldCheck className="h-3.5 w-3.5 text-royal-600" aria-hidden="true" />
+                    Verified Workflow
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-white border border-[#0D9488]/20 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F172A]">
-                    Verified Sign-Off Queue
+                  <span className="rounded-lg bg-white border border-royal-500/15 px-2.5 py-1 font-mono text-[11px] font-medium text-navy">
+                    Multi-Modal Lookup
                   </span>
-                  <span className="rounded-lg bg-white border border-[#0D9488]/20 px-2.5 py-1 font-mono text-[11px] font-medium text-[#0F766E]">
+                  <span className="rounded-lg bg-white border border-royal-500/15 px-2.5 py-1 font-mono text-[11px] font-medium text-royal-600">
                     Clinician Counter-Signed
                   </span>
                 </div>
               </div>
 
-              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
-                Physician Clinical Portal
+              <p className="font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-royal-600 mb-2">
+                For Clinicians
+              </p>
+              <h3 className="font-display text-[1.5rem] font-bold tracking-[-0.02em] text-navy mb-2.5">
+                Doctor Clinical Portal
               </h3>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#475569] text-pretty">
-                Authorized clinician workspace with multi-modal patient lookup, a persistent safety banner, and verified sign-offs.
+              <p className="text-[0.94rem] leading-[1.6] text-text-body-secondary text-pretty">
+                Verify patient diagnoses, counter-sign critical allergy banners, and maintain a reliable clinical record.
               </p>
 
-              <ul className="mt-5 space-y-2.5 text-sm text-[#475569]">
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>Instant multi-modal patient lookup via QR scan or token ID</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>Persistent critical safety banner for allergies, blood type, and active notes</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#0D9488] shrink-0 mt-0.5" strokeWidth={2.2} aria-hidden="true" />
-                  <span>Conflict-safe record updates with verified physician counter-signing</span>
-                </li>
+              <ul className="mt-5 mb-7 grid gap-2.5">
+                {[
+                  'Instant multi-modal QR, code, phone, or name lookup',
+                  'Persistent allergy & blood-type read-only safety banner',
+                  'Conflict-safe record updates with verified physician counter-signing',
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-[0.92rem] text-text-body-secondary">
+                    <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ice text-royal-600">
+                      <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="pt-7 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/portal/doctor"
-                className="flex-1 inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0D9488] px-5 text-sm font-semibold text-white hover:bg-[#0F766E] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
-              >
-                <span>Open Physician Portal</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <MagneticLink href="/portal/doctor" variant="royal" className="w-full sm:w-auto">
+                Open Doctor Portal &rarr;
+              </MagneticLink>
               <Link
                 href="/signup?role=doctor"
-                className="flex-1 inline-flex h-11 min-h-[44px] items-center justify-center rounded-xl bg-white border border-slate-200 px-5 text-sm font-semibold text-[#0F172A] hover:border-[#0D9488]/40 hover:text-[#0F766E] active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488]"
+                className="inline-flex h-[44px] min-h-[44px] items-center justify-center rounded-[11px] bg-white/90 border border-[#101E3C]/12 px-5 text-sm font-semibold text-navy hover:border-royal-500/35 hover:text-royal-600 active:scale-[0.98] transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500"
               >
                 Physician Onboarding
               </Link>

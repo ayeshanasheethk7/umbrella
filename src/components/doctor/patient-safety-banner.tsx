@@ -42,7 +42,7 @@ export const PatientSafetyBanner: React.FC<PatientSafetyBannerProps> = ({
   return (
     <aside
       aria-label="Active Patient Safety Banner"
-      className="sticky top-16 z-30 w-full bg-surface/95 backdrop-blur-xl border-b border-black/10 shadow-sm"
+      className="sticky top-[72px] z-30 w-full bg-pearl/92 backdrop-blur-xl border-b border-[#101E3C]/10 shadow-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

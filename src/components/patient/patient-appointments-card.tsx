@@ -41,7 +41,7 @@ export const PatientAppointmentsCard: React.FC<PatientAppointmentsCardProps> = (
         <div className="flex items-center gap-2">
           <Calendar className="h-5 w-5 text-accent-action" aria-hidden="true" />
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-text-primary">
+            <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-navy">
               Physician Consultations
             </h2>
             <p className="text-xs text-text-body-secondary">

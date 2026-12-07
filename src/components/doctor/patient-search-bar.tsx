@@ -117,7 +117,8 @@ export const PatientSearchBar: React.FC<PatientSearchBarProps> = ({
         <input
           id="patient-search-input"
           ref={inputRef}
-          type="search"
+          type="text"
+          inputMode="search"
           role="combobox"
           aria-expanded={isOpen}
           aria-autocomplete="list"

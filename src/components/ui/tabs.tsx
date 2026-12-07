@@ -31,7 +31,7 @@ export const Tabs: React.FC<TabsProps> = ({
       role="tablist"
       aria-orientation="horizontal"
       className={cn(
-        'inline-flex h-[44px] min-h-[44px] items-center rounded-2xl bg-black/[0.04] backdrop-blur-md border border-black/5 p-1 text-sm font-medium',
+        'inline-flex h-[44px] min-h-[44px] items-center rounded-[14px] bg-ice/80 backdrop-blur-md border border-[#101E3C]/[0.08] p-1 text-sm font-medium',
         className
       )}
     >
@@ -55,7 +55,7 @@ export const Tabs: React.FC<TabsProps> = ({
               <motion.div
                 layoutId={layoutId}
                 transition={segmentedPillTransition}
-                className="absolute inset-0 z-[-1] rounded-xl bg-white/90 backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                className="absolute inset-0 z-[-1] rounded-[10px] bg-white shadow-[0_2px_10px_rgba(16,30,60,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]"
               />
             )}
             <span className="flex items-center gap-1.5">

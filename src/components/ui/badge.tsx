@@ -29,7 +29,7 @@ export const Badge: React.FC<BadgeProps> = ({
       defaultIcon: <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
     },
     neutral: {
-      classes: 'bg-black/[0.04] text-text-body-secondary border border-black/10',
+      classes: 'bg-ice/75 text-text-body-secondary border border-[#101E3C]/10',
       defaultIcon: <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />,
     },
   };

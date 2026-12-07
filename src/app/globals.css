@@ -3,73 +3,96 @@
 @tailwind utilities;
 
 :root {
-  /* === Light Clinical Surfaces === */
-  --bg-canvas: #f8fafc;
+  /* === MediQR — Adaptive Living Aura™ Palette (RGB channels for Tailwind <alpha-value>) === */
+  --pearl-rgb: 248 251 255;
+  --ice-rgb: 227 241 252;
+  --glacier-rgb: 188 217 245;
+  --azure-rgb: 119 173 232;
+  --royal-500-rgb: 37 99 235;
+  --royal-600-rgb: 29 78 216;
+  --royal-700-rgb: 30 58 138;
+  --navy-rgb: 16 30 60;
+  --navy-deep-rgb: 10 21 46;
+  --surface-rgb: 255 255 255;
+  --clinical-critical-rgb: 225 29 72;
+  --clinical-critical-text-rgb: 190 18 60;
+  --clinical-verified-rgb: 16 185 129;
+  --clinical-verified-text-rgb: 4 120 87;
+  --clinical-pending-rgb: 217 119 6;
+  --clinical-pending-text-rgb: 146 64 14;
+
+  --pearl: #f8fbff;
+  --ice: #e3f1fc;
+  --glacier: #bcd9f5;
+  --azure: #77ade8;
+  --royal-500: #2563eb;
+  --royal-600: #1d4ed8;
+  --royal-700: #1e3a8a;
+  --navy: #101e3c;
+  --navy-satin: #101e3c;
+  --navy-deep: #0a152e;
+  --ink: #101e3c;
+  --ink-2: #3b4d70;
+  --ink-3: #64789c;
+
+  /* === Core Surfaces === */
+  --bg-canvas: #f8fbff;
   --bg-surface: #ffffff;
-  --bg-surface-subtle: #f1f5f9;
-  --bg-glass: rgba(248, 250, 252, 0.82);
+  --bg-surface-subtle: #e3f1fc;
+  --bg-glass: rgba(248, 251, 255, 0.76);
+  --bg-vault: #0a152e;
 
-  /* === Dark Security Vault Surfaces === */
-  --bg-vault: #090f1e;
-  --bg-vault-card: rgba(15, 23, 42, 0.72);
-  --bg-vault-border: rgba(148, 163, 184, 0.16);
+  /* === Typography Tokens === */
+  --text-primary: #101e3c;
+  --text-body-secondary: #3b4d70;
+  --text-secondary: #64789c;
 
-  /* === Ink / Typography === */
-  --text-primary: #0f172a;
-  --text-secondary: #64748b;
-  --text-body-secondary: #475569;
-  --ink-inverse: #f8fafc;
-  --ink-inverse-muted: #94a3b8;
-
-  /* === Borders & Hairlines === */
-  --border-hairline-color: rgba(15, 23, 42, 0.08);
-  --border-strong-color: rgba(15, 23, 42, 0.14);
+  /* === Hairlines & Borders === */
+  --border-hairline-color: rgba(16, 30, 60, 0.08);
+  --border-strong-color: rgba(16, 30, 60, 0.14);
   --border-hairline: 1px solid var(--border-hairline-color);
 
-  /* === Semantic Clinical Accents (Teal Primary + Dark Slate Authority) === */
-  --navy-satin: #0f172a;
-  --navy-deep: #090f1e;
-  --accent-action: #0d9488;
-  --accent-action-hover: #0f766e;
-  --accent-action-active: #115e59;
-  --teal-500: #14b8a6;
-  --teal-50: #f0fdfa;
-  --teal-border: rgba(13, 148, 136, 0.24);
-  --ice-accent: #99f6e4;
+  /* === Interactive Action Accents (Royal Blue + Navy) === */
+  --accent-action: #2563eb;
+  --accent-action-hover: #1d4ed8;
+  --accent-action-active: #1e3a8a;
 
-  /* === Emergency Triage Accent (Strictly Reserved for Life-Safety) === */
-  --clinical-critical: #f43f5e;
+  /* === Life-Safety Triage Accents (Strictly Reserved for Medical Safety) === */
+  --clinical-critical: #e11d48;
   --clinical-critical-text: #be123c;
-  --clinical-critical-hover: #e11d48;
-  --clinical-critical-active: #be123c;
-  --coral-50: #fff1f2;
-  --coral-border: rgba(244, 63, 94, 0.28);
+  --clinical-critical-hover: #be123c;
+  --clinical-critical-active: #9f1239;
 
-  /* === Clinical Status === */
+  /* === Verification Status Accents === */
   --clinical-verified: #10b981;
   --clinical-verified-text: #047857;
   --clinical-pending: #d97706;
   --clinical-pending-text: #92400e;
 
-  /* === Fonts === */
-  --font-display-stack: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* === Font Stacks === */
+  --font-display-stack: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-stack: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono-stack: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #090f1e;
-  --bg-surface: rgba(15, 23, 42, 0.76);
-  --bg-glass: rgba(9, 15, 30, 0.82);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-body-secondary: #94a3b8;
-  --border-hairline-color: rgba(148, 163, 184, 0.16);
+  --bg-canvas: #0a152e;
+  --bg-surface: rgba(20, 38, 76, 0.56);
+  --bg-glass: rgba(10, 21, 46, 0.8);
+  --text-primary: #f8fbff;
+  --text-body-secondary: #bcd9f5;
+  --text-secondary: #8fb2db;
+  --border-hairline-color: rgba(188, 217, 245, 0.14);
   --border-hairline: 1px solid var(--border-hairline-color);
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -79,142 +102,259 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Layer 1-3: Architectural Clinical Drafting Canvas */
-.clinical-canvas-bg {
+/* === Adaptive Living Aura™ Atmospheric Canvas Base === */
+.aura-shell-bg {
   position: relative;
-  background-color: #f8fafc;
-  background-image: radial-gradient(
-    640px circle at 82% 14%,
-    rgba(13, 148, 136, 0.09),
-    transparent 70%
-  );
+  background: linear-gradient(155deg, #f8fbff 0%, #eaf4fd 45%, #e3f1fc 100%);
 }
 
-.clinical-grid-overlay {
+.aura-hero-stage {
+  position: relative;
+  background: linear-gradient(155deg, rgba(248, 251, 255, 0.35) 0%, rgba(227, 241, 252, 0.55) 56%, rgba(211, 231, 250, 0.65) 100%);
+}
+
+/* Seamless bottom fade so Hero transitions fluidly into Pearl without any sharp cut */
+.aura-hero-stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+  background: linear-gradient(180deg, rgba(248, 251, 255, 0) 0%, rgba(248, 251, 255, 0.92) 78%, #f8fbff 100%);
+  z-index: 2;
 }
 
-/* Dark Midnight Vault Background (Section 5) */
-.clinical-vault-bg {
+/* === Instrument Serif Gradient Accent === */
+.h1-accent {
+  font-family: var(--font-serif-stack);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-right: 0.14em;
+  background: linear-gradient(125deg, #101e3c 0%, #1d4ed8 46%, #2563eb 76%, #77ade8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* === Sticky Frosted Pearl Header === */
+.glass-header {
+  background-color: rgba(248, 251, 255, 0.74);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid rgba(16, 30, 60, 0.07);
+}
+
+/* === Primary Navy-Royal & Royal Action Gradients === */
+.aura-btn-primary {
+  background: linear-gradient(135deg, #101e3c 0%, #1e3a8a 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(16, 30, 60, 0.32);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.aura-btn-primary:hover {
+  box-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.42);
+  filter: brightness(1.06);
+}
+
+.aura-btn-royal {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.34);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.aura-btn-royal:hover {
+  box-shadow: 0 10px 22px -4px rgba(37, 99, 235, 0.48);
+  filter: brightness(1.05);
+}
+
+/* === Context-Aware Responder Token Lookup Bar === */
+.lookup-shell {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -12px rgba(16, 30, 60, 0.15);
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+.lookup-shell:focus-within {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 5px rgba(119, 173, 232, 0.24),
+    0 18px 40px -12px rgba(29, 78, 216, 0.28);
+}
+
+/* === Cursor-Tracking Frosted Pearl Reveal Card === */
+.aura-reveal-card {
   position: relative;
-  background-color: #090f1e;
-  background-image:
-    radial-gradient(520px circle at 14% 18%, rgba(20, 184, 166, 0.1), transparent 70%),
-    radial-gradient(560px circle at 88% 82%, rgba(56, 189, 248, 0.06), transparent 70%);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(16, 30, 60, 0.08);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-.clinical-vault-grid {
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-}
-
-/* Cursor-tracking Glassmorphic Spotlight Card (Section 5 Vault) */
-.vault-spotlight-card {
-  position: relative;
-  background: rgba(15, 23, 42, 0.72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-}
-
-.vault-spotlight-card::before {
+.aura-reveal-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 200ms ease-out;
   background: radial-gradient(
-    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(20, 184, 166, 0.14),
-    transparent 70%
+    420px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(119, 173, 232, 0.18),
+    transparent 65%
   );
+  transition: opacity 0.24s ease;
 }
 
-.vault-spotlight-card:hover::before {
+.aura-reveal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: 0 20px 40px -16px rgba(16, 30, 60, 0.12);
+}
+
+.aura-reveal-card:hover::before {
   opacity: 1;
 }
 
-/* Sticky Frosted Header */
-.glass-header {
-  background-color: var(--bg-glass);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+/* === Royal Navy Security Band & Spotlight Cards === */
+.aura-security-band {
+  position: relative;
+  background: linear-gradient(170deg, #101e3c 0%, #0a152e 100%);
+  color: #f8fbff;
+  overflow: hidden;
 }
 
-/* Crisp Clinical Surface Cards */
+.aura-security-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(37, 99, 235, 0.26) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 35% at 88% 85%, rgba(119, 173, 232, 0.12) 0%, transparent 70%);
+}
+
+.aura-dark-card {
+  position: relative;
+  border-radius: 20px;
+  background: rgba(20, 38, 76, 0.56);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(188, 217, 245, 0.14);
+  overflow: hidden;
+  transition: border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.aura-dark-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--cx, 50%) var(--cy, 50%),
+    rgba(119, 173, 232, 0.2),
+    transparent 65%
+  );
+  transition: opacity 0.24s ease;
+}
+
+.aura-dark-card:hover {
+  border-color: rgba(119, 173, 232, 0.42);
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px -18px rgba(4, 10, 26, 0.65);
+}
+
+.aura-dark-card:hover::before {
+  opacity: 1;
+}
+
+/* === Shared Frosted Pearl Surfaces for Portals, Auth & Triage === */
 .ios-glass-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline-color);
+  background-color: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(16, 30, 60, 0.08);
   border-radius: 20px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(16, 30, 60, 0.04),
+    0 10px 28px -8px rgba(16, 30, 60, 0.08);
 }
 
 .ios-glass-card-critical {
-  background-color: #fff1f2;
-  border: 1px solid rgba(244, 63, 94, 0.28);
+  background-color: rgba(255, 241, 244, 0.94);
+  border: 1px solid rgba(225, 29, 72, 0.26);
   border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -4px rgba(244, 63, 94, 0.08);
+    0 1px 2px rgba(16, 30, 60, 0.04),
+    0 8px 24px -6px rgba(225, 29, 72, 0.09);
 }
 
 .ios-glass-card-verified {
-  background-color: #f0fdfa;
-  border: 1px solid rgba(13, 148, 136, 0.24);
+  background-color: rgba(236, 253, 245, 0.92);
+  border: 1px solid rgba(16, 185, 129, 0.26);
   border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -4px rgba(13, 148, 136, 0.08);
+    0 1px 2px rgba(16, 30, 60, 0.04),
+    0 8px 24px -6px rgba(16, 185, 129, 0.08);
 }
 
 .ios-glass-input {
-  background-color: var(--bg-surface);
-  border: 1px solid rgba(15, 23, 42, 0.14);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(16, 30, 60, 0.14);
   border-radius: 12px;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: inset 0 1px 2px rgba(16, 30, 60, 0.03);
 }
 
 .ios-glass-pill {
-  background-color: rgba(15, 23, 42, 0.04);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: rgba(227, 241, 252, 0.65);
+  border: 1px solid rgba(16, 30, 60, 0.09);
   border-radius: 12px;
 }
 
 .ios-glass-dock {
-  background-color: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: rgba(248, 251, 255, 0.88);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+  border: 1px solid rgba(16, 30, 60, 0.09);
   border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    0 1px 2px rgba(16, 30, 60, 0.04),
+    0 8px 24px -6px rgba(16, 30, 60, 0.08);
 }
 
 @supports not (backdrop-filter: blur(1px)) {
   .glass-header,
-  .ios-glass-dock {
+  .ios-glass-card,
+  .ios-glass-dock,
+  .aura-reveal-card,
+  .lookup-shell {
     background-color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aura-reveal-card:hover,
+  .aura-dark-card:hover {
+    transform: none;
   }
 }

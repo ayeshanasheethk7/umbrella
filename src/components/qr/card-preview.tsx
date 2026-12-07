@@ -41,9 +41,9 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
   return (
     <div className={`space-y-4 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-text-body-secondary">
-          <CreditCard className="h-4 w-4 text-accent-action" aria-hidden="true" />
-          <span>Physical ID Card Preview (CR80)</span>
+        <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-[0.08em] text-text-body-secondary">
+          <CreditCard className="h-4 w-4 text-royal-600" aria-hidden="true" />
+          <span>Physical ID Card (CR80)</span>
         </div>
 
         <div
@@ -56,10 +56,10 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
             role="tab"
             aria-selected={!isFlipped}
             onClick={() => setIsFlipped(false)}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
+            className={`min-h-[40px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 ${
               !isFlipped
                 ? 'bg-navy text-white shadow-xs font-bold'
-                : 'text-text-body-secondary hover:text-text-primary'
+                : 'text-text-body-secondary hover:text-navy'
             }`}
           >
             Front Side
@@ -69,10 +69,10 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
             role="tab"
             aria-selected={isFlipped}
             onClick={() => setIsFlipped(true)}
-            className={`min-h-[44px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action ${
+            className={`min-h-[40px] px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 ${
               isFlipped
                 ? 'bg-navy text-white shadow-xs font-bold'
-                : 'text-text-body-secondary hover:text-text-primary'
+                : 'text-text-body-secondary hover:text-navy'
             }`}
           >
             Back Side
@@ -99,7 +99,7 @@ export const CardPreview: React.FC<CardPreviewProps> = ({
             type="checkbox"
             checked={showEmergencyContact}
             onChange={(e) => setShowEmergencyContact(e.target.checked)}
-            className="h-4 w-4 rounded border-[#101F3F]/30 text-accent-action focus:ring-accent-action"
+            className="h-4 w-4 rounded border-navy/30 text-royal-600 focus:ring-royal-500"
           />
           <span>Print emergency contact on card back</span>
         </label>

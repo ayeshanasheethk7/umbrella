@@ -5,7 +5,7 @@ export default function PatientLoading() {
     <div
       role="status"
       aria-label="Loading Patient Portal"
-      className="min-h-screen bg-canvas p-6 max-w-7xl mx-auto animate-pulse"
+      className="min-h-screen bg-transparent p-6 max-w-7xl mx-auto animate-pulse"
     >
       <span className="sr-only">Loading patient health records and emergency identity...</span>
 

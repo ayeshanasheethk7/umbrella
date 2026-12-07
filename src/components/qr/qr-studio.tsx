@@ -149,18 +149,20 @@ export const QrStudio: React.FC<QrStudioProps> = ({
 
   return (
     <Card className={`p-6 space-y-5 ${className}`}>
-      <div className="flex flex-col gap-3 border-b border-black/5 pb-4">
+      <div className="flex flex-col gap-3 border-b border-[#101E3C]/[0.07] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-accent-action" aria-hidden="true" />
-            <h3 className="font-semibold text-text-primary text-base">Emergency QR Studio</h3>
+            <QrCode className="h-5 w-5 text-royal-600" aria-hidden="true" />
+            <h3 className="font-display font-bold text-navy text-base tracking-[-0.015em]">
+              Emergency QR Studio
+            </h3>
           </div>
           <p className="text-xs text-text-body-secondary mt-0.5">
-            Zero-login emergency pass for first responders and roadside triage.
+            Zero-login emergency pass for roadside triage.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 rounded-full bg-canvas border border-black/10 p-1" role="tablist">
+        <div className="grid grid-cols-2 rounded-full bg-ice/80 border border-[#101E3C]/[0.08] p-1" role="tablist">
           {([
             { id: 'card' as const, label: 'ID Card', icon: <CreditCard className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
             { id: 'qr' as const, label: 'QR Code', icon: <QrCode className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> },
@@ -171,8 +173,8 @@ export const QrStudio: React.FC<QrStudioProps> = ({
               role="tab"
               aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-[44px] px-3 py-1.5 text-xs font-semibold rounded-full transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                activeTab === tab.id ? 'bg-surface text-text-primary shadow-xs font-bold' : 'text-text-body-secondary'
+              className={`min-h-[44px] px-3 py-1.5 text-xs font-semibold rounded-full transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                activeTab === tab.id ? 'bg-navy text-white shadow-xs font-bold' : 'text-text-body-secondary hover:text-navy'
               }`}
             >
               {tab.icon}
@@ -243,22 +245,19 @@ export const QrStudio: React.FC<QrStudioProps> = ({
       {isNonProd && (
         <div role="status" className="p-3 bg-clinical-pending/10 border border-clinical-pending/30 rounded-xl flex items-start gap-2.5 text-xs text-clinical-pending-text">
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="space-y-0.5">
-            <span className="font-semibold">Testing environment</span>
-            <p className="leading-relaxed">
-              This QR points to {origin}. Cards printed here only work while that site is online.
-            </p>
-          </div>
+          <p className="leading-relaxed">
+            <strong>Testing environment:</strong> QR points to {origin}. Printed cards only work while this site is online.
+          </p>
         </div>
       )}
 
       <div className="pt-2 border-t border-black/5 space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <Button type="button" variant="secondary" onClick={handleExportPng} disabled={!mounted || isExportingPng} className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2">
+          <Button type="button" variant="secondary" onClick={handleExportPng} disabled={!mounted || isExportingPng} className="w-full min-h-[44px] text-xs font-semibold gap-2">
             <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{isExportingPng ? 'Generating...' : 'Save PNG'}</span>
           </Button>
-          <Button type="button" variant="secondary" onClick={handleExportPdf} disabled={!mounted || isExportingPdf} className="w-full min-h-[44px] text-xs font-semibold flex items-center justify-center gap-2">
+          <Button type="button" variant="secondary" onClick={handleExportPdf} disabled={!mounted || isExportingPdf} className="w-full min-h-[44px] text-xs font-semibold gap-2">
             <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{isExportingPdf ? 'Generating...' : 'Print Card (PDF)'}</span>
           </Button>

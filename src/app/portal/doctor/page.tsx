@@ -63,7 +63,7 @@ export default async function DoctorPortalPage(props: DoctorPageProps) {
             <ShieldAlert className="h-7 w-7" aria-hidden="true" />
           </div>
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight text-text-primary">
+            <h1 className="font-display text-2xl font-extrabold tracking-[-0.025em] text-navy">
               Doctor Account Required
             </h1>
             <p className="text-sm text-text-body-secondary leading-relaxed">

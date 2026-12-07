@@ -41,11 +41,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               error ? errorId : helperText ? helperId : undefined
             }
             className={cn(
-              'flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary placeholder:text-text-secondary transition-colors duration-150',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-action focus-visible:border-transparent',
+              'flex h-[44px] min-h-[44px] w-full rounded-xl ios-glass-input px-3.5 py-2 text-base text-text-primary placeholder:text-text-secondary transition-all duration-150',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-500 focus-visible:border-royal-500',
               'disabled:cursor-not-allowed disabled:opacity-50',
               Boolean(rightElement) && 'pr-12',
-              error && 'border-clinical-critical focus-visible:ring-clinical-critical bg-[#fff5f5]',
+              error && 'border-clinical-critical focus-visible:ring-clinical-critical bg-[#fff5f6]',
               className
             )}
             {...props}

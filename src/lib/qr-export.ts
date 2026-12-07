@@ -86,37 +86,38 @@ export async function exportQrPng({
 
   try {
     const canvas = document.createElement('canvas');
-    canvas.width = 1080; // PNG_CANVAS_SIZE
-    canvas.height = 1080; // PNG_CANVAS_SIZE
+    canvas.width = PNG_CANVAS_SIZE;
+    canvas.height = PNG_CANVAS_SIZE;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Could not get canvas context');
 
-    // 1. White background
-    ctx.fillStyle = 'rgb(255, 255, 255)';
-    ctx.fillRect(0, 0, 1080, 1080);
+    // 1. Pearl-Ice background
+    ctx.fillStyle = '#F8FBFF';
+    ctx.fillRect(0, 0, PNG_CANVAS_SIZE, PNG_CANVAS_SIZE);
 
-    // 2. Header Banner
-    ctx.fillStyle = 'rgb(215, 0, 21)'; // --clinical-critical-text
+    // 2. Navy Header Text
+    ctx.fillStyle = '#101E3C';
     ctx.font = 'bold 36px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('EMERGENCY MEDICAL ID', 540, 90);
+    ctx.fillText('MEDIQR  •  EMERGENCY MEDICAL PASS', 540, 90);
 
-    // 3. Draw QR in center (700px, Y: 140 to 840)
-    const qrSize = 700;
-    ctx.drawImage(img, (1080 - qrSize) / 2, 140, qrSize, qrSize);
+    // 3. White QR Card Backing + QR in center (700px)
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(175, 125, 730, 730);
+    ctx.drawImage(img, getQrCenterOffset(), 140, PNG_QR_SIZE, PNG_QR_SIZE);
 
     // 4. Patient Name
-    ctx.fillStyle = 'rgb(0, 0, 0)';
+    ctx.fillStyle = '#101E3C';
     ctx.font = 'bold 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText(patientName, 540, 900);
 
     // 5. Patient Code and Blood Group
-    ctx.fillStyle = 'rgb(110, 110, 115)'; // --text-body-secondary
-    ctx.font = '32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
+    ctx.fillStyle = '#1D4ED8';
+    ctx.font = 'bold 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace';
     ctx.fillText(`ID: ${patientCode}  •  Blood Group: ${bloodGroup}`, 540, 960);
 
     // 6. Scan caption
-    ctx.fillStyle = 'rgb(138, 82, 0)'; // --clinical-pending-text
+    ctx.fillStyle = '#3B4D70';
     ctx.font = '24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillText('Scan for vital clinical triage data • No login required', 540, 1020);
 
@@ -140,7 +141,8 @@ export async function exportQrPng({
 }
 
 /**
- * Exports a 2-page 300 DPI CR80 wallet card PDF (skill umbrella-qr-card)
+ * Exports a 2-page 300 DPI CR80 wallet card PDF matching the Midnight-Navy Front
+ * & Brushed Pearl-Silver QR Back MediQR physical pass design.
  */
 export async function exportCr80Pdf({
   svgElement,
@@ -156,7 +158,7 @@ export async function exportCr80Pdf({
   const doc = new jsPDF({
     orientation: 'landscape',
     unit: 'mm',
-    format: [85.6, 54], // CR80 standard dimensions
+    format: [CR80_WIDTH_MM, CR80_HEIGHT_MM],
   });
 
   const { img, cleanup } = await loadSvgImage(svgElement, 600);
@@ -167,106 +169,132 @@ export async function exportCr80Pdf({
     canvas.height = 600;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Could not get canvas context');
-    ctx.fillStyle = 'rgb(255, 255, 255)';
+    ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, 600, 600);
     ctx.drawImage(img, 0, 0, 600, 600);
     const qrDataUrl = canvas.toDataURL('image/png');
 
-    // --- PAGE 1: FRONT ---
-    doc.setFillColor(255, 255, 255);
-    doc.rect(0, 0, 85.6, 54, 'F');
+    // --- PAGE 1: MIDNIGHT NAVY FRONT ---
+    doc.setFillColor(16, 30, 60);
+    doc.rect(0, 0, CR80_WIDTH_MM, CR80_HEIGHT_MM, 'F');
 
-    // Red header stripe
-    doc.setFillColor(215, 0, 21);
-    doc.rect(0, 0, 85.6, 8, 'F');
+    // Subtle cobalt inner bevel border
+    doc.setDrawColor(37, 99, 235);
+    doc.setLineWidth(0.5);
+    doc.roundedRect(1, 1, CR80_WIDTH_MM - 2, CR80_HEIGHT_MM - 2, 2.5, 2.5);
 
+    // Top-left wordmark
     doc.setTextColor(255, 255, 255);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'bold');
-    doc.text('EMERGENCY MEDICAL ID', 4, 5.5);
-
-    doc.setFontSize(7);
-    doc.text('MEDIQR TRIAGE PASS', 81.6, 5.5, { align: 'right' });
-
-    // Left Column: Patient info with long name protection (maxWidth: 44)
-    doc.setTextColor(0, 0, 0);
-    const nameFontSize = patientName.length > 20 ? 9 : 11;
-    doc.setFontSize(nameFontSize);
-    doc.setFont('helvetica', 'bold');
-    doc.text(patientName, 4, 15, { maxWidth: 44 });
-
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(110, 110, 115);
-    doc.text(`Patient Code: ${patientCode}`, 4, 20);
-
-    // Blood Group box
-    doc.setDrawColor(215, 0, 21);
-    doc.setLineWidth(0.4);
-    doc.roundedRect(4, 24, 26, 12, 1.5, 1.5);
-
-    doc.setTextColor(215, 0, 21);
-    doc.setFontSize(6);
-    doc.setFont('helvetica', 'bold');
-    doc.text('BLOOD GROUP', 17, 28, { align: 'center' });
-    doc.setFontSize(12);
-    doc.text(bloodGroup, 17, 34, { align: 'center' });
-
-    // Subtitle note
-    doc.setFontSize(6);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(110, 110, 115);
-    doc.text('Scan for medical info. No login needed.', 4, 43, { maxWidth: 44 });
-
-    // Right Column: QR code (32mm x 32mm at 476 DPI)
-    doc.addImage(qrDataUrl, 'PNG', 49.6, 11, 32, 32);
-
-    doc.setFontSize(5);
-    doc.setTextColor(150, 150, 150);
-    doc.text('First Responder Roadside Pass', 65.6, 46, { align: 'center' });
-
-    // --- PAGE 2: BACK ---
-    doc.addPage([85.6, 54], 'landscape');
-    doc.setFillColor(255, 255, 255);
-    doc.rect(0, 0, 85.6, 54, 'F');
-
-    // Black header stripe
-    doc.setFillColor(0, 0, 0);
-    doc.rect(0, 0, 85.6, 6, 'F');
-
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(7);
-    doc.setFont('helvetica', 'bold');
-    doc.text('IN CASE OF EMERGENCY', 4, 4.2);
-
-    doc.setTextColor(0, 0, 0);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Primary Emergency Contact:', 4, 14);
-
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'normal');
-    const relationLabel = emergencyContactRelation ? ` (${emergencyContactRelation})` : '';
-    doc.text(`${emergencyContactName}${relationLabel}`, 4, 19, { maxWidth: 77.6 });
-
     doc.setFontSize(10);
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(0, 113, 227); // --accent-action
-    doc.text(`Phone: ${emergencyContactPhone}`, 4, 26, { maxWidth: 77.6 });
+    doc.text('MediQR', 5.5, 9);
 
-    doc.setFontSize(7);
+    // Top-right metallic cross emblem mark
+    doc.setFillColor(188, 217, 245);
+    doc.roundedRect(75.5, 4.5, 3, 9, 0.5, 0.5, 'F');
+    doc.roundedRect(72.5, 7.5, 9, 3, 0.5, 0.5, 'F');
+    doc.setFillColor(29, 78, 216);
+    doc.rect(76.2, 5.2, 1.6, 7.6, 'F');
+    doc.rect(73.2, 8.2, 7.6, 1.6, 'F');
+
+    // Center-left caption & cardholder name
+    doc.setTextColor(188, 217, 245);
+    doc.setFontSize(6.5);
+    doc.setFont('helvetica', 'bold');
+    doc.text('EMERGENCY MEDICAL PASS', 5.5, 21);
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(getNameFontSize(patientName) + 4);
+    doc.setFont('helvetica', 'bold');
+    doc.text(patientName || 'Medical ID Holder', 5.5, 28, { maxWidth: 62 });
+
+    // Horizontal hairline divider
+    doc.setDrawColor(188, 217, 245);
+    doc.setLineWidth(0.25);
+    doc.line(5.5, 39, CR80_WIDTH_MM - 5.5, 39);
+
+    // Bottom-left Pass ID
+    doc.setTextColor(188, 217, 245);
+    doc.setFontSize(5.5);
     doc.setFont('helvetica', 'normal');
-    doc.setTextColor(110, 110, 115);
-    doc.text('Direct Triage Web Address:', 4, 35);
+    doc.text('PASS ID', 5.5, 43.5);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(9.5);
+    doc.setFont('courier', 'bold');
+    doc.text(patientCode, 5.5, 48.2);
+
+    // Bottom-right Blood Group
+    doc.setTextColor(188, 217, 245);
     doc.setFontSize(5.5);
-    doc.setFont('courier', 'normal');
-    doc.setTextColor(0, 0, 0);
-    doc.text(emergencyUrl, 4, 40, { maxWidth: 77.6 });
+    doc.setFont('helvetica', 'normal');
+    doc.text('BLOOD GROUP', CR80_WIDTH_MM - 5.5, 43.5, { align: 'right' });
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.text(bloodGroup, CR80_WIDTH_MM - 5.5, 48.5, { align: 'right' });
+
+    // --- PAGE 2: PEARL-SILVER QR BACK ---
+    doc.addPage([CR80_WIDTH_MM, CR80_HEIGHT_MM], 'landscape');
+    doc.setFillColor(238, 246, 253);
+    doc.rect(0, 0, CR80_WIDTH_MM, CR80_HEIGHT_MM, 'F');
+
+    // Vertical cobalt accent rule near right edge
+    doc.setDrawColor(29, 78, 216);
+    doc.setLineWidth(0.45);
+    doc.line(CR80_WIDTH_MM - 3.2, 4, CR80_WIDTH_MM - 3.2, CR80_HEIGHT_MM - 4);
+
+    // Upper-left Navy Wordmark
+    doc.setTextColor(16, 30, 60);
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'bold');
+    doc.text('MediQR', 5, 8.5);
+
+    // Left Column: White QR plate + Pass ID below
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(5, 11.5, 31, 31, 1.5, 1.5, 'F');
+    doc.addImage(qrDataUrl, 'PNG', 6.5, 13, 28, 28);
+
+    doc.setTextColor(16, 30, 60);
+    doc.setFontSize(7.5);
+    doc.setFont('courier', 'bold');
+    doc.text(patientCode, 20.5, 47.2, { align: 'center' });
+
+    // Right Column: Emergency details + Contact
+    doc.setTextColor(16, 30, 60);
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Emergency\ndetails', 40.5, 17);
+
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(59, 77, 112);
+    doc.text('Scan to view', 40.5, 26.8);
+
+    doc.setDrawColor(16, 30, 60);
+    doc.setLineWidth(0.25);
+    doc.line(40.5, 30, 79, 30);
 
     doc.setFontSize(5.5);
-    doc.setFont('helvetica', 'italic');
-    doc.setTextColor(160, 160, 160);
-    doc.text('Certified MediQR Emergency Triage Pass. Privacy Protected (N1).', 4, 49);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(59, 77, 112);
+    doc.text('EMERGENCY CONTACT', 40.5, 34.5);
+
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(16, 30, 60);
+    const relationLabel = emergencyContactRelation ? ` · ${emergencyContactRelation}` : '';
+    doc.text(`${emergencyContactName || 'Not set'}${relationLabel}`, 40.5, 39.2, { maxWidth: 38.5 });
+
+    doc.setFontSize(8);
+    doc.setFont('courier', 'bold');
+    doc.text(emergencyContactPhone || '', 40.5, 43.8, { maxWidth: 38.5 });
+
+    if (emergencyUrl) {
+      doc.setFontSize(4.5);
+      doc.setFont('courier', 'normal');
+      doc.setTextColor(100, 120, 156);
+      doc.text(emergencyUrl, 40.5, 49.5, { maxWidth: 38.5 });
+    }
 
     doc.save(`mediqr-emergency-card-${patientCode}.pdf`);
   } finally {

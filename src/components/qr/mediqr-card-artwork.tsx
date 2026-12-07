@@ -1,10 +1,10 @@
 import React from 'react';
 
-const ENGRAVED_ARC_RADII = [160, 204, 248, 292, 336, 380, 424, 468];
+const ENGRAVED_ARC_RADII = [148, 186, 224, 262, 300, 338, 376, 414, 452];
 
 /**
- * Subtle nested concentric arc engraving confined strictly to the right-hand
- * portion of the front CR80 card so the cardholder name sits on clean navy.
+ * Fine nested concentric arc engraving confined strictly to the right-hand
+ * region of the metallic midnight-navy front face, matching the physical MediQR card.
  */
 export function MediQrArcEngraving({
   idPrefix = 'mqr-arc',
@@ -25,24 +25,24 @@ export function MediQrArcEngraving({
     >
       <defs>
         <clipPath id={clipId}>
-          <rect x="488" y="0" width="368" height="418" />
+          <rect x="470" y="0" width="386" height="422" />
         </clipPath>
-        <linearGradient id={gradId} x1="490" y1="80" x2="856" y2="418" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#A6CBEB" stopOpacity={highlight ? 0.35 : 0.08} />
-          <stop offset="55%" stopColor="#A6CBEB" stopOpacity={highlight ? 0.55 : 0.18} />
-          <stop offset="100%" stopColor="#0855BA" stopOpacity={highlight ? 0.42 : 0.12} />
+        <linearGradient id={gradId} x1="480" y1="60" x2="856" y2="420" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#BCD9F5" stopOpacity={highlight ? 0.36 : 0.08} />
+          <stop offset="52%" stopColor="#93C5FD" stopOpacity={highlight ? 0.58 : 0.22} />
+          <stop offset="100%" stopColor="#2563EB" stopOpacity={highlight ? 0.44 : 0.14} />
         </linearGradient>
       </defs>
       <g clipPath={`url(#${clipId})`}>
         {ENGRAVED_ARC_RADII.map((radius) => (
           <circle
             key={radius}
-            cx="935"
-            cy="490"
+            cx="918"
+            cy="472"
             r={radius}
             fill="none"
             stroke={`url(#${gradId})`}
-            strokeWidth={highlight ? 1.5 : 1.25}
+            strokeWidth={highlight ? 1.6 : 1.25}
           />
         ))}
       </g>
@@ -51,64 +51,88 @@ export function MediQrArcEngraving({
 }
 
 /**
- * Silver-and-cobalt metallic QR-cross emblem for the front top-right corner.
+ * Raised metallic silver-and-cobalt 3D beveled QR-cross emblem for the top-right corner
+ * of the midnight-navy CR80 front card.
  */
-export function MediQrCrossEmblem({ className = '' }: { className?: string }) {
+export function MediQrCrossEmblem({
+  idPrefix = 'mqr-emb',
+  className = '',
+}: {
+  idPrefix?: string;
+  className?: string;
+}) {
+  const silverId = `${idPrefix}-silver`;
+  const cobaltId = `${idPrefix}-cobalt`;
+  const sheenId = `${idPrefix}-sheen`;
+
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 52 52"
       fill="none"
       className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="mqr-emblem-silver" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#F5FAFF" />
-          <stop offset="48%" stopColor="#B8D4EE" />
-          <stop offset="100%" stopColor="#6B98C9" />
+        <linearGradient id={silverId} x1="6" y1="4" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="35%" stopColor="#D7E8FA" />
+          <stop offset="70%" stopColor="#7EAEE5" />
+          <stop offset="100%" stopColor="#3B72C4" />
         </linearGradient>
-        <linearGradient id="mqr-emblem-cobalt" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#3B82F6" />
-          <stop offset="55%" stopColor="#0855BA" />
-          <stop offset="100%" stopColor="#0A2E6E" />
+        <linearGradient id={cobaltId} x1="8" y1="6" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="50%" stopColor="#1D4ED8" />
+          <stop offset="100%" stopColor="#0A1D4D" />
+        </linearGradient>
+        <linearGradient id={sheenId} x1="12" y1="6" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
       </defs>
 
-      {/* Outer bevelled cross */}
+      {/* Outer metallic beveled medical cross */}
       <path
-        d="M17.5 4.5H30.5C31.6 4.5 32.5 5.4 32.5 6.5V15.5H41.5C42.6 15.5 43.5 16.4 43.5 17.5V30.5C43.5 31.6 42.6 32.5 41.5 32.5H32.5V41.5C32.5 42.6 31.6 43.5 30.5 43.5H17.5C16.4 43.5 15.5 42.6 15.5 41.5V32.5H6.5C5.4 32.5 4.5 31.6 4.5 30.5V17.5C4.5 16.4 5.4 15.5 6.5 15.5H15.5V6.5C15.5 5.4 16.4 4.5 17.5 4.5Z"
-        fill="url(#mqr-emblem-silver)"
-        stroke="url(#mqr-emblem-cobalt)"
-        strokeWidth="1.4"
+        d="M19 4.5H33C34.4 4.5 35.5 5.6 35.5 7V16.5H45C46.4 16.5 47.5 17.6 47.5 19V33C47.5 34.4 46.4 35.5 45 35.5H35.5V45C35.5 46.4 34.4 47.5 33 47.5H19C17.6 47.5 16.5 46.4 16.5 45V35.5H7C5.6 35.5 4.5 34.4 4.5 33V19C4.5 17.6 5.6 16.5 7 16.5H16.5V7C16.5 5.6 17.6 4.5 19 4.5Z"
+        fill={`url(#${silverId})`}
+        stroke={`url(#${cobaltId})`}
+        strokeWidth="1.5"
       />
 
-      {/* Inner cobalt inlaid frame */}
+      {/* Deep inlaid midnight-cobalt cross core */}
       <path
-        d="M18.5 7.5H29.5V18.5H40.5V29.5H29.5V40.5H18.5V29.5H7.5V18.5H18.5V7.5Z"
-        fill="#101F3F"
-        fillOpacity="0.88"
-        stroke="#0855BA"
+        d="M20 8H32V20H44V32H32V44H20V32H8V20H20V8Z"
+        fill="#0D1D42"
+        fillOpacity="0.92"
+        stroke="#3B82F6"
         strokeWidth="0.9"
       />
 
-      {/* Micro QR finder squares & matrix dots etched inside the cross */}
-      <rect x="20.5" y="9.5" width="7" height="7" rx="1" stroke="#E5F3FC" strokeWidth="1.2" />
-      <rect x="22.8" y="11.8" width="2.4" height="2.4" fill="#A6CBEB" />
+      {/* Specular top-left bevel catchlight */}
+      <path
+        d="M19.5 6H32.5V16.5H45V20H32V8H20V20H8V16.5H16.5V6H19.5Z"
+        fill={`url(#${sheenId})`}
+      />
 
-      <rect x="9.5" y="20.5" width="7" height="7" rx="1" stroke="#E5F3FC" strokeWidth="1.2" />
-      <rect x="11.8" y="22.8" width="2.4" height="2.4" fill="#A6CBEB" />
+      {/* Etched silver-ice micro QR finder squares and matrix */}
+      <rect x="22.2" y="10.2" width="7.6" height="7.6" rx="1.1" stroke="#E3F1FC" strokeWidth="1.35" />
+      <rect x="24.7" y="12.7" width="2.6" height="2.6" fill="#BCD9F5" />
 
-      <rect x="31.5" y="20.5" width="7" height="7" rx="1" stroke="#E5F3FC" strokeWidth="1.2" />
-      <rect x="33.8" y="22.8" width="2.4" height="2.4" fill="#0855BA" />
+      <rect x="10.2" y="22.2" width="7.6" height="7.6" rx="1.1" stroke="#E3F1FC" strokeWidth="1.35" />
+      <rect x="12.7" y="24.7" width="2.6" height="2.6" fill="#BCD9F5" />
 
-      <rect x="20.5" y="20.5" width="2.5" height="2.5" fill="#E5F3FC" />
-      <rect x="25" y="20.5" width="2.5" height="2.5" fill="#A6CBEB" />
-      <rect x="20.5" y="25" width="2.5" height="2.5" fill="#A6CBEB" />
-      <rect x="25" y="25" width="2.5" height="2.5" fill="#E5F3FC" />
+      <rect x="34.2" y="22.2" width="7.6" height="7.6" rx="1.1" stroke="#E3F1FC" strokeWidth="1.35" />
+      <rect x="36.7" y="24.7" width="2.6" height="2.6" fill="#60A5FA" />
 
-      <rect x="20.5" y="32" width="2.5" height="2.5" fill="#E5F3FC" />
-      <rect x="25" y="32" width="2.5" height="2.5" fill="#A6CBEB" />
-      <rect x="22.8" y="35.8" width="2.4" height="2.4" fill="#E5F3FC" />
+      {/* Center QR data modules */}
+      <rect x="22.2" y="22.2" width="2.8" height="2.8" fill="#F8FBFF" />
+      <rect x="27" y="22.2" width="2.8" height="2.8" fill="#93C5FD" />
+      <rect x="22.2" y="27" width="2.8" height="2.8" fill="#93C5FD" />
+      <rect x="27" y="27" width="2.8" height="2.8" fill="#F8FBFF" />
+
+      {/* Bottom arm QR data modules */}
+      <rect x="22.2" y="34.5" width="2.8" height="2.8" fill="#E3F1FC" />
+      <rect x="27" y="34.5" width="2.8" height="2.8" fill="#77ADE8" />
+      <rect x="24.6" y="38.6" width="2.8" height="2.8" fill="#E3F1FC" />
     </svg>
   );
 }

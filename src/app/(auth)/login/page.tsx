@@ -88,14 +88,21 @@ function LoginForm() {
   return (
     <Card className="w-full max-w-md shadow-ceiling">
       <CardHeader className="text-center pb-6">
-        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-action/10 text-accent-action">
-          <Shield className="h-7 w-7" aria-hidden="true" />
+        <div
+          style={{ background: 'linear-gradient(135deg, #101E3C, #1D4ED8)' }}
+          className="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-[14px] text-white shadow-[0_6px_18px_rgba(29,78,216,0.28)]"
+        >
+          <Shield className="h-6 w-6" aria-hidden="true" />
         </div>
-        <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
-          Sign In to MediQR
+        <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-royal-600 mb-1">
+          Secure Access
+        </p>
+        <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.03em] text-navy">
+          Sign in to{' '}
+          <span className="h1-accent text-[1.12em]">MediQR</span>
         </CardTitle>
-        <CardDescription className="text-sm text-text-body-secondary mt-1">
-          Access your emergency medical ID or physician clinical portal.
+        <CardDescription className="text-sm text-text-body-secondary mt-1.5">
+          Access your emergency medical ID or physician clinical workspace.
         </CardDescription>
       </CardHeader>
 
@@ -147,6 +154,7 @@ function LoginForm() {
 
           <Button
             type="submit"
+            variant="navy"
             size="lg"
             className="w-full mt-2 font-semibold"
             isLoading={isLoading}

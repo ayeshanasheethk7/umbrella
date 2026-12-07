@@ -55,7 +55,7 @@ export const MedicalOverviewCard: React.FC<MedicalOverviewCardProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/5">
           <div className="flex items-center gap-2">
             <Stethoscope className="h-5 w-5 text-accent-action" aria-hidden="true" />
-            <h2 className="text-xl font-bold tracking-tight text-text-primary">
+            <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-navy">
               Clinical Medical Record
             </h2>
           </div>

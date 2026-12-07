@@ -55,7 +55,7 @@ export default async function DoctorPendingPage() {
           <div className="flex items-center justify-center gap-2 mb-2">
             <Badge variant="pending">Account Status: Pending</Badge>
           </div>
-          <CardTitle className="text-2xl font-bold tracking-tight text-text-primary">
+          <CardTitle className="font-display text-2xl font-extrabold tracking-[-0.025em] text-navy">
             Verification Pending
           </CardTitle>
           <CardDescription className="text-sm text-text-body-secondary mt-2 leading-relaxed">
