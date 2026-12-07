@@ -17,7 +17,24 @@ The agent updates this at the end of every phase.
 | 10 | QA, Audit and hardening | done | Milestone M9, M10 |
 | 11 | Deploy & Mock Launch | done | Milestone M11 (docs/DEPLOY.md) |
 | 12 | MediQR Hardening, Rebrand & UI Overhaul | done (live at mediqr-id.vercel.app) | `main` |
-| 13 | Ice-Blue Grid UI & Two-Sided CR80 MediQR Card | done (ready for merge) | `phase/13-mediqr-ui-card` |
+| 13 | Ice-Blue Grid UI & Two-Sided CR80 MediQR Card | done (live at mediqr-id.vercel.app) | `main` (`7bdc384`) |
+| 14 | Clinical Precision UI/UX Overhaul | done (ready for merge) | `phase/14-clinical-precision-ui` |
+
+## Phase 14 Deliverables (Clinical Precision UI/UX Overhaul)
+- **Clinical Color System, Layered Canvas & Fonts (`src/lib/fonts.ts`, `src/app/globals.css`, `tailwind.config.ts`, `src/lib/motion.ts`)**:
+  - Replaced royal/cobalt blue with Clinical Precision tokens: Clinical Teal (`#0D9488`), Deep Slate (`#0F172A`), Coral Red (`#F43F5E`/`#BE123C` strictly reserved for life-safety allergies, blood type, ICE call, kill-switch), Midnight Vault (`#090F1E`), and `#F8FAFC` 3-layer drafting canvas (`.clinical-canvas-bg`, `.clinical-grid-overlay`, `.clinical-vault-bg`, `.vault-spotlight-card`).
+  - Loaded `Plus Jakarta Sans`, `Inter`, and `JetBrains Mono` inside `AppShell` only (keeping `/emergency/[token]` isolated at `178 B` / `96.6 kB` First Load JS with zero `framer-motion`/`qrcode.react`/`jspdf`). Added `SPRINGS` presets while preserving all existing motion exports.
+- **Sticky Frosted Navbar, Unified `rounded-xl` Controls & Structured Footer (`src/components/layout/{app-shell,brand-logo,app-footer}.tsx`, `src/components/ui/button.tsx`)**:
+  - Replaced floating pill navbar with full-width sticky frosted glass header (`h-[72px] bg-[#F8FAFC]/80 backdrop-blur-xl`), Clinical Teal emblem, unified `rounded-xl` buttons, and a structured 2-row clinical footer with `All Systems Operational` pill and zero database jargon.
+- **Landing Sections 1–5 (`src/app/(marketing)/page.tsx`, `src/components/home/{hero-pass-stage,hero-cr80-pass,hero-cr80-faces,how-it-works,portal-surfaces,triage-simulator,triage-simulator-viewport,safety-highlights}.tsx`)**:
+  - Section 1: Asymmetric hero with pulsing `0.4s TRIAGE READ` eyebrow, magnetic dark-slate primary CTA, and segmented `Interactive Pass Preview` (60fps 3D tilt & spring-flip CR80 card with full-width allergy strip and 56px ICE call back) + `Responder Token Lookup` tab preserving live UUID/URL lookup.
+  - Section 2: Equal-height (`items-stretch h-full`) 3-stage Clinical Continuity cards with inline mini visuals and desktop dashed teal connector line.
+  - Section 3: Dedicated Patient & Physician Portal bento cards with `text-balance` centered header, inset studio/safety previews, and jargon-free copy.
+  - Section 4: Interactive Paramedic Triage Simulator (`#roadside-simulator`) with live `Active Pass` vs `Revoked (Kill-Switch)` and `Daylight High-Contrast` vs `Night Ambulance Mode` toggles.
+  - Section 5: Dark Midnight Vault (`#security`) with fixed shared early viewport scroll-reveal (`amount: 0.05`, all 4 cards reaching `opacity: 1` together), cursor-tracking radial spotlight borders, and collapsible Technical Architecture drawer (`Postgres RLS & Security-Definer RPC`).
+- **Verification Results**:
+  - `npm run typecheck`: 0 errors; `npm run lint`: 0 warnings/errors; `npm run test`: 172/172 passed; `npm run build`: exit 0 (`/emergency/[token]` `178 B` / `96.6 kB`). All new/edited `src/` files strictly `< 12,000` characters.
+  - Live browser audit (`1440×900`, `768×1024`, `375×667`): verified zero horizontal overflow, full-width sticky navbar with zero scroll bleed, 3D CR80 card tilt/flip and untruncated allergy strip, live Token Lookup redirect to `/emergency/11111111-1111-1111-1111-111111111111`, identical Section 2 card heights, instant Active/Revoked & Daylight/Night simulator transitions, immediate `opacity: 1` on all 4 Section 5 vault cards + expandable Technical drawer, and structured 2-row footer.
 
 ## Phase 13 Deliverables (Ice-Blue Grid UI & Interactive Two-Sided CR80 MediQR Card)
 - **Design Tokens, Architectural Grid & Typography (`src/lib/fonts.ts`, `src/app/globals.css`, `tailwind.config.ts`, `src/lib/motion.ts`)**:

@@ -3,40 +3,68 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #e5f3fc;
+  /* === Light Clinical Surfaces === */
+  --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --text-primary: #101f3f;
-  --text-secondary: #5c728e;
-  --text-body-secondary: #435772;
-  --border-hairline-color: rgba(16, 31, 63, 0.12);
+  --bg-surface-subtle: #f1f5f9;
+  --bg-glass: rgba(248, 250, 252, 0.82);
+
+  /* === Dark Security Vault Surfaces === */
+  --bg-vault: #090f1e;
+  --bg-vault-card: rgba(15, 23, 42, 0.72);
+  --bg-vault-border: rgba(148, 163, 184, 0.16);
+
+  /* === Ink / Typography === */
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-body-secondary: #475569;
+  --ink-inverse: #f8fafc;
+  --ink-inverse-muted: #94a3b8;
+
+  /* === Borders & Hairlines === */
+  --border-hairline-color: rgba(15, 23, 42, 0.08);
+  --border-strong-color: rgba(15, 23, 42, 0.14);
   --border-hairline: 1px solid var(--border-hairline-color);
-  --navy-satin: #101f3f;
-  --navy-deep: #0b162e;
-  --accent-action: #0855ba;
-  --accent-action-hover: #0a62d4;
-  --accent-action-active: #064498;
-  --ice-accent: #a6cbeb;
-  --clinical-critical: #e03131;
-  --clinical-critical-text: #c92a2a;
-  --clinical-critical-hover: #f03e3e;
-  --clinical-critical-active: #b02525;
-  --clinical-verified: #16a34a;
-  --clinical-verified-text: #15803d;
+
+  /* === Semantic Clinical Accents (Teal Primary + Dark Slate Authority) === */
+  --navy-satin: #0f172a;
+  --navy-deep: #090f1e;
+  --accent-action: #0d9488;
+  --accent-action-hover: #0f766e;
+  --accent-action-active: #115e59;
+  --teal-500: #14b8a6;
+  --teal-50: #f0fdfa;
+  --teal-border: rgba(13, 148, 136, 0.24);
+  --ice-accent: #99f6e4;
+
+  /* === Emergency Triage Accent (Strictly Reserved for Life-Safety) === */
+  --clinical-critical: #f43f5e;
+  --clinical-critical-text: #be123c;
+  --clinical-critical-hover: #e11d48;
+  --clinical-critical-active: #be123c;
+  --coral-50: #fff1f2;
+  --coral-border: rgba(244, 63, 94, 0.28);
+
+  /* === Clinical Status === */
+  --clinical-verified: #10b981;
+  --clinical-verified-text: #047857;
   --clinical-pending: #d97706;
   --clinical-pending-text: #92400e;
+
+  /* === Fonts === */
+  --font-display-stack: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono-stack: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #0c1730;
-  --bg-surface: #101f3f;
-  --bg-glass: rgba(16, 31, 63, 0.8);
-  --text-primary: #f2f8fd;
-  --text-secondary: #8eb3d6;
-  --text-body-secondary: #b7d3ee;
-  --border-hairline-color: rgba(166, 203, 235, 0.18);
+  --bg-canvas: #090f1e;
+  --bg-surface: rgba(15, 23, 42, 0.76);
+  --bg-glass: rgba(9, 15, 30, 0.82);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-body-secondary: #94a3b8;
+  --border-hairline-color: rgba(148, 163, 184, 0.16);
   --border-hairline: 1px solid var(--border-hairline-color);
 }
 
@@ -55,88 +83,133 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Architectural ice-blue grid background matching MediQR clinical ID aesthetic */
-.mediqr-grid-bg {
-  background-color: #e5f3fc;
-  background-image:
-    radial-gradient(circle at 82% 14%, rgba(8, 85, 186, 0.09) 0%, transparent 45%),
-    radial-gradient(circle at 12% 86%, rgba(8, 85, 186, 0.07) 0%, transparent 42%),
-    linear-gradient(to right, rgba(8, 85, 186, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 85, 186, 0.11) 1px, transparent 1px),
-    linear-gradient(to right, rgba(8, 85, 186, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(8, 85, 186, 0.055) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+/* Layer 1-3: Architectural Clinical Drafting Canvas */
+.clinical-canvas-bg {
+  position: relative;
+  background-color: #f8fafc;
+  background-image: radial-gradient(
+    640px circle at 82% 14%,
+    rgba(13, 148, 136, 0.09),
+    transparent 70%
+  );
 }
 
-/* Luminous Frosted Glass Header */
+.clinical-grid-overlay {
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+}
+
+/* Dark Midnight Vault Background (Section 5) */
+.clinical-vault-bg {
+  position: relative;
+  background-color: #090f1e;
+  background-image:
+    radial-gradient(520px circle at 14% 18%, rgba(20, 184, 166, 0.1), transparent 70%),
+    radial-gradient(560px circle at 88% 82%, rgba(56, 189, 248, 0.06), transparent 70%);
+}
+
+.clinical-vault-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Cursor-tracking Glassmorphic Spotlight Card (Section 5 Vault) */
+.vault-spotlight-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.vault-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  background: radial-gradient(
+    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(20, 184, 166, 0.14),
+    transparent 70%
+  );
+}
+
+.vault-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Sticky Frosted Header */
 .glass-header {
   background-color: var(--bg-glass);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border-hairline-color);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 }
 
-/* Crisp Surface Cards obeying Rule 01 shadow ceiling & hairline discipline */
+/* Crisp Clinical Surface Cards */
 .ios-glass-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline-color);
   border-radius: 20px;
   box-shadow:
-    0 1px 2px rgba(16, 31, 63, 0.05),
-    0 8px 24px rgba(16, 31, 63, 0.06);
-}
-
-[data-theme="dark"] .ios-glass-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline-color);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(15, 23, 42, 0.06);
 }
 
 .ios-glass-card-critical {
-  background-color: #fff5f5;
-  border: 1px solid rgba(224, 49, 49, 0.28);
-  border-radius: 20px;
+  background-color: #fff1f2;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(16, 31, 63, 0.04),
-    0 8px 24px rgba(224, 49, 49, 0.06);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(244, 63, 94, 0.08);
 }
 
 .ios-glass-card-verified {
-  background-color: #f2fbf5;
-  border: 1px solid rgba(22, 163, 74, 0.28);
-  border-radius: 20px;
+  background-color: #f0fdfa;
+  border: 1px solid rgba(13, 148, 136, 0.24);
+  border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(16, 31, 63, 0.04),
-    0 8px 24px rgba(22, 163, 74, 0.06);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(13, 148, 136, 0.08);
 }
 
 .ios-glass-input {
   background-color: var(--bg-surface);
-  border: 1px solid rgba(16, 31, 63, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   border-radius: 12px;
-  box-shadow: inset 0 1px 2px rgba(16, 31, 63, 0.03);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .ios-glass-pill {
-  background-color: rgba(16, 31, 63, 0.05);
-  border: 1px solid rgba(16, 31, 63, 0.1);
-  border-radius: 9999px;
-}
-
-[data-theme="dark"] .ios-glass-pill {
-  background-color: rgba(166, 203, 235, 0.1);
-  border: 1px solid rgba(166, 203, 235, 0.18);
+  background-color: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
 }
 
 .ios-glass-dock {
   background-color: rgba(255, 255, 255, 0.9);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(16, 31, 63, 0.12);
-  border-radius: 22px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
   box-shadow:
-    0 1px 2px rgba(16, 31, 63, 0.05),
-    0 8px 24px rgba(16, 31, 63, 0.06);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(15, 23, 42, 0.06);
 }
 
 @supports not (backdrop-filter: blur(1px)) {

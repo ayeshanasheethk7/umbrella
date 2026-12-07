@@ -79,3 +79,13 @@ export const cardFlipSpring: Transition = {
   damping: 18,
   mass: 1,
 };
+
+/**
+ * Clinical Precision tactile spring presets
+ */
+export const SPRINGS = {
+  tactileCard: { type: 'spring' as const, stiffness: 360, damping: 30, mass: 0.8 },
+  magneticCta: { type: 'spring' as const, stiffness: 480, damping: 28, mass: 0.5 },
+  cr80Flip: { type: 'spring' as const, stiffness: 260, damping: 24, mass: 0.9 },
+  tabPill: { type: 'spring' as const, stiffness: 500, damping: 35 },
+} as const;

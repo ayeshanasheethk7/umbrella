@@ -1,4 +1,11 @@
-import { Inter, IBM_Plex_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google';
+
+export const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
 
 export const inter = Inter({
   subsets: ['latin'],
@@ -7,9 +14,9 @@ export const inter = Inter({
   display: 'swap',
 });
 
-export const ibmPlexMono = IBM_Plex_Mono({
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex-mono',
+  weight: ['500', '600'],
+  variable: '--font-mono',
   display: 'swap',
 });
